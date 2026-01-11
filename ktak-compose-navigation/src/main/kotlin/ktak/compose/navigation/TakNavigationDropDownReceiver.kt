@@ -6,23 +6,23 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModelProvider
 import com.atakmap.android.dropdown.DropDown
 import com.atakmap.android.maps.MapView
+import com.atakmap.coremap.log.Log
 import ktak.compose.core.TakComposeDropDownReceiver
 import ktak.compose.core.TakComposeFragment
 import ktak.compose.core.TakDimensions
 import ktak.core.TakContexts
-import timber.log.Timber
 
 public abstract class TakNavigationDropDownReceiver(
   contexts: TakContexts,
   mapView: MapView,
   viewModelFactory: ViewModelProvider.Factory,
 ) : TakComposeDropDownReceiver(contexts, mapView, viewModelFactory), TakScreenNavigator {
-  protected val navStack: MutableList<TakScreen> = arrayListOf()
+  protected val navStack: ArrayDeque<TakScreen> = ArrayDeque()
 
   @CallSuper
   override fun disposeImpl() {
     super.disposeImpl()
-    Timber.v("disposeImpl")
+    Log.v(TAG, "disposeImpl")
     navStack.clear()
   }
 
@@ -33,7 +33,7 @@ public abstract class TakNavigationDropDownReceiver(
     stateListener: DropDown.OnStateListener? = null,
     screen: TakScreen,
   ) {
-    Timber.v("showDropDown $dimensions $ignoreBackButton $switchable $stateListener $screen")
+    Log.v(TAG, "showDropDown $dimensions $ignoreBackButton $switchable $stateListener $screen")
     navStack.add(screen)
     fragment = TakComposeFragment(mapView, composeContext) {
       ContentWithViewModels {
@@ -67,43 +67,53 @@ public abstract class TakNavigationDropDownReceiver(
   ): Unit = error("Invalid method")
 
   override fun navigateForward(screen: TakScreen) {
-    Timber.v("navigateForward $screen")
+    Log.v(TAG, "navigateForward $screen")
     navStack.add(screen)
     composeScreen(screen)
   }
 
   override fun navigateReplace(screen: TakScreen) {
-    Timber.v("navigateReplace $screen")
-    navStack.removeLast()
+    Log.v(TAG, "navigateReplace $screen")
+    navStack.removeLastOrNull()
     navigateForward(screen)
   }
 
   override fun navigateBack(forceNavBack: Boolean) {
-    Timber.v("navigateBack $forceNavBack")
+    Log.v(TAG, "navigateBack $forceNavBack")
     when (navStack.size) {
-      0 -> error("Can't navigate back, nav stack is empty!")
-      1 -> close()
+      0 -> {
+        error("Can't navigate back, nav stack is empty!")
+      }
+
+      1 -> {
+        close()
+      }
+
       else -> {
-        navStack.removeLast()
+        navStack.removeLastOrNull()
         composeScreen(navStack.last())
       }
     }
   }
 
   override fun close() {
-    Timber.v("close")
+    Log.v(TAG, "close")
     disposeImpl()
     closeDropDown()
   }
 
   override fun onBackButtonPressed(): Boolean {
-    Timber.v("onBackButtonPressed")
+    Log.v(TAG, "onBackButtonPressed")
     navigateBack()
     return true // ignore the signal
   }
 
   protected fun composeScreen(screen: TakScreen) {
-    Timber.v("composeScreen $screen")
+    Log.v(TAG, "composeScreen $screen")
     composeContent { screen.Compose() }
+  }
+
+  private companion object {
+    private const val TAG = "TakNavigationDropDownReceiver"
   }
 }

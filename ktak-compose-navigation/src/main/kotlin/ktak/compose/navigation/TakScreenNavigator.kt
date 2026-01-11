@@ -1,9 +1,9 @@
 package ktak.compose.navigation
 
-import androidx.compose.runtime.Stable
+import androidx.compose.runtime.Immutable
 import java.io.Closeable
 
-@Stable
+@Immutable
 public interface TakScreenNavigator : Closeable {
   public fun navigateForward(screen: TakScreen)
   public fun navigateReplace(screen: TakScreen)
