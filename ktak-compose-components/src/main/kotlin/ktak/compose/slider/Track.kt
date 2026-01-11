@@ -114,7 +114,7 @@ internal fun RangeTrack(
       StrokeCap.Round,
     )
     tickFractions
-      .groupBy { pos -> pos > fractionEnd || pos < fractionStart }
+      .groupBy { pos -> pos !in fractionStart..fractionEnd }
       .forEach { (outsideFraction, list) ->
         drawPoints(
           list.map { pos -> Offset(lerp(sliderStart, sliderEnd, pos).x, center.y) },

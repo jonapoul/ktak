@@ -17,13 +17,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.LocalTextStyle
-import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -40,12 +40,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ktak.compose.core.TakColors
 import ktak.compose.preview.DarkPreview
-import ktak.compose.preview.PreviewCallback
 import ktak.compose.preview.TakPreview
 
 @Composable
 public fun TakTextButtonLegacy(
   text: String,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier,
   icon: ImageVector? = null,
   endIcon: ImageVector? = null,
@@ -56,7 +56,6 @@ public fun TakTextButtonLegacy(
   contentPadding: PaddingValues = PaddingValues(),
   interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
   style: TextStyle = LocalTextStyle.current,
-  onClick: () -> Unit,
 ) {
   val isPressed by interactionSource.collectIsPressedAsState()
   val contentColour = contentColour(isDisabled, tint)
@@ -67,7 +66,7 @@ public fun TakTextButtonLegacy(
       .height(36.dp)
       .width(IntrinsicSize.Max)
       .defaultMinSize(minWidth = 0.dp, minHeight = ButtonDefaults.MinHeight),
-    colors = ButtonDefaults.buttonColors(backgroundColor = Color.Transparent),
+    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
     contentPadding = contentPadding,
     shape = RoundedEdges,
     enabled = !isDisabled,
@@ -125,12 +124,12 @@ public fun TakTextButtonLegacy(
 public fun TakIconButtonLegacy(
   icon: ImageVector,
   contentDescription: String,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier,
   tint: Color = TakColors.Cloud,
   isDisabled: Boolean = false,
   isChecked: Boolean = false,
   iconSize: Dp = IconSize,
-  onClick: () -> Unit,
 ) {
   val interactionSource = remember { MutableInteractionSource() }
   val isPressed by interactionSource.collectIsPressedAsState()
@@ -202,7 +201,7 @@ private fun PreviewTakIconButton(isChecked: Boolean = false, isDisabled: Boolean
     contentDescription = "Swap",
     isChecked = isChecked,
     isDisabled = isDisabled,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -217,7 +216,7 @@ private fun RegularTextEndIconPreview() = TakPreview {
     modifier = Modifier,
     text = "Click me",
     endIcon = Icons.Filled.SwapHoriz,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -227,7 +226,7 @@ private fun TinyTextButton() = TakPreview {
   TakTextButtonLegacy(
     modifier = Modifier,
     text = "A",
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -237,7 +236,7 @@ private fun RegularTextButton() = TakPreview {
   TakTextButtonLegacy(
     modifier = Modifier,
     text = "Click me",
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -249,7 +248,7 @@ private fun RegularTextPreviewFullWidth() = TakPreview {
     text = "Click me",
     icon = Icons.Filled.SwapHoriz,
     tint = Color.White,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -261,7 +260,7 @@ private fun RegularTextPreviewWithMargin() = TakPreview {
     text = "Click me",
     icon = Icons.Filled.SwapHoriz,
     tint = Color.White,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -282,6 +281,6 @@ private fun PreviewTakTextButton(isChecked: Boolean = false, isDisabled: Boolean
     tint = Color.White,
     isChecked = isChecked,
     isDisabled = isDisabled,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }

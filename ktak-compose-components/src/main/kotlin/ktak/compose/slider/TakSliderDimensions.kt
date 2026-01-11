@@ -1,13 +1,11 @@
 package ktak.compose.slider
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-@Stable
 @Immutable
 public interface TakSliderDimensions {
   public val activeThumbTextSize: TextUnit
@@ -17,7 +15,6 @@ public interface TakSliderDimensions {
   public val stepRadius: Dp
 }
 
-@Stable
 @Immutable
 public data class DefaultTakSliderDimensions(
   override val activeThumbTextSize: TextUnit = 12.sp,

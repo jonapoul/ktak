@@ -19,17 +19,16 @@ import ktak.compose.icons.markers.Blue
 import ktak.compose.icons.markers.Neutral
 import ktak.compose.icons.markers.Purple
 import ktak.compose.preview.DarkPreview
-import ktak.compose.preview.PreviewCallback
 import ktak.compose.preview.TakPreview
 
 @Composable
 public fun TakMarkerButton(
   markerIcon: ImageVector,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier,
   isDisabled: Boolean = false,
   colors: TakMarkerButtonColors = DefaultTakMarkerButtonColors(),
   interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-  onClick: () -> Unit,
 ) {
   val isPressed by interactionSource.collectIsPressedAsState()
   val backgroundColor by colors.backgroundColor(!isDisabled, isPressed)
@@ -54,7 +53,7 @@ public fun TakMarkerButton(
 private fun Purple() = TakPreview {
   TakMarkerButton(
     markerIcon = TakIcons.Markers.Purple,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -63,7 +62,7 @@ private fun Purple() = TakPreview {
 private fun Blue() = TakPreview {
   TakMarkerButton(
     markerIcon = TakIcons.Markers.Blue,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -72,6 +71,6 @@ private fun Blue() = TakPreview {
 private fun Neutral() = TakPreview {
   TakMarkerButton(
     markerIcon = TakIcons.Markers.Neutral,
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }

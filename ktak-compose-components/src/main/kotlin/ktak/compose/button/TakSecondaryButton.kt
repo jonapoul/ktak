@@ -13,7 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -22,43 +23,44 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ktak.compose.core.H4
 import ktak.compose.core.TakColors
-import ktak.compose.core.TakTextStyles
+import ktak.compose.core.TakFontFamily
 import ktak.compose.preview.DarkPreview
-import ktak.compose.preview.PreviewCallback
 import ktak.compose.preview.TakPreview
 
 @Composable
 public fun TakSecondaryButton(
   text: String,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier,
-  isDisabled: Boolean = false,
+  enabled: Boolean = true,
   forceUppercase: Boolean = true,
   paddingValues: PaddingValues = DefaultPadding,
   colors: TakSecondaryButtonColors = DefaultTakSecondaryButtonColors(),
-  textStyle: TextStyle = TakTextStyles.H4,
+  textStyle: TextStyle = TakFontFamily.H4,
   fontSize: TextUnit = textStyle.fontSize,
   interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
   shape: Shape = TakButtonRoundedEdges,
-  onClick: () -> Unit,
 ) {
   val isPressed by interactionSource.collectIsPressedAsState()
-  val foregroundColor by colors.foregroundColor(!isDisabled, isPressed)
-  val backgroundColor by colors.backgroundColor(!isDisabled, isPressed)
-  val borderColor by colors.borderColor(!isDisabled, isPressed)
+  val foregroundColor by colors.foregroundColor(enabled, isPressed)
+  val backgroundColor by colors.backgroundColor(enabled, isPressed)
+  val borderColor by colors.borderColor(enabled, isPressed)
 
   Box(
-    modifier = Modifier
-      .width(IntrinsicSize.Max)
-      .height(IntrinsicSize.Max)
+    modifier = modifier
       .background(backgroundColor, shape = shape)
       .border(width = 1.dp, color = borderColor, shape = shape)
       .padding(paddingValues)
-      .clickable(interactionSource, indication = null, enabled = !isDisabled, onClick = onClick)
-      .then(modifier),
+      .clickable(interactionSource, indication = ripple(bounded = false), enabled, onClick = onClick),
     contentAlignment = Alignment.Center,
   ) {
     Text(
@@ -76,73 +78,41 @@ public fun TakSecondaryButton(
 
 private val DefaultPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
 
-@DarkPreview
+@Preview(widthDp = 200)
 @Composable
-private fun Regular() = TakPreview {
+private fun TakSecondaryButtonPreview(
+  @PreviewParameter(SecondaryButtonParameterProvider::class) params: SecondaryButtonParams,
+) = TakPreview {
   TakSecondaryButton(
-    text = "Confirm",
-    onClick = PreviewCallback,
+    modifier = Modifier.width(params.width),
+    text = params.text,
+    enabled = params.enabled,
+    forceUppercase = params.forceUppercase,
+    paddingValues = params.paddingValues,
+    fontSize = params.fontSize,
+    colors = params.colors,
+    onClick = {},
   )
 }
 
-@DarkPreview
-@Composable
-private fun WithoutForcedUppercase() = TakPreview {
-  TakSecondaryButton(
-    text = "Confirm",
-    forceUppercase = false,
-    onClick = PreviewCallback,
-  )
-}
+private class SecondaryButtonParams(
+  val text: String = "Confirm",
+  val enabled: Boolean = true,
+  val forceUppercase: Boolean = true,
+  val width: Dp = Dp.Unspecified,
+  val paddingValues: PaddingValues = DefaultPadding,
+  val fontSize: TextUnit = TakFontFamily.H4.fontSize,
+  val colors: TakSecondaryButtonColors = DefaultTakSecondaryButtonColors(),
+)
 
-@DarkPreview
-@Composable
-private fun NoPadding() = TakPreview {
-  TakSecondaryButton(
-    text = "Confirm",
-    paddingValues = PaddingValues(4.dp),
-    onClick = PreviewCallback,
-  )
-}
-
-@DarkPreview
-@Composable
-private fun SpecificSize() = TakPreview {
-  TakSecondaryButton(
-    text = "Confirm",
-    modifier = Modifier.height(10.dp),
-    paddingValues = PaddingValues(2.dp),
-    fontSize = 8.sp,
-    onClick = PreviewCallback,
-  )
-}
-
-@DarkPreview
-@Composable
-private fun RegularWithPadding() = TakPreview {
-  TakSecondaryButton(
-    modifier = Modifier.padding(8.dp),
-    text = "Confirm",
-    onClick = PreviewCallback,
-  )
-}
-
-@DarkPreview
-@Composable
-private fun DifferentColor() = TakPreview {
-  TakSecondaryButton(
-    text = "Confirm",
-    colors = DefaultTakSecondaryButtonColors(TakColors.Cyber),
-    onClick = PreviewCallback,
-  )
-}
-
-@DarkPreview
-@Composable
-private fun Disabled() = TakPreview {
-  TakSecondaryButton(
-    text = "Confirm",
-    onClick = PreviewCallback,
-    isDisabled = true,
-  )
-}
+private class SecondaryButtonParameterProvider : CollectionPreviewParameterProvider<SecondaryButtonParams>(
+  listOf(
+    SecondaryButtonParams(),
+    SecondaryButtonParams(forceUppercase = false),
+    SecondaryButtonParams(paddingValues = PaddingValues(2.dp), fontSize = 8.sp),
+    SecondaryButtonParams(paddingValues = PaddingValues(4.dp)),
+    SecondaryButtonParams(paddingValues = PaddingValues(16.dp)),
+    SecondaryButtonParams(colors = DefaultTakSecondaryButtonColors(TakColors.Cyber)),
+    SecondaryButtonParams(enabled = false),
+  ),
+)

@@ -2,13 +2,12 @@ package ktak.compose.text
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.Color
 import ktak.compose.core.TakColors
 
-@Stable
+@Immutable
 public interface TakIntegerPickerColors {
   public val textBackgroundColor: Color
 
@@ -25,7 +24,6 @@ public interface TakIntegerPickerColors {
   public fun textForegroundColor(enabled: Boolean): State<Color>
 }
 
-@Stable
 @Immutable
 public data class DefaultTakIntegerPickerColors(
   override val textBackgroundColor: Color = Color.Transparent,

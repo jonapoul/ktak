@@ -1,6 +1,5 @@
 package ktak.compose.toggle
 
-import androidx.compose.material.SwitchColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -12,8 +11,14 @@ import ktak.compose.core.TakLegacyColors
 
 @Stable
 @Immutable
-public interface TakToggleColors : SwitchColors {
+public interface TakToggleColors {
   public val borderColor: Color
+
+  @Composable
+  public fun thumbColor(enabled: Boolean, checked: Boolean): State<Color>
+
+  @Composable
+  public fun trackColor(enabled: Boolean, checked: Boolean): State<Color>
 }
 
 @Stable

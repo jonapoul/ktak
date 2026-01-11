@@ -1,10 +1,3 @@
-@file:Suppress(
-  // https://publicobject.com/2024/01/30/internal-visibility/
-  "CANNOT_OVERRIDE_INVISIBLE_MEMBER",
-  "INVISIBLE_MEMBER",
-  "INVISIBLE_REFERENCE",
-)
-
 package ktak.compose.slider
 
 import androidx.compose.foundation.focusable
@@ -17,10 +10,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material.minimumTouchTargetSize
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -40,7 +33,7 @@ import kotlin.math.min
 @Composable
 public fun TakSlider(
   value: Float,
-  onValueChanged: (Float) -> Unit,
+  onValueChange: (Float) -> Unit,
   modifier: Modifier = Modifier,
   enabled: Boolean = true,
   valueRange: ClosedFloatingPointRange<Float> = DefaultTrackRange,
@@ -54,14 +47,14 @@ public fun TakSlider(
 ) {
   require(value in valueRange) { "$value is not in the given range $valueRange" }
   require(decimalPoints >= 0) { "Must have at least 0 decimal places, not $decimalPoints" }
-  val onValueChangeState = rememberUpdatedState(onValueChanged)
+  val onValueChangeState = rememberUpdatedState(onValueChange)
   val tickFractions = remember(steps) { stepsToTickFractions(steps) }
 
   BoxWithConstraints(
     modifier = modifier
-      .minimumTouchTargetSize()
+      .minimumInteractiveComponentSize()
       .requiredSizeIn(minWidth = dimensions.thumbRadius * 2, minHeight = dimensions.thumbRadius * 2)
-      .sliderSemantics(value, enabled, onValueChanged, onValueChangeFinished, valueRange, steps)
+      .sliderSemantics(value, enabled, onValueChange, onValueChangeFinished, valueRange, steps)
       .focusable(enabled, interactionSource),
   ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -79,22 +72,29 @@ public fun TakSlider(
     fun scaleToOffset(userValue: Float) = scale(valueRange.start, valueRange.endInclusive, userValue, minPx, maxPx)
 
     val scope = rememberCoroutineScope()
-    val rawOffset = remember { mutableStateOf(scaleToOffset(value)) }
-    val pressOffset = remember { mutableStateOf(0f) }
+    var rawOffset by remember { mutableFloatStateOf(scaleToOffset(value)) }
+    var pressOffset by remember { mutableFloatStateOf(0f) }
 
     val draggableState = remember(minPx, maxPx, valueRange) {
       SliderDraggableState { delta ->
-        rawOffset.value = (rawOffset.value + delta + pressOffset.value).coerceIn(pixelRange)
-        pressOffset.value = 0f
-        val offsetInTrack = rawOffset.value.coerceIn(minPx, maxPx)
+        rawOffset = (rawOffset + delta + pressOffset).coerceIn(pixelRange)
+        pressOffset = 0f
+        val offsetInTrack = rawOffset.coerceIn(minPx, maxPx)
         onValueChangeState.value.invoke(scaleToUserValue(offsetInTrack))
       }
     }
 
-    CorrectValueSideEffect(::scaleToOffset, valueRange, minPx..maxPx, rawOffset, value)
+    CorrectValueSideEffect(
+      scaleToOffset = ::scaleToOffset,
+      valueRange = valueRange,
+      trackRange = minPx..maxPx,
+      offset = rawOffset,
+      onOffsetChange = { rawOffset = it },
+      value = value,
+    )
 
-    val gestureEndAction = rememberUpdatedState<(Float) -> Unit> { velocity: Float ->
-      val current = rawOffset.value
+    val gestureEndAction by rememberUpdatedState<(Float) -> Unit> { velocity: Float ->
+      val current = rawOffset
       val target = snapValueToTick(current, tickFractions, minPx, maxPx)
       if (current != target) {
         scope.launch {
@@ -115,6 +115,7 @@ public fun TakSlider(
       rawOffset = rawOffset,
       gestureEndAction = gestureEndAction,
       pressOffset = pressOffset,
+      onPressOffsetChange = { pressOffset = it },
       enabled = enabled,
     )
 
@@ -122,7 +123,7 @@ public fun TakSlider(
       orientation = Orientation.Horizontal,
       reverseDirection = isRtl,
       interactionSource = interactionSource,
-      onDragStopped = { velocity -> gestureEndAction.value.invoke(velocity) },
+      onDragStopped = { velocity -> gestureEndAction(velocity) },
       startDragImmediately = draggableState.isDragging,
       state = draggableState,
     )
@@ -171,11 +172,11 @@ private val PreviewModifier = Modifier
 @DarkPreview
 @Composable
 private fun SliderWithTextAbove() = TakPreview {
-  var state by remember { mutableStateOf(0f) }
+  var state by remember { mutableFloatStateOf(0f) }
   Box(modifier = PreviewModifier) {
     TakSlider(
       value = state,
-      onValueChanged = { state = it },
+      onValueChange = { state = it },
       textPosition = TakSliderTextPosition.AboveThumb,
     )
   }
@@ -184,11 +185,11 @@ private fun SliderWithTextAbove() = TakPreview {
 @DarkPreview
 @Composable
 private fun SliderWithTextBelow() = TakPreview {
-  var state by remember { mutableStateOf(1f) }
+  var state by remember { mutableFloatStateOf(1f) }
   Box(modifier = PreviewModifier) {
     TakSlider(
       value = state,
-      onValueChanged = { state = it },
+      onValueChange = { state = it },
       textPosition = TakSliderTextPosition.BelowThumb,
     )
   }
@@ -197,11 +198,11 @@ private fun SliderWithTextBelow() = TakPreview {
 @DarkPreview
 @Composable
 private fun SliderWithNoText() = TakPreview {
-  var state by remember { mutableStateOf(0.5f) }
+  var state by remember { mutableFloatStateOf(0.5f) }
   Box(modifier = PreviewModifier) {
     TakSlider(
       value = state,
-      onValueChanged = { state = it },
+      onValueChange = { state = it },
       textPosition = TakSliderTextPosition.None,
     )
   }
@@ -210,11 +211,11 @@ private fun SliderWithNoText() = TakPreview {
 @DarkPreview
 @Composable
 private fun Disabled() = TakPreview {
-  var state by remember { mutableStateOf(0.5f) }
+  var state by remember { mutableFloatStateOf(0.5f) }
   Box(modifier = PreviewModifier) {
     TakSlider(
       value = state,
-      onValueChanged = { state = it },
+      onValueChange = { state = it },
       enabled = false,
     )
   }

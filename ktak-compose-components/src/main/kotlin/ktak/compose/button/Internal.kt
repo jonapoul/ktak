@@ -9,31 +9,29 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ButtonColors
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.ButtonElevation
-import androidx.compose.material.LocalContentAlpha
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.ProvideTextStyle
-import androidx.compose.material.Surface
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-@Stable
 internal val RoundedEdgesSize = 2.dp
-
-@Stable
+internal val TakButtonIconSize = 16.dp
 internal val TakButtonRoundedEdges = RoundedCornerShape(RoundedEdgesSize)
+internal val TakButtonRoundedEdgesMid = RoundedCornerShape(0.dp)
 
-@Stable
 internal val TakButtonRoundedEdgesStart = RoundedCornerShape(
   topStart = RoundedEdgesSize,
   topEnd = 0.dp,
@@ -41,7 +39,6 @@ internal val TakButtonRoundedEdgesStart = RoundedCornerShape(
   bottomEnd = 0.dp,
 )
 
-@Stable
 internal val TakButtonRoundedEdgesEnd = RoundedCornerShape(
   topStart = 0.dp,
   topEnd = RoundedEdgesSize,
@@ -49,14 +46,8 @@ internal val TakButtonRoundedEdgesEnd = RoundedCornerShape(
   bottomEnd = RoundedEdgesSize,
 )
 
-@Stable
-internal val TakButtonRoundedEdgesMid = RoundedCornerShape(0.dp)
-
-@Stable
-internal val TakButtonIconSize = 16.dp
-
 /**
- * Copied from [androidx.compose.material.Button], but with the minimum width now configurable (but with the same
+ * Copied from [androidx.compose.material3.Button], but with the minimum width now configurable (but with the same
  * default)
  */
 @Composable
@@ -64,40 +55,39 @@ internal fun ButtonWithNoMinimumWidth(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
   enabled: Boolean = true,
-  interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-  elevation: ButtonElevation? = ButtonDefaults.elevation(),
   shape: Shape = MaterialTheme.shapes.small,
-  border: BorderStroke? = null,
   colors: ButtonColors = ButtonDefaults.buttonColors(),
+  border: BorderStroke? = null,
   contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+  interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
   minWidth: Dp = ButtonDefaults.MinWidth,
   content: @Composable RowScope.() -> Unit,
 ) {
-  val contentColor by colors.contentColor(enabled)
+  val containerColor = if (enabled) colors.containerColor else colors.disabledContainerColor
+  val contentColor = if (enabled) colors.contentColor else colors.disabledContentColor
   Surface(
     onClick = onClick,
-    modifier = modifier,
+    modifier = modifier.semantics { role = Role.Button },
     enabled = enabled,
     shape = shape,
-    color = colors.backgroundColor(enabled).value,
+    color = containerColor,
     contentColor = contentColor.copy(alpha = 1f),
     border = border,
-    elevation = elevation?.elevation(enabled, interactionSource)?.value ?: 0.dp,
+    shadowElevation = 0.dp,
     interactionSource = interactionSource,
   ) {
-    CompositionLocalProvider(LocalContentAlpha provides contentColor.alpha) {
-      ProvideTextStyle(
-        value = MaterialTheme.typography.button,
-      ) {
-        Row(
-          modifier = Modifier
-            .defaultMinSize(minWidth = minWidth, minHeight = ButtonDefaults.MinHeight)
-            .padding(contentPadding),
-          horizontalArrangement = Arrangement.Center,
-          verticalAlignment = Alignment.CenterVertically,
-          content = content,
-        )
-      }
+    CompositionLocalProvider(
+      LocalContentColor provides contentColor,
+      LocalTextStyle provides LocalTextStyle.current.merge(MaterialTheme.typography.labelLarge),
+    ) {
+      Row(
+        modifier = Modifier
+          .defaultMinSize(minWidth = minWidth, minHeight = ButtonDefaults.MinHeight)
+          .padding(contentPadding),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+      )
     }
   }
 }

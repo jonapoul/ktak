@@ -2,14 +2,13 @@ package ktak.compose.text
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.Color
 import ktak.compose.core.TakColors
 import ktak.compose.core.TakLegacyColors
 
-@Stable
+@Immutable
 public interface TakTextInputColors {
   @Composable
   public fun backgroundColor(enabled: Boolean, pressed: Boolean, error: Boolean): State<Color>
@@ -24,7 +23,6 @@ public interface TakTextInputColors {
   public fun textColor(enabled: Boolean, pressed: Boolean, error: Boolean): State<Color>
 }
 
-@Stable
 @Immutable
 public data class DefaultTakTextInputColors(
   val normalBackgroundColor: Color = TakColors.Ink,

@@ -8,20 +8,19 @@ import androidx.compose.ui.Modifier
 import ktak.compose.core.TakColors
 import ktak.compose.icons.TakIcons
 import ktak.compose.icons.utility.Walking
-import ktak.compose.preview.PreviewCallback
 
 internal val PreviewPositiveButton = TakDialogPositiveButton(
-  onClick = PreviewCallback,
+  onClick = {},
 )
 
 internal val PreviewNeutralButton = TakDialogNeutralButton(
   text = "FOOBAR",
   icon = TakIcons.Utility.Walking,
-  onClick = PreviewCallback,
+  onClick = {},
 )
 
 internal val PreviewNegativeButton = TakDialogNegativeButton(
-  onClick = PreviewCallback,
+  onClick = {},
 )
 
 @Composable

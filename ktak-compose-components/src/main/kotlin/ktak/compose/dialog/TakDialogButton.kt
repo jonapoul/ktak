@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.sp
 import ktak.compose.button.DefaultTakButtonColors
 import ktak.compose.button.TakButtonColors
 import ktak.compose.core.TakColors
-import ktak.compose.core.TakFonts
+import ktak.compose.core.TakFontFamily
 import ktak.compose.icons.TakIcons
 import ktak.compose.icons.sidemenu.Close
 import ktak.compose.icons.sidemenu.Confirm
@@ -122,7 +122,7 @@ internal fun RowScope.TakDialogButton(
 private val IconSize = 16.dp
 
 private val ButtonTextStyle = TextStyle(
-  fontFamily = TakFonts.Family,
+  fontFamily = TakFontFamily,
   fontSize = 12.sp,
   fontWeight = FontWeight.Bold,
   color = TakColors.Ink,

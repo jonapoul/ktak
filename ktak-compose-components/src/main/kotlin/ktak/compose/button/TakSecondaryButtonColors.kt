@@ -2,24 +2,20 @@ package ktak.compose.button
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.Color
 import ktak.compose.core.TakColors
 import ktak.compose.core.TakLegacyColors
 
-@Stable
+@Immutable
 public interface TakSecondaryButtonColors {
-  @Stable
   @Composable
   public fun backgroundColor(enabled: Boolean, pressed: Boolean): State<Color>
 
-  @Stable
   @Composable
   public fun foregroundColor(enabled: Boolean, pressed: Boolean): State<Color>
 
-  @Stable
   @Composable
   public fun borderColor(enabled: Boolean, pressed: Boolean): State<Color>
 }
@@ -42,7 +38,6 @@ public data class DefaultTakSecondaryButtonColors(
     normalBorderColor = color,
   )
 
-  @Stable
   @Composable
   override fun backgroundColor(enabled: Boolean, pressed: Boolean): State<Color> = rememberUpdatedState(
     newValue = when {
@@ -52,7 +47,6 @@ public data class DefaultTakSecondaryButtonColors(
     },
   )
 
-  @Stable
   @Composable
   override fun foregroundColor(enabled: Boolean, pressed: Boolean): State<Color> = rememberUpdatedState(
     newValue = when {
@@ -62,7 +56,6 @@ public data class DefaultTakSecondaryButtonColors(
     },
   )
 
-  @Stable
   @Composable
   override fun borderColor(enabled: Boolean, pressed: Boolean): State<Color> = rememberUpdatedState(
     newValue = when {

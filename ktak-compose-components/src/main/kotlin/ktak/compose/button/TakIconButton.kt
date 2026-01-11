@@ -36,13 +36,13 @@ import ktak.compose.icons.sidemenu.Add
 import ktak.compose.icons.sidemenu.Alpha
 import ktak.compose.icons.sidemenu.Settings
 import ktak.compose.preview.DarkPreview
-import ktak.compose.preview.PreviewCallback
 import ktak.compose.preview.TakPreview
 
 @Composable
 public fun TakIconButton(
   icon: ImageVector,
   contentDescription: String,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier,
   isError: Boolean = false,
   isDisabled: Boolean = false,
@@ -51,7 +51,6 @@ public fun TakIconButton(
   interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
   contentScale: ContentScale = ContentScale.Fit,
   iconSize: DpSize = DefaultTakIconButtonSize,
-  onClick: () -> Unit,
 ) {
   val isPressed by interactionSource.collectIsPressedAsState()
   val backgroundColor by colors.backgroundColor(!isDisabled, isPressed, isError)
@@ -136,7 +135,7 @@ private fun Add() = TakPreview {
   TakIconButton(
     icon = TakIcons.SideMenu.Add,
     contentDescription = "",
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -146,7 +145,7 @@ private fun AddBigger() = TakPreview {
   TakIconButton(
     icon = TakIcons.SideMenu.Add,
     contentDescription = "",
-    onClick = PreviewCallback,
+    onClick = {},
     iconSize = DpSize(72.dp, 72.dp),
   )
 }
@@ -157,7 +156,7 @@ private fun Alpha() = TakPreview {
   TakIconButton(
     icon = TakIcons.SideMenu.Alpha,
     contentDescription = "",
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -167,7 +166,7 @@ private fun Settings() = TakPreview {
   TakIconButton(
     icon = TakIcons.SideMenu.Settings,
     contentDescription = "",
-    onClick = PreviewCallback,
+    onClick = {},
   )
 }
 
@@ -177,7 +176,7 @@ private fun SettingsError() = TakPreview {
   TakIconButton(
     icon = TakIcons.SideMenu.Settings,
     contentDescription = "",
-    onClick = PreviewCallback,
+    onClick = {},
     isError = true,
   )
 }
@@ -188,7 +187,7 @@ private fun SettingsDisabled() = TakPreview {
   TakIconButton(
     icon = TakIcons.SideMenu.Settings,
     contentDescription = "",
-    onClick = PreviewCallback,
+    onClick = {},
     isDisabled = true,
   )
 }

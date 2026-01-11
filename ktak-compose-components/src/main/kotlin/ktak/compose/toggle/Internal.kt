@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ktak.compose.core.TakColors
-import ktak.compose.core.TakFonts
+import ktak.compose.core.TakFontFamily
 import kotlin.math.roundToInt
 
 @Composable
@@ -36,7 +36,7 @@ internal fun TakToggleCommon(
   thumbOffset: Dp,
   isChecked: Boolean,
   isEnabled: Boolean,
-  onCheckedChanged: ((Boolean) -> Unit)?,
+  onCheckedChange: ((Boolean) -> Unit)?,
   colors: TakToggleColors,
   dimensions: TakToggleDimensions,
   thumbContents: (@Composable BoxScope.() -> Unit)?,
@@ -60,7 +60,7 @@ internal fun TakToggleCommon(
         mod.clickable(
           interactionSource = remember { MutableInteractionSource() },
           indication = null,
-          onClick = { onCheckedChanged?.invoke(!isChecked) },
+          onClick = { onCheckedChange?.invoke(!isChecked) },
         )
       }
       mod
@@ -118,7 +118,7 @@ internal val TrackShape = RoundedCornerShape(corner = CornerSize(size = 8.dp))
 
 // Thumb defaults
 internal val LargeThumbTextStyle = TextStyle(
-  fontFamily = TakFonts.Family,
+  fontFamily = TakFontFamily,
   fontSize = 10.sp,
   fontWeight = FontWeight.Bold,
   color = TakColors.Cloud,

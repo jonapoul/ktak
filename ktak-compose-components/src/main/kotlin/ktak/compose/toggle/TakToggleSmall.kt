@@ -14,7 +14,7 @@ public fun TakToggleSmall(
   isChecked: Boolean,
   modifier: Modifier = Modifier,
   isEnabled: Boolean = true,
-  onCheckedChanged: ((Boolean) -> Unit)? = null,
+  onCheckedChange: ((Boolean) -> Unit)? = null,
   colors: TakToggleSmallColors = DefaultTakToggleSmallColors(),
   dimensions: TakToggleDimensions = DefaultTakToggleDimensions.small(),
 ) {
@@ -23,7 +23,7 @@ public fun TakToggleSmall(
     thumbOffset = dimensions.trackWidth - dimensions.thumbWidth,
     isChecked = isChecked,
     isEnabled = isEnabled,
-    onCheckedChanged = onCheckedChanged,
+    onCheckedChange = onCheckedChange,
     colors = colors,
     dimensions = dimensions,
     thumbContents = null,
@@ -34,26 +34,26 @@ public fun TakToggleSmall(
 @Composable
 private fun SmallEnabledUnchecked() = TakPreview {
   var isChecked by remember { mutableStateOf(false) }
-  TakToggleSmall(isChecked = isChecked, isEnabled = true, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleSmall(isChecked = isChecked, isEnabled = true, onCheckedChange = { isChecked = !isChecked })
 }
 
 @DarkPreview
 @Composable
 private fun SmallEnabledChecked() = TakPreview {
   var isChecked by remember { mutableStateOf(true) }
-  TakToggleSmall(isChecked = isChecked, isEnabled = true, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleSmall(isChecked = isChecked, isEnabled = true, onCheckedChange = { isChecked = !isChecked })
 }
 
 @DarkPreview
 @Composable
 private fun SmallDisabledUnchecked() = TakPreview {
   var isChecked by remember { mutableStateOf(false) }
-  TakToggleSmall(isChecked = isChecked, isEnabled = false, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleSmall(isChecked = isChecked, isEnabled = false, onCheckedChange = { isChecked = !isChecked })
 }
 
 @DarkPreview
 @Composable
 private fun SmallDisabledChecked() = TakPreview {
   var isChecked by remember { mutableStateOf(true) }
-  TakToggleSmall(isChecked = isChecked, isEnabled = false, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleSmall(isChecked = isChecked, isEnabled = false, onCheckedChange = { isChecked = !isChecked })
 }

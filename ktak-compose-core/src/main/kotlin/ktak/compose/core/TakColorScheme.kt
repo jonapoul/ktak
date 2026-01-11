@@ -1,5 +1,9 @@
+@file:Suppress("UnusedReceiverParameter")
+
 package ktak.compose.core
 
+import androidx.compose.material3.CardColors
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -70,3 +74,12 @@ public object TakColors {
 
   public val Gamma: Color = Color(color = 0xFF9DFFAF)
 }
+
+@Stable
+@Composable
+public fun takCardColors(): CardColors = CardDefaults.cardColors(
+  containerColor = TakColors.Sand,
+  contentColor = TakColors.Ink,
+  disabledContainerColor = TakColors.Ash,
+  disabledContentColor = TakColors.Stone,
+)

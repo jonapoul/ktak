@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +23,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import ktak.compose.core.TakTextStyles
+import ktak.compose.core.H3
+import ktak.compose.core.TakFontFamily
 import ktak.compose.icons.TakIcons
 import ktak.compose.icons.input.Search
 import ktak.compose.icons.utility.Walking
@@ -33,14 +34,14 @@ import ktak.compose.preview.TakPreview
 @Composable
 public fun TakTextInput(
   value: String,
-  onValueChanged: (String) -> Unit,
+  onValueChange: (String) -> Unit,
   hint: String,
   modifier: Modifier = Modifier,
   startIcon: ImageVector? = null,
   endIcon: ImageVector? = null,
   enabled: Boolean = true,
   readOnly: Boolean = false,
-  textStyle: TextStyle = TakTextStyles.H3,
+  textStyle: TextStyle = TakFontFamily.H3,
   error: Boolean = false,
   colors: TakTextInputColors = DefaultTakTextInputColors(),
   dimensions: TakTextInputDimensions = DefaultTakTextInputDimensions(),
@@ -67,8 +68,7 @@ public fun TakTextInput(
           entered -> enteredBorder(borderColor, smallThicknessPx, largeThicknessPx)
           else -> bottomBorder(borderColor, smallThicknessPx)
         }
-      }
-      .clickable(
+      }.clickable(
         interactionSource = interactionSource,
         indication = null,
         enabled = enabled,
@@ -86,7 +86,7 @@ public fun TakTextInput(
         val textColor by colors.textColor(enabled, pressed, error)
         BasicTextField(
           value = value,
-          onValueChange = onValueChanged,
+          onValueChange = onValueChange,
           modifier = Modifier.padding(padding),
           enabled = enabled,
           readOnly = readOnly,
@@ -101,7 +101,7 @@ public fun TakTextInput(
           Text(
             modifier = Modifier.padding(padding),
             text = hint,
-            style = TakTextStyles.H3,
+            style = TakFontFamily.H3,
             color = hintColor,
           )
         }
@@ -119,7 +119,7 @@ private fun StartIcon() = TakPreview {
   TakTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Walking",
     startIcon = TakIcons.Utility.Walking,
   )
@@ -132,7 +132,7 @@ private fun StartIconDisabled() = TakPreview {
   TakTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Walking",
     startIcon = TakIcons.Utility.Walking,
     enabled = false,
@@ -146,7 +146,7 @@ private fun EmptySearch() = TakPreview {
   TakTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
     endIcon = TakIcons.Input.Search,
   )
@@ -159,7 +159,7 @@ private fun FilledSearch() = TakPreview {
   TakTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
     endIcon = TakIcons.Input.Search,
   )
@@ -172,7 +172,7 @@ private fun ErrorSearch() = TakPreview {
   TakTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
     endIcon = TakIcons.Input.Search,
     error = true,
@@ -186,7 +186,7 @@ private fun ErrorEmpty() = TakPreview {
   TakTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
     endIcon = TakIcons.Input.Search,
     error = true,
@@ -200,7 +200,7 @@ private fun Disabled() = TakPreview {
   TakTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
     endIcon = TakIcons.Input.Search,
     enabled = false,

@@ -12,12 +12,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -25,10 +25,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastForEach
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import ktak.compose.core.TakTextStyles
+import kotlinx.collections.immutable.toImmutableList
+import ktak.compose.core.H4
+import ktak.compose.core.TakFontFamily
+import ktak.compose.core.TakTypography
 import ktak.compose.preview.DarkPreview
 import ktak.compose.preview.TakPreview
 
@@ -37,14 +43,15 @@ public fun TakSegmentedControl(
   activeButtonId: TakSegmentedControlButtonId,
   buttons: ImmutableList<TakSegmentedControlButton>,
   modifier: Modifier = Modifier,
+  buttonModifier: Modifier = Modifier,
   isDisabled: Boolean = false,
   colors: TakSegmentedControlColors = DefaultTakSegmentedControlColors(),
-  textStyle: TextStyle = TakTextStyles.H4,
+  textStyle: TextStyle = TakTypography.headlineMedium,
 ) {
   Row(
-    modifier = Modifier.wrapContentHeight(),
+    modifier = modifier.wrapContentHeight(),
   ) {
-    buttons.forEach { button ->
+    buttons.fastForEach { button ->
       val isFirst = button == buttons.first()
       val isLast = button == buttons.last()
       val shape = when {
@@ -55,7 +62,7 @@ public fun TakSegmentedControl(
       }
 
       TakSegmentedControlButton(
-        modifier = modifier,
+        modifier = buttonModifier,
         text = button.text,
         shape = shape,
         isActive = button.id == activeButtonId,
@@ -70,7 +77,6 @@ public fun TakSegmentedControl(
 
 public typealias TakSegmentedControlButtonId = Long
 
-@Stable
 @Immutable
 public class TakSegmentedControlButton(
   public val text: String,
@@ -84,12 +90,12 @@ public class TakSegmentedControlButton(
 private fun RowScope.TakSegmentedControlButton(
   text: String,
   shape: Shape,
+  onClick: () -> Unit,
   modifier: Modifier = Modifier,
   isActive: Boolean = false,
   isDisabled: Boolean = false,
   colors: TakSegmentedControlColors = DefaultTakSegmentedControlColors(),
-  textStyle: TextStyle = TakTextStyles.H4,
-  onClick: () -> Unit,
+  textStyle: TextStyle = TakFontFamily.H4,
 ) {
   val foregroundColor by colors.foregroundColor(!isDisabled, isActive)
   val backgroundColor by colors.backgroundColor(!isDisabled, isActive)
@@ -121,15 +127,24 @@ private fun RowScope.TakSegmentedControlButton(
 
 @DarkPreview
 @Composable
-private fun Regular() = TakPreview {
-  var activeId by remember { mutableStateOf(1L) }
+private fun TakSegmentedControlPreview(
+  @PreviewParameter(SegmentedControlParameterProvider::class) params: ImmutableList<String>,
+) = TakPreview {
+  var activeId by remember { mutableLongStateOf(0L) }
   TakSegmentedControl(
     modifier = Modifier,
     activeButtonId = activeId,
-    buttons = persistentListOf(
-      TakSegmentedControlButton(text = "ABCD", id = 1, onActivated = { activeId = it }),
-      TakSegmentedControlButton(text = "WXYZ", id = 2, onActivated = { activeId = it }),
-      TakSegmentedControlButton(text = "1234", id = 3, onActivated = { activeId = it }),
-    ),
+    buttons = params
+      .mapIndexed { i, text -> TakSegmentedControlButton(text, id = i.toLong(), onActivated = { activeId = it }) }
+      .toImmutableList(),
   )
 }
+
+private class SegmentedControlParameterProvider : CollectionPreviewParameterProvider<ImmutableList<String>>(
+  listOf(
+    persistentListOf("A", "B", "C"),
+    persistentListOf("ABCD", "WXYZ", "1234"),
+    persistentListOf("ABCD", "WXYZ"),
+    persistentListOf("ABC", "DEF", "GHI", "JKL", "MNO"),
+  ),
+)

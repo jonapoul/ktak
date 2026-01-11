@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,32 +23,32 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import ktak.compose.core.TakTextStyles
+import ktak.compose.core.H3
+import ktak.compose.core.TakFontFamily
 import ktak.compose.icons.TakIcons
 import ktak.compose.icons.input.Message
 import ktak.compose.icons.utility.Walking
 import ktak.compose.preview.DarkPreview
-import ktak.compose.preview.PreviewCallback
 import ktak.compose.preview.TakPreview
 
 @Composable
 public fun TakMessageTextInput(
   value: String,
-  onValueChanged: (String) -> Unit,
+  onValueChange: (String) -> Unit,
   hint: String,
+  onClickSend: () -> Unit,
   modifier: Modifier = Modifier,
   startIcon: ImageVector? = null,
   endIcon: ImageVector? = TakIcons.Input.Message,
   enabled: Boolean = true,
   readOnly: Boolean = false,
-  textStyle: TextStyle = TakTextStyles.H3,
+  textStyle: TextStyle = TakFontFamily.H3,
   error: Boolean = false,
   colors: TakTextInputColors = DefaultTakTextInputColors(),
   dimensions: TakTextInputDimensions = DefaultTakTextInputDimensions(),
   cornerRadius: Dp = 22.dp,
   textInteractionSource: MutableInteractionSource = remember { MutableInteractionSource() },
   buttonInteractionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-  onClickSend: () -> Unit,
 ) {
   val entered = value.isNotBlank()
   val pressed by textInteractionSource.collectIsPressedAsState()
@@ -72,7 +72,7 @@ public fun TakMessageTextInput(
         val textColor by colors.textColor(enabled, pressed, error)
         BasicTextField(
           value = value,
-          onValueChange = onValueChanged,
+          onValueChange = onValueChange,
           modifier = Modifier.padding(padding),
           enabled = enabled,
           readOnly = readOnly,
@@ -87,7 +87,7 @@ public fun TakMessageTextInput(
           Text(
             modifier = Modifier.padding(padding),
             text = hint,
-            style = TakTextStyles.H3,
+            style = TakFontFamily.H3,
             color = hintColor,
           )
         }
@@ -124,10 +124,10 @@ private fun StartIcon() = TakPreview {
   TakMessageTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Walking",
     startIcon = TakIcons.Utility.Walking,
-    onClickSend = PreviewCallback,
+    onClickSend = {},
   )
 }
 
@@ -138,9 +138,9 @@ private fun EmptySearch() = TakPreview {
   TakMessageTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
-    onClickSend = PreviewCallback,
+    onClickSend = {},
   )
 }
 
@@ -151,9 +151,9 @@ private fun FilledSearch() = TakPreview {
   TakMessageTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
-    onClickSend = PreviewCallback,
+    onClickSend = {},
   )
 }
 
@@ -164,10 +164,10 @@ private fun ErrorSearch() = TakPreview {
   TakMessageTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
     error = true,
-    onClickSend = PreviewCallback,
+    onClickSend = {},
   )
 }
 
@@ -178,9 +178,9 @@ private fun ErrorEmpty() = TakPreview {
   TakMessageTextInput(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     hint = "Search",
     error = true,
-    onClickSend = PreviewCallback,
+    onClickSend = {},
   )
 }

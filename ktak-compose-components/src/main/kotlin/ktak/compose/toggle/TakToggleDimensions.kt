@@ -5,7 +5,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-@Stable
+@Immutable
 public interface TakToggleDimensions {
   public val height: Dp
   public val thumbElevation: Dp
@@ -14,7 +14,6 @@ public interface TakToggleDimensions {
   public val trackWidth: Dp
 }
 
-@Stable
 @Immutable
 public data class DefaultTakToggleDimensions(
   override val height: Dp,
@@ -31,8 +30,13 @@ public data class DefaultTakToggleDimensions(
       thumbBorderWidth: Dp = 0.5.dp,
       thumbWidth: Dp = 70.dp,
       trackWidth: Dp = 140.dp,
-    ): TakToggleDimensions =
-      DefaultTakToggleDimensions(height, thumbElevation, thumbBorderWidth, thumbWidth, trackWidth)
+    ): TakToggleDimensions = DefaultTakToggleDimensions(
+      height = height,
+      thumbElevation = thumbElevation,
+      thumbBorderWidth = thumbBorderWidth,
+      thumbWidth = thumbWidth,
+      trackWidth = trackWidth,
+    )
 
     @Stable
     public fun small(
@@ -41,7 +45,12 @@ public data class DefaultTakToggleDimensions(
       thumbBorderWidth: Dp = 0.5.dp,
       thumbWidth: Dp = 28.dp,
       trackWidth: Dp = 47.dp,
-    ): TakToggleDimensions =
-      DefaultTakToggleDimensions(height, thumbElevation, thumbBorderWidth, thumbWidth, trackWidth)
+    ): TakToggleDimensions = DefaultTakToggleDimensions(
+      height = height,
+      thumbElevation = thumbElevation,
+      thumbBorderWidth = thumbBorderWidth,
+      thumbWidth = thumbWidth,
+      trackWidth = trackWidth,
+    )
   }
 }
