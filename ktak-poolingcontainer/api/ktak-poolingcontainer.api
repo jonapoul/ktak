@@ -1,0 +1,12 @@
+public final class androidx/customview/poolingcontainer/PoolingContainer {
+	public static final fun addPoolingContainerListener (Landroid/view/View;Landroidx/customview/poolingcontainer/PoolingContainerListener;)V
+	public static final fun isPoolingContainer (Landroid/view/View;)Z
+	public static final fun isWithinPoolingContainer (Landroid/view/View;)Z
+	public static final fun removePoolingContainerListener (Landroid/view/View;Landroidx/customview/poolingcontainer/PoolingContainerListener;)V
+	public static final fun setPoolingContainer (Landroid/view/View;Z)V
+}
+
+public abstract interface class androidx/customview/poolingcontainer/PoolingContainerListener {
+	public abstract fun onRelease ()V
+}
+

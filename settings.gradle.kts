@@ -27,7 +27,7 @@ includeBuild("build-logic")
  include(":ktak-core")
 // include(":ktak-dagger")
 // include(":ktak-plugin")
-// include(":ktak-poolingcontainer")
+ include(":ktak-poolingcontainer")
  include(":ktak-res")
 // include(":ktak-ui")
 
