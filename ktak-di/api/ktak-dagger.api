@@ -1,0 +1,12 @@
+public abstract interface class ktak/dagger/TakInjector {
+	public abstract fun getVmFactory ()Landroidx/lifecycle/ViewModelProvider$Factory;
+}
+
+public abstract class ktak/dagger/TakViewModelFactory : androidx/lifecycle/ViewModelProvider$Factory {
+	public fun <init> ()V
+	public fun create (Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;
+	public fun create (Ljava/lang/Class;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+	public fun create (Lkotlin/reflect/KClass;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+	protected abstract fun getProviders ()Ljava/util/Map;
+}
+
