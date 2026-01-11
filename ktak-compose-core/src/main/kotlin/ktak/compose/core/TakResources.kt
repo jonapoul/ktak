@@ -24,7 +24,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import timber.log.Timber
+import com.atakmap.coremap.log.Log
 
 /**
  * Mostly copies of [androidx.compose.ui.res] methods, but with a [LocalTakComposeContext] instead of a regular
@@ -145,7 +145,7 @@ public fun takPainterResource(@DrawableRes id: Int): Painter {
 
 private fun loadBitmap(res: Resources, @DrawableRes id: Int): ImageBitmap = try {
   ImageBitmap.imageResource(res, id)
-} catch (e: Exception) {
-  Timber.w(e, "Failed loading bitmap resource $id from $res")
+} catch (e: Resources.NotFoundException) {
+  Log.w("loadBitmap", "Failed loading bitmap resource $id from $res", e)
   throw e
 }

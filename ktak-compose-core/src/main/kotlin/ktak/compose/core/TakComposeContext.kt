@@ -19,7 +19,6 @@ public class TakComposeContext(public val contexts: TakContexts) : ContextWrappe
 
   override fun getApplicationContext(): Context = applicationContext
 
-  // Useful in the debugger, otherwise it only shows up as a ContextWrapper
   override fun toString(): String = "TakComposeContext(${contexts.plugin}, ${contexts.app})"
 
   /**

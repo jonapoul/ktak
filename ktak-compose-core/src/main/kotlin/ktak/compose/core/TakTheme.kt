@@ -1,9 +1,9 @@
 package ktak.compose.core
 
-import androidx.compose.material.Colors
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Shapes
-import androidx.compose.material.Typography
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 
 /**
@@ -11,13 +11,13 @@ import androidx.compose.runtime.Composable
  */
 @Composable
 public fun TakTheme(
-  colors: Colors = TakColors.colors,
-  shapes: Shapes = TakShapes,
-  typography: Typography = TakTypography,
+  colorScheme: ColorScheme = takColorScheme(),
+  shapes: Shapes = takShapes(),
+  typography: Typography = takTypography(colorScheme),
   content: @Composable () -> Unit,
 ) {
   MaterialTheme(
-    colors = colors,
+    colorScheme = colorScheme,
     shapes = shapes,
     typography = typography,
     content = content,
