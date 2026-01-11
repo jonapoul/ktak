@@ -1,8 +1,8 @@
 package ktak.plugin
 
 import android.annotation.SuppressLint
+import com.atakmap.coremap.log.Log
 import ktak.core.PluginContext
-import timber.log.Timber
 import java.io.File
 
 public object TakNativeLoader {
@@ -14,7 +14,7 @@ public object TakNativeLoader {
    * properly.   If it is desirable to use this in a plugin, it will need to be a direct copy in a
    * non-conflicting package name.
    */
-  @Suppress("DEPRECATION")
+  @Suppress("DEPRECATION", "TooGenericExceptionCaught")
   @Synchronized
   public fun init(pluginContext: PluginContext) {
     if (nativeLibraryDir == null) {
@@ -24,7 +24,7 @@ public object TakNativeLoader {
           .nativeLibraryDir
         nativeLibraryDir = nativeDir
       } catch (e: Exception) {
-        Timber.e(e)
+        Log.e("TakNativeLoader", "Failed initializing nativeLibraryDir", e)
         error("Native library loading will fail, unable to grab the nativeLibraryDir from ${pluginContext.packageName}")
       }
     }

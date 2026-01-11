@@ -1,0 +1,18 @@
+public abstract interface class ktak/plugin/HasDocumentedIntentFilter {
+	public abstract fun intentFilter ()Lcom/atakmap/android/ipc/AtakBroadcast$DocumentedIntentFilter;
+}
+
+public final class ktak/plugin/TakNativeLoader {
+	public static final field INSTANCE Lktak/plugin/TakNativeLoader;
+	public final fun init (Lktak/core/PluginContext;)V
+	public final fun loadLibrary (Ljava/lang/String;)V
+}
+
+public abstract class ktak/plugin/TakPlugin : gov/tak/api/plugin/IPlugin {
+	public fun <init> (Lgov/tak/api/plugin/IServiceController;)V
+	protected final fun getAppContext ()Lktak/core/AppContext;
+	protected final fun getContexts ()Lktak/core/TakContexts;
+	protected final fun getMapView ()Lcom/atakmap/android/maps/MapView;
+	protected final fun getPluginContext ()Lktak/core/PluginContext;
+}
+
