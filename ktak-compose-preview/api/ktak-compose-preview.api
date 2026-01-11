@@ -1,0 +1,11 @@
+public abstract interface annotation class ktak/compose/preview/DarkPreview : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class ktak/compose/preview/TakLandscapePreview : java/lang/annotation/Annotation {
+}
+
+public final class ktak/compose/preview/TakPreviewKt {
+	public static final fun TakHalfPreview (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TakPreview (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+

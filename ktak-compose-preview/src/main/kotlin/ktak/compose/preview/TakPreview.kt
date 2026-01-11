@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.Surface
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -22,9 +22,10 @@ import ktak.core.PluginContext
 @Composable
 public fun TakPreview(modifier: Modifier = Modifier, content: @Composable () -> Unit): Unit = TakTheme {
   CompositionLocalProvider(LocalTakComposeContext provides previewComposeContext()) {
-    Surface(modifier = modifier) {
-      content()
-    }
+    Surface(
+      modifier = modifier,
+      content = content,
+    )
   }
 }
 
