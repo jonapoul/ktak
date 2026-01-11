@@ -28,7 +28,7 @@ includeBuild("build-logic")
 // include(":ktak-dagger")
 // include(":ktak-plugin")
 // include(":ktak-poolingcontainer")
-// include(":ktak-res")
+ include(":ktak-res")
 // include(":ktak-ui")
 
 enableFeaturePreview("STABLE_CONFIGURATION_CACHE")
