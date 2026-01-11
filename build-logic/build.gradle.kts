@@ -1,32 +1,54 @@
+import java.util.Properties
+
 plugins {
   `kotlin-dsl`
 }
 
-val javaVersion = properties["javaVersion"].toString()
+val props = Properties().also { it.load(file("../gradle.properties").reader()) }
+val javaInt = props["ktak.javaVersion"]?.toString()?.toInt() ?: error("Failed getting java version from $props")
+val javaVersion = JavaVersion.toVersion(javaInt)
 
 java {
-  sourceCompatibility = JavaVersion.toVersion(javaVersion)
-  targetCompatibility = JavaVersion.toVersion(javaVersion)
+  sourceCompatibility = javaVersion
+  targetCompatibility = javaVersion
 }
 
-kotlinDslPluginOptions {
-  jvmTarget.set(javaVersion)
+kotlin {
+  jvmToolchain(javaInt)
+}
+
+tasks.validatePlugins {
+  enableStricterValidation = true
+  failOnWarning = true
 }
 
 dependencies {
-  implementation(libs.plugin.agp)
-  implementation(libs.plugin.androidCacheFix)
-  implementation(libs.plugin.blueprint.core)
-  implementation(libs.plugin.blueprint.recipes)
-  implementation(libs.plugin.dependencyGuard)
-  implementation(libs.plugin.detekt)
-  implementation(libs.plugin.dokka)
-  implementation(libs.plugin.kotlin)
-  implementation(libs.plugin.ktlint)
-  implementation(libs.plugin.licensee)
-  implementation(libs.plugin.publish)
-  implementation(libs.plugin.spotless)
+  fun compileOnlyPlugin(plugin: Provider<PluginDependency>) =
+    compileOnly(plugin.map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version.requiredVersion}" })
 
-  // https://stackoverflow.com/a/70878181/15634757
-  implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
+  compileOnlyPlugin(libs.plugins.abiValidator)
+  compileOnlyPlugin(libs.plugins.agp)
+  compileOnlyPlugin(libs.plugins.androidCacheFix)
+  compileOnlyPlugin(libs.plugins.compose)
+  compileOnlyPlugin(libs.plugins.dependencyAnalysis)
+  compileOnlyPlugin(libs.plugins.dependencyGuard)
+  compileOnlyPlugin(libs.plugins.detekt)
+  compileOnlyPlugin(libs.plugins.dokka)
+  compileOnlyPlugin(libs.plugins.kotlin.android)
+  compileOnlyPlugin(libs.plugins.kotlin.compose)
+  compileOnlyPlugin(libs.plugins.licensee)
+  compileOnlyPlugin(libs.plugins.publish)
+}
+
+gradlePlugin {
+  plugins {
+    operator fun String.invoke(impl: String) = register(this) {
+      id = this@invoke
+      implementationClass = impl
+    }
+
+    "ktak.convention.resources"(impl = "ktak.convention.ConventionResources")
+    "ktak.module.android"(impl = "ktak.module.ModuleAndroid")
+    "ktak.module.compose"(impl = "ktak.module.ModuleCompose")
+  }
 }

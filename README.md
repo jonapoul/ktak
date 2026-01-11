@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/ktak.png" />
+  <img src="docs/ktak.png" alt="ktak"/>
 </p>
 
 <p align="center">
@@ -9,9 +9,6 @@
 </p>
 
 ## Summary
-
-> - ***K = Kotlin***
-> - ***TAK = Tactical Assault Kit***
 
 This is a set of libraries to hold a bunch of common components and utility classes/functions that I find useful for developing ATAK plugins using Kotlin. Also includes a framework for developing plugin UIs with Jetpack Compose.
 
@@ -34,8 +31,8 @@ dependencies {
   implementation("dev.jonpoulton.ktak:res:${latestVersion}")
   implementation("dev.jonpoulton.ktak:ui:${latestVersion}")
 
-  // Dependency Injection via Dagger
-  implementation("dev.jonpoulton.ktak:dagger:${latestVersion}")
+  // Dependency Injection base utilities (framework-agnostic)
+  implementation("dev.jonpoulton.ktak:di:${latestVersion}")
 
   // Jetpack Compose
   implementation("dev.jonpoulton.ktak:compose-components:${latestVersion}")
@@ -47,6 +44,7 @@ dependencies {
 ```
 
 ## TODO
+
 - Fix janky icons
 - Write docs?
   - Add sample plugin project?
