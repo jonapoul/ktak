@@ -5,10 +5,12 @@ import android.content.ContextWrapper
 import com.atak.plugins.impl.PluginContextProvider
 import gov.tak.api.plugin.IServiceController
 
-public class PluginContext(context: Context) : ContextWrapper(context)
+public class PluginContext : ContextWrapper {
+  public constructor(context: Context) : super(context)
 
-public fun PluginContext(serviceController: IServiceController): PluginContext = PluginContext(
-  context = serviceController
-    .getService(PluginContextProvider::class.java)
-    .pluginContext,
-)
+  public constructor(serviceController: IServiceController) : super(
+    serviceController
+      .getService(PluginContextProvider::class.java)
+      .pluginContext,
+  )
+}
