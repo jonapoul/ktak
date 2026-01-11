@@ -15,11 +15,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.SortByProximity: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSortByProximity
+
+private val privateSortByProximity: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "SortByProximity",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -111,12 +111,8 @@ public val SideMenuTakIcons.SortByProximity: ImageVector
         arcTo(1f, 1f, 0f, false, true, 17f, 18f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

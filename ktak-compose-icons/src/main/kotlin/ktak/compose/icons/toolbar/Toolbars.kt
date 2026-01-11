@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Toolbars: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateToolbars
+
+private val privateToolbars: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Toolbars",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -183,12 +183,8 @@ public val ToolbarTakIcons.Toolbars: ImageVector
         lineTo(30.2381f, 32.3914f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

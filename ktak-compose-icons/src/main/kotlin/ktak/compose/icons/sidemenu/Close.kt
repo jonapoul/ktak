@@ -23,39 +23,39 @@ import ktak.compose.preview.DarkPreview
 @Stable
 @Composable
 public fun SideMenuTakIcons.Close(strokeWidth: Float): ImageVector = remember(strokeWidth) {
-  ImageVector.Builder(
-    name = "Close",
-    defaultWidth = 36.dp,
-    defaultHeight = 37.dp,
-    viewportWidth = 36f,
-    viewportHeight = 37f,
-  ).apply {
-    path(
-      fill = SolidColor(Color.Transparent),
-      stroke = SolidColor(TakColors.Sand),
-      strokeLineWidth = strokeWidth,
-      strokeLineCap = Round,
-      strokeLineJoin = Miter,
-      strokeLineMiter = 4f,
-      pathFillType = NonZero,
-    ) {
-      moveTo(10.2759f, 10.7759f)
-      lineTo(25.7241f, 26.2241f)
-    }
-    path(
-      fill = SolidColor(Color.Transparent),
-      stroke = SolidColor(TakColors.Sand),
-      strokeLineWidth = strokeWidth,
-      strokeLineCap = Round,
-      strokeLineJoin = Miter,
-      strokeLineMiter = 4f,
-      pathFillType = NonZero,
-    ) {
-      moveTo(25.7241f, 10.7759f)
-      lineTo(10.2759f, 26.2241f)
-    }
-  }
-    .build()
+  ImageVector
+    .Builder(
+      name = "Close",
+      defaultWidth = 36.dp,
+      defaultHeight = 37.dp,
+      viewportWidth = 36f,
+      viewportHeight = 37f,
+    ).apply {
+      path(
+        fill = SolidColor(Color.Transparent),
+        stroke = SolidColor(TakColors.Sand),
+        strokeLineWidth = strokeWidth,
+        strokeLineCap = Round,
+        strokeLineJoin = Miter,
+        strokeLineMiter = 4f,
+        pathFillType = NonZero,
+      ) {
+        moveTo(10.2759f, 10.7759f)
+        lineTo(25.7241f, 26.2241f)
+      }
+      path(
+        fill = SolidColor(Color.Transparent),
+        stroke = SolidColor(TakColors.Sand),
+        strokeLineWidth = strokeWidth,
+        strokeLineCap = Round,
+        strokeLineJoin = Miter,
+        strokeLineMiter = 4f,
+        pathFillType = NonZero,
+      ) {
+        moveTo(25.7241f, 10.7759f)
+        lineTo(10.2759f, 26.2241f)
+      }
+    }.build()
 }
 
 public val SideMenuTakIcons.Close: ImageVector

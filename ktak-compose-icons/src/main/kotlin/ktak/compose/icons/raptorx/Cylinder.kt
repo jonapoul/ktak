@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.Cylinder: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCylinder
+
+private val privateCylinder: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Cylinder",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -161,12 +161,8 @@ public val RaptorXTakIcons.Cylinder: ImageVector
         arcTo(0.6316f, 0.6316f, 0.0f, false, true, 7.6316f, 5.436f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

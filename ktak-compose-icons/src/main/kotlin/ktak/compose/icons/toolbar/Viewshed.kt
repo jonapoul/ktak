@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Viewshed: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateViewshed
+
+private val privateViewshed: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Viewshed",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -169,12 +169,8 @@ public val ToolbarTakIcons.Viewshed: ImageVector
         curveTo(21.2166f, 10.7781f, 21.608f, 10.3869f, 21.608f, 9.9041f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

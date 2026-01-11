@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.Pyramid: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePyramid
+
+private val privatePyramid: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Pyramid",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -123,12 +123,8 @@ public val RaptorXTakIcons.Pyramid: ImageVector
         curveTo(19.5084f, 25.6401f, 18.5532f, 25.8268f, 17.4679f, 25.9338f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

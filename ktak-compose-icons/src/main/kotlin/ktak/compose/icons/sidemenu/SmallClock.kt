@@ -14,11 +14,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.SmallClock: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSmallClock
+
+private val privateSmallClock: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "SmallClock",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -159,12 +159,8 @@ public val SideMenuTakIcons.SmallClock: ImageVector
         curveTo(12.4011f, 8.3462f, 7.8461f, 12.9011f, 7.8461f, 18.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

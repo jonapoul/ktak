@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Forward: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateForward
+
+private val privateForward: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Forward",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -39,12 +39,8 @@ public val UtilityTakIcons.Forward: ImageVector
         lineTo(19.3333f, 14.7729f)
         lineTo(10.875f, 6.0417f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

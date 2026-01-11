@@ -15,11 +15,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.Filter: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateFilter
+
+private val privateFilter: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Filter",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -146,12 +146,8 @@ public val SideMenuTakIcons.Filter: ImageVector
         arcToRelative(2.5f, 2.5f, 0f, true, true, 5f, 0f)
         arcToRelative(2.5f, 2.5f, 0f, true, true, -5f, 0f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

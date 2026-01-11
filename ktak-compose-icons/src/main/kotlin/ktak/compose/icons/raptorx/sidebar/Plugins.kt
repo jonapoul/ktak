@@ -15,11 +15,11 @@ import ktak.compose.icons.RaptorXSidebarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXSidebarTakIcons.Plugins: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePlugins
+
+private val privatePlugins: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Plugins",
       defaultWidth = 30.0.dp,
       defaultHeight = 30.0.dp,
@@ -126,12 +126,8 @@ public val RaptorXSidebarTakIcons.Plugins: ImageVector
           close()
         }
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Contacts: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateContacts
+
+private val privateContacts: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Contacts",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -162,12 +162,8 @@ public val ToolbarTakIcons.Contacts: ImageVector
         curveTo(27.8735f, 14.269f, 28.2032f, 14.0587f, 29.5127f, 14.0587f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Walking: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateWalking
+
+private val privateWalking: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Walking",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -122,12 +122,8 @@ public val UtilityTakIcons.Walking: ImageVector
         curveTo(7.0638f, 26.5339f, 7.4359f, 27.4927f, 8.266f, 27.8505f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.ReportIssue: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateReportIssue
+
+private val privateReportIssue: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ReportIssue",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -67,12 +67,8 @@ public val RaptorXTakIcons.ReportIssue: ImageVector
         horizontalLineTo(14.3954f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -16,11 +16,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.HideAlternate: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateHideAlternate
+
+private val privateHideAlternate: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "HideAlternate",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -95,12 +95,8 @@ public val SideMenuTakIcons.HideAlternate: ImageVector
         horizontalLineTo(23.9873f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

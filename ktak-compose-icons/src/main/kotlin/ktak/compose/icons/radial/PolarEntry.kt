@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.PolarEntry: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePolarEntry
+
+private val privatePolarEntry: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "PolarEntry",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -150,12 +150,8 @@ public val RadialTakIcons.PolarEntry: ImageVector
         horizontalLineTo(21f)
         verticalLineTo(28f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

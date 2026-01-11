@@ -15,11 +15,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.ManageFavorite: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateManageFavorite
+
+private val privateManageFavorite: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ManageFavorite",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -155,12 +155,8 @@ public val RaptorXTakIcons.ManageFavorite: ImageVector
         curveTo(23.0f, 20.2178f, 22.8993f, 20.0498f, 22.7751f, 20.0498f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

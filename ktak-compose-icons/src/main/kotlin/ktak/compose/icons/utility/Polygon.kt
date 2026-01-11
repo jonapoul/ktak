@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Polygon: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePolygon
+
+private val privatePolygon: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Polygon",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -44,12 +44,8 @@ public val UtilityTakIcons.Polygon: ImageVector
         lineTo(14.5f, 4f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.PairingLine: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePairingLine
+
+private val privatePairingLine: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "PairingLine",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -72,12 +72,8 @@ public val RadialTakIcons.PairingLine: ImageVector
         lineTo(28.5638f, 5.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

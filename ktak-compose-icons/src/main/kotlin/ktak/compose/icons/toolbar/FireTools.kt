@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.FireTools: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateFireTools
+
+private val privateFireTools: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "FireTools",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -99,12 +99,8 @@ public val ToolbarTakIcons.FireTools: ImageVector
         curveTo(14.5f, 17.5742f, 17.0742f, 15.0f, 20.25f, 15.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.Dip: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDip
+
+private val privateDip: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Dip",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -70,12 +70,8 @@ public val MarkersTakIcons.Dip: ImageVector
         lineToRelative(-1.4142f, -1.4142f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

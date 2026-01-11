@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Radio: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRadio
+
+private val privateRadio: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Radio",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -215,12 +215,8 @@ public val ToolbarTakIcons.Radio: ImageVector
         curveTo(21.3215f, 14.881f, 20.7185f, 14.278f, 19.9775f, 14.278f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

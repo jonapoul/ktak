@@ -15,12 +15,9 @@ import ktak.compose.icons.MarkersTakIcons
 import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
-public val MarkersTakIcons.ThreeDimensionalMap: ImageVector
-  get() {
-    if (nullableIcons != null) {
-      return nullableIcons!!
-    }
-    nullableIcons = ImageVector.Builder(
+private val privateThreedimensionalmap: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ThreeDimensionalMap",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -668,12 +665,11 @@ public val MarkersTakIcons.ThreeDimensionalMap: ImageVector
           close()
         }
       }
-    }
-      .build()
-    return nullableIcons!!
-  }
+    }.build()
+}
 
-private var nullableIcons: ImageVector? = null
+public val MarkersTakIcons.ThreeDimensionalMap: ImageVector
+  get() = privateThreedimensionalmap
 
 @Composable
 @DarkPreview

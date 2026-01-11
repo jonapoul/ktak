@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.Bluetooth: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateBluetooth
+
+private val privateBluetooth: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Bluetooth",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -49,12 +49,8 @@ public val RadialTakIcons.Bluetooth: ImageVector
         moveTo(16.8008f, 17.345f)
         lineTo(11f, 23.1458f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

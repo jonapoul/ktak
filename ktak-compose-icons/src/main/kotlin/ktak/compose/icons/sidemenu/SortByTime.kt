@@ -14,11 +14,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.SortByTime: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSortByTime
+
+private val privateSortByTime: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "SortByTime",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -104,12 +104,8 @@ public val SideMenuTakIcons.SortByTime: ImageVector
         curveTo(19.234f, 8.5769f, 16.5769f, 11.234f, 16.5769f, 14.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

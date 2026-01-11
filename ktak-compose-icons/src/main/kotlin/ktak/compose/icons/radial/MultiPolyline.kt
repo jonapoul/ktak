@@ -17,11 +17,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.MultiPolyline: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMultiPolyline
+
+private val privateMultiPolyline: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "MultiPolyline",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -121,12 +121,8 @@ public val RadialTakIcons.MultiPolyline: ImageVector
         lineTo(30.9999f, 9.3649f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

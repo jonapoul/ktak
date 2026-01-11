@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Maps: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMaps
+
+private val privateMaps: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Maps",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -71,10 +71,7 @@ public val ToolbarTakIcons.Maps: ImageVector
         close()
       }
     }.build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+}
 
 @Composable
 @DarkPreview

@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.Damaged: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDamaged
+
+private val privateDamaged: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Damaged",
       defaultWidth = 34.0.dp,
       defaultHeight = 35.0.dp,
@@ -71,10 +71,7 @@ public val MarkersTakIcons.Damaged: ImageVector
         close()
       }
     }.build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+}
 
 @Composable
 @DarkPreview

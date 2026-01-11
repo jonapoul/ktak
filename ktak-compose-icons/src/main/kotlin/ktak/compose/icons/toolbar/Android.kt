@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Android: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateAndroid
+
+private val privateAndroid: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Android",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -141,12 +141,8 @@ public val ToolbarTakIcons.Android: ImageVector
         curveTo(22.5603f, 11.7367f, 22.1463f, 11.3227f, 22.1463f, 10.8137f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

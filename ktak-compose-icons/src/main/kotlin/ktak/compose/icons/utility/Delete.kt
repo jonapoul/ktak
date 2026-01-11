@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Delete: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDelete
+
+private val privateDelete: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Delete",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -50,12 +50,8 @@ public val UtilityTakIcons.Delete: ImageVector
         moveTo(22.45f, 7.5167f)
         lineTo(7.5167f, 22.45f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

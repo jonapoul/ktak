@@ -1,0 +1,1977 @@
+public final class ktak/compose/icons/DropdownTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/DropdownTakIcons;
+}
+
+public final class ktak/compose/icons/InputTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/InputTakIcons;
+}
+
+public final class ktak/compose/icons/MapControlTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/MapControlTakIcons;
+}
+
+public final class ktak/compose/icons/MarkersTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/MarkersTakIcons;
+}
+
+public final class ktak/compose/icons/NavigationTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/NavigationTakIcons;
+}
+
+public final class ktak/compose/icons/RadialTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/RadialTakIcons;
+}
+
+public final class ktak/compose/icons/RaptorXSidebarTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/RaptorXSidebarTakIcons;
+}
+
+public final class ktak/compose/icons/RaptorXTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/RaptorXTakIcons;
+}
+
+public final class ktak/compose/icons/SideMenuTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/SideMenuTakIcons;
+}
+
+public final class ktak/compose/icons/TakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/TakIcons;
+	public final fun getDropdown ()Lktak/compose/icons/DropdownTakIcons;
+	public final fun getInput ()Lktak/compose/icons/InputTakIcons;
+	public final fun getMapControl ()Lktak/compose/icons/MapControlTakIcons;
+	public final fun getMarkers ()Lktak/compose/icons/MarkersTakIcons;
+	public final fun getNavigation ()Lktak/compose/icons/NavigationTakIcons;
+	public final fun getRadial ()Lktak/compose/icons/RadialTakIcons;
+	public final fun getRaptorX ()Lktak/compose/icons/RaptorXTakIcons;
+	public final fun getRaptorXSidebar ()Lktak/compose/icons/RaptorXSidebarTakIcons;
+	public final fun getSideMenu ()Lktak/compose/icons/SideMenuTakIcons;
+	public final fun getToolbar ()Lktak/compose/icons/ToolbarTakIcons;
+	public final fun getUtility ()Lktak/compose/icons/UtilityTakIcons;
+}
+
+public final class ktak/compose/icons/ToolbarTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/ToolbarTakIcons;
+}
+
+public final class ktak/compose/icons/UtilityTakIcons {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/icons/UtilityTakIcons;
+}
+
+public final class ktak/compose/icons/dropdown/AddHostileKt {
+	public static final fun getAddHostile (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/CircleKt {
+	public static final fun getCircle (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/FreeformKt {
+	public static final fun getFreeform (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/HostileGoToKt {
+	public static final fun getHostileGoTo (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/HostileManagerKt {
+	public static final fun getHostileManager (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/HostileSpiKt {
+	public static final fun getHostileSpi (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/LassoKt {
+	public static final fun getLasso (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/PolygonKt {
+	public static final fun getPolygon (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/RAndBBullseyeKt {
+	public static final fun getRAndBBullseye (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/RAndBCircleKt {
+	public static final fun getRAndBCircle (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/RAndBDynamicLineKt {
+	public static final fun getRAndBDynamicLine (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/RAndBLineKt {
+	public static final fun getRAndBLine (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/RotationLockAltKt {
+	public static final fun getRotationLockAlt (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/RotationLockKt {
+	public static final fun getRotationLock (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/SquareKt {
+	public static final fun getSquare (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/ThreeDimensionalKt {
+	public static final fun getThreeDimensional (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/ThreeDimensionalLockAltKt {
+	public static final fun getThreeDimensionalLockAlt (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/dropdown/ThreeDimensionalLockKt {
+	public static final fun getThreeDimensionalLock (Lktak/compose/icons/DropdownTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/input/MessageKt {
+	public static final fun getMessage (Lktak/compose/icons/InputTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/input/SearchKt {
+	public static final fun getSearch (Lktak/compose/icons/InputTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/CompassKt {
+	public static final fun getCompass (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/LockOnSelfActiveAltKt {
+	public static final fun getLockOnSelfActiveAlt (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/LockOnSelfActiveKt {
+	public static final fun getLockOnSelfActive (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/LockOnSelfKt {
+	public static final fun getLockOnSelf (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/ThreeDimensionalCompassDirectionKt {
+	public static final fun getThreeDimensionalCompassDirection (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/ThreeDimensionalCompassKt {
+	public static final fun getThreeDimensionalCompass (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/ThreeDimensionalCompassTiltKt {
+	public static final fun getThreeDimensionalCompassTilt (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/mapcontrol/ZoomControlKt {
+	public static final fun getZoomControl (Lktak/compose/icons/MapControlTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/AlarmGammaKt {
+	public static final fun getAlarmGamma (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/AlarmNeutronKt {
+	public static final fun getAlarmNeutron (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/AltDipGrayKt {
+	public static final fun getAltDipGray (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/AltDipGreenKt {
+	public static final fun getAltDipGreen (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/BlackKt {
+	public static final fun getBlack (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/BlueKt {
+	public static final fun getBlue (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/CheckpointBlueKt {
+	public static final fun getCheckpointBlue (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/CheckpointGreenKt {
+	public static final fun getCheckpointGreen (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/CheckpointRedKt {
+	public static final fun getCheckpointRed (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/CheckpointYellowKt {
+	public static final fun getCheckpointYellow (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/ChemEffectKt {
+	public static final fun getChemEffect (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DamagedKt {
+	public static final fun getDamaged (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DipKt {
+	public static final fun getDip (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DoubleRoundBlueKt {
+	public static final fun getDoubleRoundBlue (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DoubleRoundGreenKt {
+	public static final fun getDoubleRoundGreen (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DoubleRoundRedKt {
+	public static final fun getDoubleRoundRed (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DoubleRoundYellowKt {
+	public static final fun getDoubleRoundYellow (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint1ActiveKt {
+	public static final fun getDpPoint1Active (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint1InactiveKt {
+	public static final fun getDpPoint1Inactive (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint1LockedKt {
+	public static final fun getDpPoint1Locked (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint2ActiveKt {
+	public static final fun getDpPoint2Active (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint2InactiveKt {
+	public static final fun getDpPoint2Inactive (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint2LockedKt {
+	public static final fun getDpPoint2Locked (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint3ActiveKt {
+	public static final fun getDpPoint3Active (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint3InactiveKt {
+	public static final fun getDpPoint3Inactive (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/DpPoint3LockedKt {
+	public static final fun getDpPoint3Locked (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/EmergencyKt {
+	public static final fun getEmergency (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/ForestKt {
+	public static final fun getForest (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/FriendlyDirectionKt {
+	public static final fun getFriendlyDirection (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/FriendlyKt {
+	public static final fun getFriendly (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/GenericKt {
+	public static final fun getGeneric (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/GrayKt {
+	public static final fun getGray (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/GreenKt {
+	public static final fun getGreen (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/HostileKt {
+	public static final fun getHostile (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/ImportantKt {
+	public static final fun getImportant (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/IwmdtKt {
+	public static final fun getIwmdt (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/LargeReticleKt {
+	public static final fun getLargeReticle (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/LightBlueKt {
+	public static final fun getLightBlue (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/LimeKt {
+	public static final fun getLime (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/LollipopKt {
+	public static final fun getLollipop (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/MapPingFlashKt {
+	public static final fun getMapPingFlash (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/MaroonKt {
+	public static final fun getMaroon (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/MoneyshotKt {
+	public static final fun getMoneyshot (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/MortarKt {
+	public static final fun getMortar (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/NaPresenceKt {
+	public static final fun getNaPresence (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/NavyKt {
+	public static final fun getNavy (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/NeutralKt {
+	public static final fun getNeutral (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/NucEffectKt {
+	public static final fun getNucEffect (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/OffscreenIndicatorKt {
+	public static final fun getOffscreenIndicator (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/OpenCircleKt {
+	public static final fun getOpenCircle (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/OrangeKt {
+	public static final fun getOrange (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/PicMarkerKt {
+	public static final fun getPicMarker (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/PinKt {
+	public static final fun getPin (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/PresenceCurrentKt {
+	public static final fun getPresenceCurrent (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/PresenceDeadKt {
+	public static final fun getPresenceDead (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/PresenceStaleKt {
+	public static final fun getPresenceStale (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/PurpleKt {
+	public static final fun getPurple (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/RedKt {
+	public static final fun getRed (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/SelfKt {
+	public static final fun getSelf (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/SpotKt {
+	public static final fun getSpot (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/TealKt {
+	public static final fun getTeal (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/TeamHumanKt {
+	public static final fun getTeamHuman (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/ThreeDimensionalMapErrorKt {
+	public static final fun getThreeDimensionalMapError (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/ThreeDimensionalMapKt {
+	public static final fun getThreeDimensionalMap (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/UnknownKt {
+	public static final fun getUnknown (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/VioletKt {
+	public static final fun getViolet (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/WhiteStarKt {
+	public static final fun getWhiteStar (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/markers/YellowKt {
+	public static final fun getYellow (Lktak/compose/icons/MarkersTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/BloodhoundNavLitKt {
+	public static final fun getBloodhoundNavLit (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/BloodhoundNavUnlitKt {
+	public static final fun getBloodhoundNavUnlit (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/BloodhoundRouteDisabledKt {
+	public static final fun getBloodhoundRouteDisabled (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/BloodhoundRouteKt {
+	public static final fun getBloodhoundRoute (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointRerouteActiveKt {
+	public static final fun getCheckpointRerouteActive (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointRerouteInactiveKt {
+	public static final fun getCheckpointRerouteInactive (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointRightKt {
+	public static final fun getCheckpointRight (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointSlowDownKt {
+	public static final fun getCheckpointSlowDown (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointSpeedUpKt {
+	public static final fun getCheckpointSpeedUp (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointStopKt {
+	public static final fun getCheckpointStop (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointStraightKt {
+	public static final fun getCheckpointStraight (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointVeerLeftKt {
+	public static final fun getCheckpointVeerLeft (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/CheckpointVeerRightKt {
+	public static final fun getCheckpointVeerRight (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RouteNavigationDangerKt {
+	public static final fun getRouteNavigationDanger (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RouteNavigationHardLeftKt {
+	public static final fun getRouteNavigationHardLeft (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RouteNavigationHardRightKt {
+	public static final fun getRouteNavigationHardRight (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RouteNavigationLeftKt {
+	public static final fun getRouteNavigationLeft (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RouteNavigationNoEntryKt {
+	public static final fun getRouteNavigationNoEntry (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RoverReceptionDisabledKt {
+	public static final fun getRoverReceptionDisabled (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RoverReceptionEnabled1Kt {
+	public static final fun getRoverReceptionEnabled1 (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RoverReceptionEnabled2Kt {
+	public static final fun getRoverReceptionEnabled2 (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RoverReceptionEnabled3Kt {
+	public static final fun getRoverReceptionEnabled3 (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RoverReceptionEnabledKt {
+	public static final fun getRoverReceptionEnabled (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/navigation/RoverReceptionOffKt {
+	public static final fun getRoverReceptionOff (Lktak/compose/icons/NavigationTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/AddHostileKt {
+	public static final fun getAddHostile (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/AngleUnitsKt {
+	public static final fun getAngleUnits (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/BackKt {
+	public static final fun getBack (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/BlastRingsKt {
+	public static final fun getBlastRings (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/BloodhoundKt {
+	public static final fun getBloodhound (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/BluetoothKt {
+	public static final fun getBluetooth (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/BreadcrumbsKt {
+	public static final fun getBreadcrumbs (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/BullseyeKt {
+	public static final fun getBullseye (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CameraKt {
+	public static final fun getCamera (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CasKt {
+	public static final fun getCas (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CffAltKt {
+	public static final fun getCffAlt (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CffKt {
+	public static final fun getCff (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CffPlusKt {
+	public static final fun getCffPlus (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ChatKt {
+	public static final fun getChat (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ClampKt {
+	public static final fun getClamp (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ClearTracksKt {
+	public static final fun getClearTracks (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CloseKt {
+	public static final fun getClose (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CompassRoseKt {
+	public static final fun getCompassRose (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ConnectionsKt {
+	public static final fun getConnections (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/CopyKt {
+	public static final fun getCopy (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DataPackageKt {
+	public static final fun getDataPackage (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DegGridKt {
+	public static final fun getDegGrid (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DegKt {
+	public static final fun getDeg (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DegMagKt {
+	public static final fun getDegMag (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DegMilKt {
+	public static final fun getDegMil (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DegTrueKt {
+	public static final fun getDegTrue (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DeleteKt {
+	public static final fun getDelete (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DetailsProgressKt {
+	public static final fun getDetailsProgress (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DisplayKt {
+	public static final fun getDisplay (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DistUnitKt {
+	public static final fun getDistUnit (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DistanceLockKt {
+	public static final fun getDistanceLock (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/DropPinKt {
+	public static final fun getDropPin (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/EditKt {
+	public static final fun getEdit (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/EnterCoordinatesKt {
+	public static final fun getEnterCoordinates (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ExpandKt {
+	public static final fun getExpand (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/FahRedxKt {
+	public static final fun getFahRedx (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/FineKt {
+	public static final fun getFine (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/FovDirectionKt {
+	public static final fun getFovDirection (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/FovSizeKt {
+	public static final fun getFovSize (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/FovVisibilityKt {
+	public static final fun getFovVisibility (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/GeofenceKt {
+	public static final fun getGeofence (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/GoToKt {
+	public static final fun getGoTo (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/GpsErrorKt {
+	public static final fun getGpsError (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/GreenFlagKt {
+	public static final fun getGreenFlag (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/HostileKt {
+	public static final fun getHostile (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/HostileListKt {
+	public static final fun getHostileList (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/IdKt {
+	public static final fun getId (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ImageOverlayKt {
+	public static final fun getImageOverlay (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/KmmKt {
+	public static final fun getKmm (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/LabelKt {
+	public static final fun getLabel (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/LockKt {
+	public static final fun getLock (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/LrfSlideKt {
+	public static final fun getLrfSlide (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ManualPointEntryKt {
+	public static final fun getManualPointEntry (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/MgrsLocationKt {
+	public static final fun getMgrsLocation (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/MiddlePointKt {
+	public static final fun getMiddlePoint (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/MilsGridKt {
+	public static final fun getMilsGrid (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/MilsKt {
+	public static final fun getMils (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/MilsMagKt {
+	public static final fun getMilsMag (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/MultiPolylineKt {
+	public static final fun getMultiPolyline (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/NinelineKt {
+	public static final fun getNineline (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/NmKt {
+	public static final fun getNm (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/NoPointKt {
+	public static final fun getNoPoint (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/PairingLineKt {
+	public static final fun getPairingLine (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/PairingLineToSelfKt {
+	public static final fun getPairingLineToSelf (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/PolarEntryKt {
+	public static final fun getPolarEntry (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/RangeKt {
+	public static final fun getRange (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/RedsMsdsKt {
+	public static final fun getRedsMsds (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/RotateKt {
+	public static final fun getRotate (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/SendKt {
+	public static final fun getSend (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/SupportKt {
+	public static final fun getSupport (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/TaskingKt {
+	public static final fun getTasking (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/TrackDetailsKt {
+	public static final fun getTrackDetails (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/UnitFtKt {
+	public static final fun getUnitFt (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/VideoKt {
+	public static final fun getVideo (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/radial/ViewshedLineKt {
+	public static final fun getViewshedLine (Lktak/compose/icons/RadialTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/AboutKt {
+	public static final fun getAbout (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/AddFavoriteKt {
+	public static final fun getAddFavorite (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/AppKt {
+	public static final fun getApp (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/AudioKt {
+	public static final fun getAudio (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/BoxKt {
+	public static final fun getBox (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/CacheCleanerKt {
+	public static final fun getCacheCleaner (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/CameraKt {
+	public static final fun getCamera (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/CircleKt {
+	public static final fun getCircle (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConeKt {
+	public static final fun getCone (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConnectToMapSetElevationKt {
+	public static final fun getConnectToMapSetElevation (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConnectToMapSetImageryKt {
+	public static final fun getConnectToMapSetImagery (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConnectToServerElevationKt {
+	public static final fun getConnectToServerElevation (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConnectToServerImageryKt {
+	public static final fun getConnectToServerImagery (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConnectionsKt {
+	public static final fun getConnections (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConvertElevationKt {
+	public static final fun getConvertElevation (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ConvertImageryKt {
+	public static final fun getConvertImagery (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/CylinderKt {
+	public static final fun getCylinder (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/DefaultHeadingKt {
+	public static final fun getDefaultHeading (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/DefaultHeadingTiltKt {
+	public static final fun getDefaultHeadingTilt (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/DefaultTiltKt {
+	public static final fun getDefaultTilt (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/DevicesKt {
+	public static final fun getDevices (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/EllipseKt {
+	public static final fun getEllipse (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/EllipsoidKt {
+	public static final fun getEllipsoid (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/EventLogKt {
+	public static final fun getEventLog (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/FileKt {
+	public static final fun getFile (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/FilesKt {
+	public static final fun getFiles (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/FreeformKt {
+	public static final fun getFreeform (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/GeoPingKt {
+	public static final fun getGeoPing (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/GlobeViewKt {
+	public static final fun getGlobeView (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/GoToAreaKt {
+	public static final fun getGoToArea (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/GoToLocationKt {
+	public static final fun getGoToLocation (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ImageKt {
+	public static final fun getImage (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/KeepInViewKt {
+	public static final fun getKeepInView (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/KmlKmzExportKt {
+	public static final fun getKmlKmzExport (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/KmlKmzImportKt {
+	public static final fun getKmlKmzImport (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ManageFavoriteKt {
+	public static final fun getManageFavorite (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/MapSetBuilderKt {
+	public static final fun getMapSetBuilder (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/MediaKt {
+	public static final fun getMedia (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/NavigationLockKt {
+	public static final fun getNavigationLock (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/NewGlobeKt {
+	public static final fun getNewGlobe (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/NewKt {
+	public static final fun getNew (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/NoteKt {
+	public static final fun getNote (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/OpenKt {
+	public static final fun getOpen (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PackageKt {
+	public static final fun getPackage (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PathKt {
+	public static final fun getPath (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PlacemakersKt {
+	public static final fun getPlacemakers (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PlaybackKt {
+	public static final fun getPlayback (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PluginManagerKt {
+	public static final fun getPluginManager (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PolygonAltKt {
+	public static final fun getPolygonAlt (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PolygonKt {
+	public static final fun getPolygon (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ProjectCleanerKt {
+	public static final fun getProjectCleaner (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ProjectSettingsKt {
+	public static final fun getProjectSettings (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PropertiesKt {
+	public static final fun getProperties (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/PyramidKt {
+	public static final fun getPyramid (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/R2d2Kt {
+	public static final fun getR2d2 (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/RAndBLineKt {
+	public static final fun getRAndBLine (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/RangeRingsKt {
+	public static final fun getRangeRings (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/RaptorXHelpKt {
+	public static final fun getRaptorXHelp (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/RectangleKt {
+	public static final fun getRectangle (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ReportIssueKt {
+	public static final fun getReportIssue (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/SaveAsKt {
+	public static final fun getSaveAs (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/SaveKt {
+	public static final fun getSave (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ScreenshotKt {
+	public static final fun getScreenshot (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/SearchKt {
+	public static final fun getSearch (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ServerKt {
+	public static final fun getServer (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ServerPasswordKt {
+	public static final fun getServerPassword (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/ShpKt {
+	public static final fun getShp (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/SquareKt {
+	public static final fun getSquare (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/SuppressedDevicesKt {
+	public static final fun getSuppressedDevices (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/SystemMessagesKt {
+	public static final fun getSystemMessages (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/TerrainDiscoveryKt {
+	public static final fun getTerrainDiscovery (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/TextBoxKt {
+	public static final fun getTextBox (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/TextLabelKt {
+	public static final fun getTextLabel (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/UrlKt {
+	public static final fun getUrl (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/UserPreferencesKt {
+	public static final fun getUserPreferences (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/VideoKt {
+	public static final fun getVideo (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/WedgeKt {
+	public static final fun getWedge (Lktak/compose/icons/RaptorXTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/CitySearchKt {
+	public static final fun getCitySearch (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/ConnectionsKt {
+	public static final fun getConnections (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/DevicesKt {
+	public static final fun getDevices (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/EventLogKt {
+	public static final fun getEventLog (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/ExplorerKt {
+	public static final fun getExplorer (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/FilesKt {
+	public static final fun getFiles (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/MediaKt {
+	public static final fun getMedia (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/OverlaysKt {
+	public static final fun getOverlays (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/PlaybackKt {
+	public static final fun getPlayback (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/PluginsKt {
+	public static final fun getPlugins (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/PointDropperKt {
+	public static final fun getPointDropper (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/PropertiesKt {
+	public static final fun getProperties (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/R2d2Kt {
+	public static final fun getR2d2 (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/ServerKt {
+	public static final fun getServer (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/raptorx/sidebar/SystemMessagesKt {
+	public static final fun getSystemMessages (Lktak/compose/icons/RaptorXSidebarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/AddKt {
+	public static final fun getAdd (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/AddTrackKt {
+	public static final fun getAddTrack (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/AlphaKt {
+	public static final fun getAlpha (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/AlphaReverseKt {
+	public static final fun getAlphaReverse (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/AttachKt {
+	public static final fun getAttach (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/BackKt {
+	public static final fun getBack (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/BookmarkDefaultKt {
+	public static final fun getBookmarkDefault (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/BookmarkSelectedKt {
+	public static final fun getBookmarkSelected (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/BulkSelectKt {
+	public static final fun getBulkSelect (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ChatKt {
+	public static final fun getChat (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ChatUnreadKt {
+	public static final fun getChatUnread (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/CloseKt {
+	public static final fun Close (Lktak/compose/icons/SideMenuTakIcons;FLandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getClose (Lktak/compose/icons/SideMenuTakIcons;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ColorPickerKt {
+	public static final fun getColorPicker (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ConfirmKt {
+	public static final fun Confirm (Lktak/compose/icons/SideMenuTakIcons;FLandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+	public static final fun getConfirm (Lktak/compose/icons/SideMenuTakIcons;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/CopyKt {
+	public static final fun getCopy (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DeleteKt {
+	public static final fun getDelete (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DictationKt {
+	public static final fun getDictation (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DigitalPointerKt {
+	public static final fun getDigitalPointer (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DigitalPointeractiveKt {
+	public static final fun getDigitalPointeractive (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DownKt {
+	public static final fun getDown (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DownloadCompleteKt {
+	public static final fun getDownloadComplete (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DownloadErrorKt {
+	public static final fun getDownloadError (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/DownloadKt {
+	public static final fun getDownload (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/EditKt {
+	public static final fun getEdit (Lktak/compose/icons/SideMenuTakIcons;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ElevationKt {
+	public static final fun getElevation (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ExportKt {
+	public static final fun getExport (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/FavoriteKt {
+	public static final fun getFavorite (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/FavoriteSelectedKt {
+	public static final fun getFavoriteSelected (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/FilterKt {
+	public static final fun getFilter (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/FolderKt {
+	public static final fun getFolder (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/FullscreenAlternateKt {
+	public static final fun getFullscreenAlternate (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/FullscreenKt {
+	public static final fun getFullscreen (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/GalleryKt {
+	public static final fun getGallery (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/GeoPackageKt {
+	public static final fun getGeoPackage (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/GhostKt {
+	public static final fun getGhost (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/GridKt {
+	public static final fun getGrid (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HandleShadeKt {
+	public static final fun getHandleShade (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HashtagKt {
+	public static final fun getHashtag (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HideAlternateKt {
+	public static final fun getHideAlternate (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HideKt {
+	public static final fun getHide (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HintKt {
+	public static final fun getHint (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HistoryKt {
+	public static final fun getHistory (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HomeSettingsKt {
+	public static final fun getHomeSettings (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/HostileKt {
+	public static final fun getHostile (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/IdKt {
+	public static final fun getId (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ImageryKt {
+	public static final fun getImagery (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/LinkKt {
+	public static final fun getLink (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ListViewKt {
+	public static final fun getListView (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/LowBatteryKt {
+	public static final fun getLowBattery (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/MaxBrightnessKt {
+	public static final fun getMaxBrightness (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/MetricsKt {
+	public static final fun getMetrics (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/MinBrightnessKt {
+	public static final fun getMinBrightness (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/NavigateAlternativeKt {
+	public static final fun getNavigateAlternate (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/NavigateKt {
+	public static final fun getNavigate (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/NetworkKt {
+	public static final fun getNetwork (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/NumericKt {
+	public static final fun getNumeric (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/OpacityKt {
+	public static final fun getOpacity (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/PhoneKt {
+	public static final fun getPhone (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/PointKt {
+	public static final fun getPoint (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/PrefixKt {
+	public static final fun getPrefix (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RemarksAlternateKt {
+	public static final fun getRemarksAlternate (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RemarksKt {
+	public static final fun getRemarks (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RemoveKt {
+	public static final fun getRemove (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RemoveTrackKt {
+	public static final fun getRemoveTrack (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ReverseKt {
+	public static final fun getReverse (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RotationKt {
+	public static final fun getRotation (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RoutesKt {
+	public static final fun getRoutes (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RoverAdminKt {
+	public static final fun getRoverAdmin (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RoverNwActiveKt {
+	public static final fun getRoverNwActive (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RoverNwConfigureKt {
+	public static final fun getRoverNwConfigure (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RoverNwInactiveKt {
+	public static final fun getRoverNwInactive (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RoverNwInternalKt {
+	public static final fun getRoverNwInternal (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/RulerKt {
+	public static final fun getRuler (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ScaleKt {
+	public static final fun getScale (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SdCardKt {
+	public static final fun getSdCard (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SearchTrackKt {
+	public static final fun getSearchTrack (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SelectionViewKt {
+	public static final fun getSelectionView (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SendAlternativeKt {
+	public static final fun getSendAlternate (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SendKt {
+	public static final fun getSend (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SensorKt {
+	public static final fun getSensor (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SettingsKt {
+	public static final fun getSettings (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SmallClockKt {
+	public static final fun getSmallClock (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SortByProximityKt {
+	public static final fun getSortByProximity (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SortByStatusKt {
+	public static final fun getSortByStatus (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SortByTimeKt {
+	public static final fun getSortByTime (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SortByUnreadKt {
+	public static final fun getSortByUnread (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/Ss2Kt {
+	public static final fun getSs2 (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SurveyKt {
+	public static final fun getSurvey (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SyncDownloadKt {
+	public static final fun getSyncDownload (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SyncFailedKt {
+	public static final fun getSyncFailed (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/SyncSuccessKt {
+	public static final fun getSyncSuccess (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/ToEarthKt {
+	public static final fun getToEarth (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/sidemenu/UpKt {
+	public static final fun getUp (Lktak/compose/icons/SideMenuTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/AndroidKt {
+	public static final fun getAndroid (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/BlankKt {
+	public static final fun getBlank (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/BloodhoundKt {
+	public static final fun getBloodhound (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/BrightnessKt {
+	public static final fun getBrightness (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/CameraKt {
+	public static final fun getCamera (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/CasevacKt {
+	public static final fun getCasevac (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/CenterKt {
+	public static final fun getCenter (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/CloseKt {
+	public static final fun getClose (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/CollapseKt {
+	public static final fun getCollapse (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ContactsKt {
+	public static final fun getContacts (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/DataPackageKt {
+	public static final fun getDataPackage (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/DeleteKt {
+	public static final fun getDelete (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/DrawKt {
+	public static final fun getDraw (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ElevationKt {
+	public static final fun getElevation (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ExportKt {
+	public static final fun getExport (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/FileKt {
+	public static final fun getFile (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/FireToolsKt {
+	public static final fun getFireTools (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/GalleryKt {
+	public static final fun getGallery (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/GoToKt {
+	public static final fun getGoTo (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/GridKt {
+	public static final fun getGrid (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/GroupChatKt {
+	public static final fun getGroupChat (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/HamburgerKt {
+	public static final fun getHamburger (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ImportKt {
+	public static final fun getImport (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/InfoKt {
+	public static final fun getInfo (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/LassoKt {
+	public static final fun getLasso (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/MapsKt {
+	public static final fun getMaps (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/MarkerKt {
+	public static final fun getMarker (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/MoreKt {
+	public static final fun getMore (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/NightvisionKt {
+	public static final fun getNightvision (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/NotificationsKt {
+	public static final fun getNotifications (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/OrientationKt {
+	public static final fun getOrientation (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/OverlayManagerKt {
+	public static final fun getOverlayManager (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/PluginsKt {
+	public static final fun getPlugins (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/PointAtIntersectKt {
+	public static final fun getPointAtIntersect (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/PointAtSelfKt {
+	public static final fun getPointAtSelf (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/PointDropperKt {
+	public static final fun getPointDropper (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/PowerKt {
+	public static final fun getPower (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/QuickNavKt {
+	public static final fun getQuickNav (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/QuickPicKt {
+	public static final fun getQuickPic (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/RadioKt {
+	public static final fun getRadio (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/RangeAndBearingKt {
+	public static final fun getRangeAndBearing (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/RedXKt {
+	public static final fun getRedX (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ResectionKt {
+	public static final fun getResection (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/RestartKt {
+	public static final fun getRestart (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/RoutesKt {
+	public static final fun getRoutes (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/RubberSheetKt {
+	public static final fun getRubberSheet (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ServerKt {
+	public static final fun getServer (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/SettingsKt {
+	public static final fun getSettings (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ToolbarsKt {
+	public static final fun getToolbars (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/TrackHistoryKt {
+	public static final fun getTrackHistory (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/UpdateLocationKt {
+	public static final fun getUpdateLocation (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/VideoKt {
+	public static final fun getVideo (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/toolbar/ViewshedKt {
+	public static final fun getViewshed (Lktak/compose/icons/ToolbarTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/AddKt {
+	public static final fun getAdd (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/AircraftKt {
+	public static final fun getAircraft (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/BulkSelectionEmptyKt {
+	public static final fun getBulkSelectionEmpty (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/BulkSelectionFilledKt {
+	public static final fun getBulkSelectionFilled (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/CheckEmptyKt {
+	public static final fun getCheckEmpty (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/CheckSelectedKt {
+	public static final fun getCheckSelected (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/CollapseKt {
+	public static final fun getCollapse (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/DeleteKt {
+	public static final fun getDelete (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/DownloadKt {
+	public static final fun getDownload (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/DrawingKt {
+	public static final fun getDrawing (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/EditKt {
+	public static final fun getEdit (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/ExpandKt {
+	public static final fun getExpand (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/ExportKt {
+	public static final fun getExport (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/ForwardKt {
+	public static final fun getForward (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/InfoKt {
+	public static final fun getInfo (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/MapsKt {
+	public static final fun getMaps (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/NinelineKt {
+	public static final fun getNineline (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/PointerKt {
+	public static final fun getPointer (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/PolygonKt {
+	public static final fun getPolygon (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/RadioEmptyKt {
+	public static final fun getRadioEmpty (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/RadioFilledKt {
+	public static final fun getRadioFilled (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/RoutesKt {
+	public static final fun getRoutes (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/ScreenshotKt {
+	public static final fun getScreenshot (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SearchKt {
+	public static final fun getSearch (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SelectionFullKt {
+	public static final fun getSelectionFull (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SelectionPartialKt {
+	public static final fun getSelectionPartial (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SendKt {
+	public static final fun getSend (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SettingsKt {
+	public static final fun getSettings (Lktak/compose/icons/UtilityTakIcons;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SquareKt {
+	public static final fun getSquare (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/StreamKt {
+	public static final fun getStream (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SubtractKt {
+	public static final fun getSubtract (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SwimmingKt {
+	public static final fun getSwimming (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/SwitchKt {
+	public static final fun getSwitch (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/TargetKt {
+	public static final fun getTarget (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/TrashKt {
+	public static final fun getTrash (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/UserKt {
+	public static final fun getUser (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/VehicleKt {
+	public static final fun getVehicle (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/VideoKt {
+	public static final fun getVideo (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/VisibilityInvisibleKt {
+	public static final fun getVisibilityInvisible (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/VisibilityPartialKt {
+	public static final fun getVisibilityPartial (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/VisibilityVisibleKt {
+	public static final fun getVisibilityVisible (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/WalkingKt {
+	public static final fun getWalking (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/icons/utility/WatercraftKt {
+	public static final fun getWatercraft (Lktak/compose/icons/UtilityTakIcons;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+

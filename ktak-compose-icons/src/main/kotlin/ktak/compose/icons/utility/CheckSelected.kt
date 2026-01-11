@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.CheckSelected: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCheckSelected
+
+private val privateCheckSelected: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "CheckSelected",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -53,12 +53,8 @@ public val UtilityTakIcons.CheckSelected: ImageVector
         lineTo(12.1358f, 19.3333f)
         lineTo(20.5416f, 10.875f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

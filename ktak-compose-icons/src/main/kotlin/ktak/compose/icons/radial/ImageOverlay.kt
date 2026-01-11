@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.ImageOverlay: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateImageOverlay
+
+private val privateImageOverlay: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ImageOverlay",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -157,12 +157,8 @@ public val RadialTakIcons.ImageOverlay: ImageVector
         arcTo(0.5f, 0.5f, 107.7742f, false, true, 17.1743f, 14.3536f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

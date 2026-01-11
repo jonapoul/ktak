@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.Purple: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePurple
+
+private val privatePurple: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Purple",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -45,12 +45,8 @@ public val MarkersTakIcons.Purple: ImageVector
         arcTo(11.25f, 11.25f, 0.0f, false, true, 16.0f, 5.75f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

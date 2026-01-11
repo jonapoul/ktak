@@ -14,11 +14,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Swimming: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSwimming
+
+private val privateSwimming: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Swimming",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -101,12 +101,8 @@ public val UtilityTakIcons.Swimming: ImageVector
         arcToRelative(3.625f, 3.625f, 0f, true, true, 7.25f, 0f)
         arcToRelative(3.625f, 3.625f, 0f, true, true, -7.25f, 0f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -10,15 +10,9 @@ import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Settings: ImageVector
   @Composable
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = takVectorResource(id = R.drawable.tak_settings)
-    return nullableIcon!!
-  }
+  get() = privateSettings ?: takVectorResource(id = R.drawable.tak_settings).also { privateSettings = it }
 
-private var nullableIcon: ImageVector? = null
+private var privateSettings: ImageVector? = null
 
 @Composable
 @DarkPreview

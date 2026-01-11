@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.AlarmGamma: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateAlarmGamma
+
+private val privateAlarmGamma: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "AlarmGamma",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -98,12 +98,8 @@ public val MarkersTakIcons.AlarmGamma: ImageVector
         horizontalLineTo(16.436f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

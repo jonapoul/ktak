@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.PointAtIntersect: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePointAtIntersect
+
+private val privatePointAtIntersect: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "PointAtIntersect",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -201,12 +201,8 @@ public val ToolbarTakIcons.PointAtIntersect: ImageVector
         arcToRelative(2.6649f, 2.6649f, 105.0f, true, true, -2.6649f, -4.6158f)
         arcToRelative(2.6649f, 2.6649f, 105.0f, true, true, 2.6649f, 4.6158f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

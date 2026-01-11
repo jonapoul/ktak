@@ -16,11 +16,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val DropdownTakIcons.RotationLockAlt: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRotationLockAlt
+
+private val privateRotationLockAlt: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RotationLockAlt",
       defaultWidth = 30.0.dp,
       defaultHeight = 35.0.dp,
@@ -148,12 +148,8 @@ public val DropdownTakIcons.RotationLockAlt: ImageVector
         lineTo(23.9994f, 22.779f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

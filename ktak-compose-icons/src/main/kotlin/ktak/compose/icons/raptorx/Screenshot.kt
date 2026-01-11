@@ -16,11 +16,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.Screenshot: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateScreenshot
+
+private val privateScreenshot: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Screenshot",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -124,12 +124,8 @@ public val RaptorXTakIcons.Screenshot: ImageVector
         moveTo(25.6005f, 23.9119f)
         horizontalLineTo(20.9211f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

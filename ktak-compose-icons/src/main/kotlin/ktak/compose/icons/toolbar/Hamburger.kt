@@ -17,11 +17,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Hamburger: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateHamburger
+
+private val privateHamburger: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Hamburger",
       defaultWidth = 40.0.dp,
       defaultHeight = 40.0.dp,
@@ -124,12 +124,8 @@ public val ToolbarTakIcons.Hamburger: ImageVector
         moveTo(29.0f, 26.5f)
         horizontalLineTo(11.0f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

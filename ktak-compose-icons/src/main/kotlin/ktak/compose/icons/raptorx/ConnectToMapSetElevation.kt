@@ -15,11 +15,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.ConnectToMapSetElevation: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateConnectToMapSetElevation
+
+private val privateConnectToMapSetElevation: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ConnectToMapSetElevation",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -192,12 +192,8 @@ public val RaptorXTakIcons.ConnectToMapSetElevation: ImageVector
         curveTo(18.9954f, 14.1601f, 19.2014f, 14.3933f, 19.4838f, 14.3683f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

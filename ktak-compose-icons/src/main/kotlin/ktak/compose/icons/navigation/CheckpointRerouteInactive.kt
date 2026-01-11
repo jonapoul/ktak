@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val NavigationTakIcons.CheckpointRerouteInactive: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCheckpointRerouteInactive
+
+private val privateCheckpointRerouteInactive: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "CheckpointRerouteInactive",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -164,12 +164,8 @@ public val NavigationTakIcons.CheckpointRerouteInactive: ImageVector
         lineTo(19.0f, 25.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

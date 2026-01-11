@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val DropdownTakIcons.RAndBBullseye: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = rAndBBullseye
+
+private val rAndBBullseye: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RAndBBullseye",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -105,12 +105,8 @@ public val DropdownTakIcons.RAndBBullseye: ImageVector
         curveTo(5.5215f, 6.9556f, 5.5139f, 6.4807f, 5.8021f, 6.1832f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

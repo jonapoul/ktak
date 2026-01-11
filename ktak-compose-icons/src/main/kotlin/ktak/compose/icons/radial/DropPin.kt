@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.DropPin: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDropPin
+
+private val privateDropPin: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "DropPin",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -86,12 +86,8 @@ public val RadialTakIcons.DropPin: ImageVector
         curveTo(15.2266f, 13.7041f, 15.9816f, 12.9491f, 16.9123f, 12.9491f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

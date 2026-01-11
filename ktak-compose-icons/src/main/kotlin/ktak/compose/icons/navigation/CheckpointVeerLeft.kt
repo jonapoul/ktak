@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val NavigationTakIcons.CheckpointVeerLeft: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCheckpointVeerLeft
+
+private val privateCheckpointVeerLeft: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "CheckpointVeerLeft",
       defaultWidth = 29.0.dp,
       defaultHeight = 29.0.dp,
@@ -56,12 +56,8 @@ public val NavigationTakIcons.CheckpointVeerLeft: ImageVector
         lineTo(7.8542f, 2.8272f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

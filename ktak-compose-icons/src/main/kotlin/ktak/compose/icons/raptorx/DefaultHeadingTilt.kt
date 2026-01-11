@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.DefaultHeadingTilt: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDefaultHeadingTilt
+
+private val privateDefaultHeadingTilt: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "DefaultHeadingTilt",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -171,12 +171,8 @@ public val RaptorXTakIcons.DefaultHeadingTilt: ImageVector
         curveTo(20.6812f, 9.9561f, 20.5659f, 10.0f, 20.4505f, 10.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

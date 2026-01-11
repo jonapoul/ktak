@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.GeoPing: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateGeoPing
+
+private val privateGeoPing: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "GeoPing",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -55,12 +55,8 @@ public val RaptorXTakIcons.GeoPing: ImageVector
         arcToRelative(2.25f, 2.25f, 0.0f, true, true, 4.5f, 0.0f)
         arcToRelative(2.25f, 2.25f, 0.0f, true, true, -4.5f, 0.0f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

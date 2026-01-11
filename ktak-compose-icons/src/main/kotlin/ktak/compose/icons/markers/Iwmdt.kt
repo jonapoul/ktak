@@ -12,11 +12,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.Iwmdt: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateIwmdt
+
+private val privateIwmdt: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Iwmdt",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -38,12 +38,8 @@ public val MarkersTakIcons.Iwmdt: ImageVector
         horizontalLineToRelative(-24.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.Bloodhound: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateBloodhound
+
+private val privateBloodhound: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Bloodhound",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -184,12 +184,8 @@ public val RadialTakIcons.Bloodhound: ImageVector
         curveTo(22.33f, 26.3867f, 22.358f, 25.9126f, 22.6677f, 25.6375f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -23,28 +23,28 @@ import ktak.compose.preview.DarkPreview
 @Stable
 @Composable
 public fun SideMenuTakIcons.Confirm(strokeWidth: Float): ImageVector = remember(strokeWidth) {
-  ImageVector.Builder(
-    name = "Confirm",
-    defaultWidth = 36.dp,
-    defaultHeight = 37.dp,
-    viewportWidth = 36f,
-    viewportHeight = 37f,
-  ).apply {
-    path(
-      fill = SolidColor(Color.Transparent),
-      stroke = SolidColor(TakColors.Sand),
-      strokeLineWidth = strokeWidth,
-      strokeLineCap = Round,
-      strokeLineJoin = Miter,
-      strokeLineMiter = 4f,
-      pathFillType = NonZero,
-    ) {
-      moveTo(9f, 20.5465f)
-      lineTo(15.3256f, 26.5f)
-      lineTo(27.6047f, 10.5f)
-    }
-  }
-    .build()
+  ImageVector
+    .Builder(
+      name = "Confirm",
+      defaultWidth = 36.dp,
+      defaultHeight = 37.dp,
+      viewportWidth = 36f,
+      viewportHeight = 37f,
+    ).apply {
+      path(
+        fill = SolidColor(Color.Transparent),
+        stroke = SolidColor(TakColors.Sand),
+        strokeLineWidth = strokeWidth,
+        strokeLineCap = Round,
+        strokeLineJoin = Miter,
+        strokeLineMiter = 4f,
+        pathFillType = NonZero,
+      ) {
+        moveTo(9f, 20.5465f)
+        lineTo(15.3256f, 26.5f)
+        lineTo(27.6047f, 10.5f)
+      }
+    }.build()
 }
 
 public val SideMenuTakIcons.Confirm: ImageVector

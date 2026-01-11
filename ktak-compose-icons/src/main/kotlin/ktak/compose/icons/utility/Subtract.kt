@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Subtract: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSubtract
+
+private val privateSubtract: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Subtract",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -38,12 +38,8 @@ public val UtilityTakIcons.Subtract: ImageVector
         moveTo(21.7499f, 15.1042f)
         horizontalLineTo(8.4583f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

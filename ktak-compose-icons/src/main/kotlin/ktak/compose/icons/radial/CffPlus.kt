@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.CffPlus: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCffPlus
+
+private val privateCffPlus: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "CffPlus",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -162,10 +162,7 @@ public val RadialTakIcons.CffPlus: ImageVector
         close()
       }
     }.build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+}
 
 @Composable
 @DarkPreview

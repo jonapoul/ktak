@@ -1,32 +1,23 @@
 plugins {
-  id("convention-android-lib")
-  id("convention-android-res")
-  id("convention-kotlin")
-  id("convention-android-compose")
-  id("convention-publish")
-  id("convention-style")
-  id("convention-dependency-guard")
-}
-
-android {
-  namespace = "ktak.compose.icons"
+  id("ktak.module.compose")
+  id("ktak.convention.resources")
 }
 
 dependencies {
-  api(libs.androidx.compose.runtime)
-  api(libs.androidx.compose.ui.core)
+  api(libs.compose.runtime)
+  api(libs.compose.ui)
 
-  implementation(projects.ktakComposeCore)
-  implementation(libs.androidx.compose.foundation.core)
-  implementation(libs.androidx.compose.foundation.layout)
-  implementation(libs.androidx.compose.material.core)
-  implementation(libs.androidx.compose.ui.geometry)
-  implementation(libs.androidx.compose.ui.graphics)
-  implementation(libs.androidx.compose.ui.text)
-  implementation(libs.androidx.compose.ui.unit)
+  implementation(libs.compose.foundation)
+  implementation(libs.compose.foundationLayout)
+  implementation(libs.compose.material3)
+  implementation(libs.compose.runtimeAnnotation)
+  implementation(libs.compose.uiGeometry)
+  implementation(libs.compose.uiGraphics)
+  implementation(libs.compose.uiText)
+  implementation(libs.compose.uiToolingPreview)
+  implementation(libs.compose.uiUnit)
   implementation(libs.kotlinx.immutable)
+  implementation(project(":ktak-compose-core"))
 
-  debugImplementation(projects.ktakPoolingcontainer)
-  debugRuntimeOnly(libs.androidx.compose.ui.tooling)
-  compileOnly(projects.ktakComposePreview)
+  compileOnly(project(":ktak-compose-preview"))
 }

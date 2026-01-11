@@ -14,11 +14,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.History: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateHistory
+
+private val privateHistory: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "History",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -79,12 +79,8 @@ public val SideMenuTakIcons.History: ImageVector
         curveTo(12.4011f, 8.3462f, 7.8461f, 12.9011f, 7.8461f, 18.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

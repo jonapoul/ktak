@@ -15,11 +15,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.MinBrightness: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMinBrightness
+
+private val privateMinBrightness: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "MinBrightness",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -28,7 +28,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
     ).apply {
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -45,7 +46,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -72,7 +74,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -93,7 +96,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -114,7 +118,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -135,7 +140,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -156,7 +162,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -177,7 +184,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -198,7 +206,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -219,7 +228,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
       }
       path(
         fill = SolidColor(TakColors.Sand),
-        stroke = null, fillAlpha = 0.85f,
+        stroke = null,
+        fillAlpha = 0.85f,
         strokeAlpha = 0.85f,
         strokeLineWidth = 0f,
         strokeLineCap = Butt,
@@ -238,12 +248,8 @@ public val SideMenuTakIcons.MinBrightness: ImageVector
         arcTo(0.5f, 0.5f, 104.6621f, false, true, 11.9896f, 24.5105f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

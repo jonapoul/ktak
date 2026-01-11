@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MapControlTakIcons.ZoomControl: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateZoomControl
+
+private val privateZoomControl: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ZoomControl",
       defaultWidth = 39.0.dp,
       defaultHeight = 74.0.dp,
@@ -83,12 +83,8 @@ public val MapControlTakIcons.ZoomControl: ImageVector
         curveTo(18.3413f, 15.4477f, 18.789f, 15.0f, 19.3413f, 15.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

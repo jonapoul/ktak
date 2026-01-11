@@ -11,11 +11,11 @@ import androidx.compose.ui.unit.dp
 import ktak.compose.icons.ToolbarTakIcons
 
 public val ToolbarTakIcons.Power: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePower
+
+private val privatePower: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Power",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -56,9 +56,5 @@ public val ToolbarTakIcons.Power: ImageVector
         curveTo(16.7586f, 9.8124f, 16.9826f, 9.3937f, 16.8625f, 8.9972f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}

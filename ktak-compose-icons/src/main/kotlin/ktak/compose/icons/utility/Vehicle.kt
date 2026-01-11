@@ -14,11 +14,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Vehicle: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateVehicle
+
+private val privateVehicle: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Vehicle",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -87,12 +87,8 @@ public val UtilityTakIcons.Vehicle: ImageVector
         curveTo(21.0265f, 14.832f, 20.068f, 15.789f, 20.068f, 16.9707f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

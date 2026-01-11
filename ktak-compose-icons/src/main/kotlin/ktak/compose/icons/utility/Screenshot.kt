@@ -17,11 +17,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Screenshot: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateScreenshot
+
+private val privateScreenshot: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Screenshot",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -125,12 +125,8 @@ public val UtilityTakIcons.Screenshot: ImageVector
         moveTo(24.2368f, 22.5293f)
         horizontalLineTo(19.7701f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

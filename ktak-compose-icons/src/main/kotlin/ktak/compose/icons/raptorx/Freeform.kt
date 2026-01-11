@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.Freeform: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateFreeform
+
+private val privateFreeform: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Freeform",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -128,12 +128,8 @@ public val RaptorXTakIcons.Freeform: ImageVector
         curveTo(0.3405f, 9.266f, 1.9497f, 5.6132f, 4.8931f, 4.0356f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

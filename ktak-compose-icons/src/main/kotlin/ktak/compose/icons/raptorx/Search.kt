@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.Search: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSearch
+
+private val privateSearch: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Search",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -51,12 +51,8 @@ public val RaptorXTakIcons.Search: ImageVector
         curveTo(17.3898f, 4.2093f, 12.1239f, 3.3753f, 8.3616f, 6.1087f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

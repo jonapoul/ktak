@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.Copy: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCopy
+
+private val privateCopy: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Copy",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -89,12 +89,8 @@ public val RadialTakIcons.Copy: ImageVector
         curveTo(13.5f, 7.8162f, 14.3307f, 7f, 15.3626f, 7f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview
