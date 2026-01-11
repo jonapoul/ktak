@@ -2,6 +2,7 @@ package ktak.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.widget.ToggleButton
 import androidx.annotation.DrawableRes
@@ -16,7 +17,7 @@ public class LongPressableImageToggleButton @JvmOverloads constructor(
   attrs: AttributeSet? = null,
 ) : ToggleButton(context, attrs) {
   init {
-    /* Show toast on long press */
+    // Show toast on long press
     setOnLongClickListener {
       val desc = contentDescription?.toString()
       if (!desc.isNullOrBlank()) {
@@ -32,7 +33,7 @@ public class LongPressableImageToggleButton @JvmOverloads constructor(
     textOff = ""
     textOn = ""
 
-    /* Show icon */
+    // Show icon
     context.withStyledAttributes(attrs, R.styleable.LongPressableImageToggleButton) {
       val icon = getDrawable(R.styleable.LongPressableImageToggleButton_lpitb_src)
         ?: error("lpitb_src attribute is required!")
@@ -41,7 +42,10 @@ public class LongPressableImageToggleButton @JvmOverloads constructor(
   }
 
   public fun setImageResource(pluginContext: PluginContext, @DrawableRes drawableRes: Int) {
-    val drawable = pluginContext.getDrawable(drawableRes)
+    setImageDrawable(pluginContext.getDrawable(drawableRes))
+  }
+
+  public fun setImageDrawable(drawable: Drawable?) {
     setCompoundDrawablesWithIntrinsicBounds(null, drawable, null, null)
   }
 }

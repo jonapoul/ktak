@@ -33,7 +33,8 @@ public class TakAlertDialogBuilder : AlertDialog.Builder {
   }
 
   override fun setView(@LayoutRes layoutResId: Int): TakAlertDialogBuilder = super.setView(
-    LayoutInflater.from(pluginContext)
+    LayoutInflater
+      .from(pluginContext)
       .inflate(layoutResId, null, false),
   ) as TakAlertDialogBuilder
 
