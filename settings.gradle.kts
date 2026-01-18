@@ -31,4 +31,17 @@ include(":ktak-poolingcontainer")
 include(":ktak-res")
 include(":ktak-ui")
 
+plugins {
+  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+  id("com.gradle.develocity") version "4.3"
+}
+
+develocity.buildScan {
+  if (!gradle.startParameter.isBuildScan) {
+    publishing.onlyIf { it.isAuthenticated }
+  }
+
+  uploadInBackground = false
+}
+
 enableFeaturePreview("STABLE_CONFIGURATION_CACHE")
