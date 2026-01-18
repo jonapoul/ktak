@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.ClearTracks: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateClearTracks
+
+private val privateClearTracks: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ClearTracks",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -121,12 +121,8 @@ public val RadialTakIcons.ClearTracks: ImageVector
         curveTo(26.8401f, 20.872f, 27.1461f, 21.178f, 27.5241f, 21.178f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

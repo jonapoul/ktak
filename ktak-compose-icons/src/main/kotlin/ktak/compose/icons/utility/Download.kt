@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Download: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDownload
+
+private val privateDownload: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Download",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -65,12 +65,8 @@ public val UtilityTakIcons.Download: ImageVector
         moveTo(14.6798f, 2.5389f)
         verticalLineTo(19.0508f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

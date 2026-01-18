@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.Video: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateVideo
+
+private val privateVideo: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Video",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -82,12 +82,8 @@ public val RadialTakIcons.Video: ImageVector
         verticalLineTo(20.6517f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

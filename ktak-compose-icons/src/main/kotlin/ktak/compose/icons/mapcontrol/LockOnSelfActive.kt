@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MapControlTakIcons.LockOnSelfActive: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateLockOnSelfActive
+
+private val privateLockOnSelfActive: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "LockOnSelfActive",
       defaultWidth = 43.0.dp,
       defaultHeight = 43.0.dp,
@@ -139,12 +139,8 @@ public val MapControlTakIcons.LockOnSelfActive: ImageVector
           close()
         }
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

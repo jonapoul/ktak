@@ -1,17 +1,7 @@
 plugins {
-  id("convention-android-lib")
-  id("convention-kotlin")
-  id("convention-atak")
-  id("convention-publish")
-  id("convention-style")
-  id("convention-dependency-guard")
-}
-
-android {
-  namespace = "ktak.plugin"
+  id("ktak.module.android")
 }
 
 dependencies {
-  api(projects.ktakCore)
-  api(libs.timber)
+  api(project(":ktak-core"))
 }

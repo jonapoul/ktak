@@ -14,11 +14,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Aircraft: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateAircraft
+
+private val privateAircraft: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Aircraft",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -55,12 +55,8 @@ public val UtilityTakIcons.Aircraft: ImageVector
         lineTo(27.7917f, 20.6625f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

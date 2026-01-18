@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.SelectionPartial: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSelectionPartial
+
+private val privateSelectionPartial: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "SelectionPartial",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -64,12 +64,8 @@ public val UtilityTakIcons.SelectionPartial: ImageVector
         curveTo(6.5f, 22.3881f, 6.6119f, 22.5f, 6.75f, 22.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

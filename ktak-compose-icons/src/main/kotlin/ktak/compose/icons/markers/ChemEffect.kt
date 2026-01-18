@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.ChemEffect: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateChemEffect
+
+private val privateChemEffect: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ChemEffect",
       defaultWidth = 34.0.dp,
       defaultHeight = 35.0.dp,
@@ -176,12 +176,8 @@ public val MarkersTakIcons.ChemEffect: ImageVector
         arcTo(0.5517f, 0.5517f, 105.0f, false, true, 10.5405f, 21.8794f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

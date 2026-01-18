@@ -1,4 +1,2 @@
-com.atakmap.civ.common:api:5.1.0.5
-org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22
-org.jetbrains.kotlin:kotlin-stdlib:1.8.22
+org.jetbrains.kotlin:kotlin-stdlib:2.2.0
 org.jetbrains:annotations:13.0

@@ -15,11 +15,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.HandleShade: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateHandleShade
+
+private val privateHandleShade: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "HandleShade",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -267,12 +267,8 @@ public val SideMenuTakIcons.HandleShade: ImageVector
         lineTo(10.3012f, 22.3932f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

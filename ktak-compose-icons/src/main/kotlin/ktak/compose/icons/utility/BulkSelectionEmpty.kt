@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.BulkSelectionEmpty: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateBulkSelectionEmpty
+
+private val privateBulkSelectionEmpty: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "BulkSelectionEmpty",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -46,12 +46,8 @@ public val UtilityTakIcons.BulkSelectionEmpty: ImageVector
         arcTo(2f, 2f, 0f, false, true, 6f, 4f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

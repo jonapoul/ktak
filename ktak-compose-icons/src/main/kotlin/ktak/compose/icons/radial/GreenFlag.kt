@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.GreenFlag: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateGreenFlag
+
+private val privateGreenFlag: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "GreenFlag",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -71,12 +71,8 @@ public val RadialTakIcons.GreenFlag: ImageVector
         curveTo(14.781f, 28.478f, 16.737f, 29.359f, 16.737f, 30.446f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

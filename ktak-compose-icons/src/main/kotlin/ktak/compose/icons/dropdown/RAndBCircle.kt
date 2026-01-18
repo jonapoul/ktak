@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val DropdownTakIcons.RAndBCircle: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = rAndBCircle
+
+private val rAndBCircle: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RAndBCircle",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -86,12 +86,8 @@ public val DropdownTakIcons.RAndBCircle: ImageVector
         curveTo(14.2001f, 15.1479f, 14.648f, 14.7f, 15.2001f, 14.7f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

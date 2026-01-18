@@ -14,11 +14,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.AlphaReverse: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateAlphaReverse
+
+private val privateAlphaReverse: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "AlphaReverse",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -122,12 +122,8 @@ public val SideMenuTakIcons.AlphaReverse: ImageVector
         lineTo(29.9652f, 12.537f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

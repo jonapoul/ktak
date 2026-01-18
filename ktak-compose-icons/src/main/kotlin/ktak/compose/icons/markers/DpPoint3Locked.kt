@@ -16,11 +16,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.DpPoint3Locked: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDpPoint3Locked
+
+private val privateDpPoint3Locked: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "DpPoint3Locked",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -373,12 +373,8 @@ public val MarkersTakIcons.DpPoint3Locked: ImageVector
         curveTo(27.7653f, 25.718f, 27.5467f, 25.886f, 27.264f, 25.9927f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

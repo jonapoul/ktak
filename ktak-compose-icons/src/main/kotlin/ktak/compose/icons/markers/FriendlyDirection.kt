@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.FriendlyDirection: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateFriendlyDirection
+
+private val privateFriendlyDirection: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "FriendlyDirection",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -162,12 +162,8 @@ public val MarkersTakIcons.FriendlyDirection: ImageVector
           close()
         }
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

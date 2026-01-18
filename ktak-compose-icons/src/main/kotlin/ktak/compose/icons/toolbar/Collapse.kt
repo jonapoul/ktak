@@ -15,11 +15,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Collapse: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCollapse
+
+private val privateCollapse: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Collapse",
       defaultWidth = 40.0.dp,
       defaultHeight = 40.0.dp,
@@ -87,12 +87,8 @@ public val ToolbarTakIcons.Collapse: ImageVector
         curveTo(13.3334f, 8.2753f, 12.8359f, 7.7778f, 12.2223f, 7.7778f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

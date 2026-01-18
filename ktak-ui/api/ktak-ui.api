@@ -1,0 +1,45 @@
+public final class ktak/ui/LongPressableImageButton : android/widget/ImageButton {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class ktak/ui/LongPressableImageToggleButton : android/widget/ToggleButton {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun setImageDrawable (Landroid/graphics/drawable/Drawable;)V
+	public final fun setImageResource (Lktak/core/PluginContext;I)V
+}
+
+public final class ktak/ui/TakAlertDialogBuilder : android/app/AlertDialog$Builder {
+	public fun <init> (Landroid/content/Context;Lktak/core/PluginContext;)V
+	public fun <init> (Lcom/atakmap/android/maps/MapView;Lktak/core/PluginContext;)V
+	public fun <init> (Lktak/core/AppContext;Lktak/core/PluginContext;)V
+	public fun <init> (Lktak/core/TakContexts;)V
+	public synthetic fun setIcon (I)Landroid/app/AlertDialog$Builder;
+	public fun setIcon (I)Lktak/ui/TakAlertDialogBuilder;
+	public synthetic fun setMessage (I)Landroid/app/AlertDialog$Builder;
+	public fun setMessage (I)Lktak/ui/TakAlertDialogBuilder;
+	public synthetic fun setMessage (Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+	public fun setMessage (Ljava/lang/CharSequence;)Lktak/ui/TakAlertDialogBuilder;
+	public final fun setSimpleNegativeButton (ILkotlin/jvm/functions/Function0;)Lktak/ui/TakAlertDialogBuilder;
+	public static synthetic fun setSimpleNegativeButton$default (Lktak/ui/TakAlertDialogBuilder;ILkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lktak/ui/TakAlertDialogBuilder;
+	public final fun setSimpleNeutralButton (ILkotlin/jvm/functions/Function0;)Lktak/ui/TakAlertDialogBuilder;
+	public static synthetic fun setSimpleNeutralButton$default (Lktak/ui/TakAlertDialogBuilder;ILkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lktak/ui/TakAlertDialogBuilder;
+	public final fun setSimplePositiveButton (ILkotlin/jvm/functions/Function0;)Lktak/ui/TakAlertDialogBuilder;
+	public static synthetic fun setSimplePositiveButton$default (Lktak/ui/TakAlertDialogBuilder;ILkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lktak/ui/TakAlertDialogBuilder;
+	public synthetic fun setTitle (I)Landroid/app/AlertDialog$Builder;
+	public fun setTitle (I)Lktak/ui/TakAlertDialogBuilder;
+	public synthetic fun setView (I)Landroid/app/AlertDialog$Builder;
+	public fun setView (I)Lktak/ui/TakAlertDialogBuilder;
+	public synthetic fun setView (Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+	public fun setView (Landroid/view/View;)Lktak/ui/TakAlertDialogBuilder;
+}
+
+public abstract class ktak/ui/TakViewModel : androidx/lifecycle/ViewModel {
+	public fun <init> ()V
+	protected final fun getViewModelScope ()Lkotlinx/coroutines/CoroutineScope;
+	protected fun onCleared ()V
+}
+

@@ -16,11 +16,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val DropdownTakIcons.AddHostile: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateAddHostile
+
+private val privateAddHostile: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "AddHostile",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -104,12 +104,8 @@ public val DropdownTakIcons.AddHostile: ImageVector
         horizontalLineTo(26.3224f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -17,11 +17,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.OffscreenIndicator: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateOffscreenIndicator
+
+private val privateOffscreenIndicator: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "OffscreenIndicator",
       defaultWidth = 47.0.dp,
       defaultHeight = 47.0.dp,
@@ -95,12 +95,8 @@ public val MarkersTakIcons.OffscreenIndicator: ImageVector
         curveTo(27.3101f, 18.1009f, 25.5192f, 16.3101f, 23.3101f, 16.3101f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MapControlTakIcons.ThreeDimensionalCompass: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateThreeDimensionalCompass
+
+private val privateThreeDimensionalCompass: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ThreeDimensionalCompass",
       defaultWidth = 32.0.dp,
       defaultHeight = 42.0.dp,
@@ -193,12 +193,8 @@ public val MapControlTakIcons.ThreeDimensionalCompass: ImageVector
         curveTo(20.532f, 22.3253f, 20.6786f, 22.3839f, 20.8546f, 22.3839f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

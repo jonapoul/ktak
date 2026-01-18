@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val NavigationTakIcons.RouteNavigationHardLeft: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRouteNavigationHardLeft
+
+private val privateRouteNavigationHardLeft: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RouteNavigationHardLeft",
       defaultWidth = 29.0.dp,
       defaultHeight = 29.0.dp,
@@ -49,12 +49,8 @@ public val NavigationTakIcons.RouteNavigationHardLeft: ImageVector
         lineTo(1.2084f, 9.8959f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

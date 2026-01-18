@@ -1,0 +1,15 @@
+public abstract interface class ktak/di/TakGraph {
+	public abstract fun getVmFactory ()Landroidx/lifecycle/ViewModelProvider$Factory;
+}
+
+public abstract interface class ktak/di/TakViewModelFactory : androidx/lifecycle/ViewModelProvider$Factory {
+	public fun create (Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;
+	public abstract fun getProviders ()Ljava/util/Map;
+}
+
+public final class ktak/di/TakViewModelFactory$DefaultImpls {
+	public static fun create (Lktak/di/TakViewModelFactory;Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;
+	public static fun create (Lktak/di/TakViewModelFactory;Ljava/lang/Class;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+	public static fun create (Lktak/di/TakViewModelFactory;Lkotlin/reflect/KClass;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+}
+

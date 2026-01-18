@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.UpdateLocation: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateUpdateLocation
+
+private val privateUpdateLocation: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "UpdateLocation",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -97,12 +97,8 @@ public val ToolbarTakIcons.UpdateLocation: ImageVector
         curveTo(23.5162f, 24.5852f, 23.4739f, 24.6091f, 23.4294f, 24.6259f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

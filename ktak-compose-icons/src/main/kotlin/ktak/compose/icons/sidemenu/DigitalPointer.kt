@@ -15,11 +15,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.DigitalPointer: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDigitalPointer
+
+private val privateDigitalPointer: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "DigitalPointer",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -270,12 +270,8 @@ public val SideMenuTakIcons.DigitalPointer: ImageVector
         horizontalLineTo(31.0079f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

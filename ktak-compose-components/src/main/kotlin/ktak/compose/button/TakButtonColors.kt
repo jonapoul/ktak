@@ -10,11 +10,9 @@ import ktak.compose.core.TakColors
 
 @Stable
 public interface TakButtonColors {
-  @Stable
   @Composable
   public fun backgroundColor(enabled: Boolean, pressed: Boolean, error: Boolean): State<Color>
 
-  @Stable
   @Composable
   public fun foregroundColor(enabled: Boolean, pressed: Boolean, error: Boolean): State<Color>
 }
@@ -30,7 +28,6 @@ public data class DefaultTakButtonColors(
   val errorForegroundColor: Color = normalForegroundColor,
   val disabledForegroundColor: Color = TakColors.Stone,
 ) : TakButtonColors {
-  @Stable
   @Composable
   override fun backgroundColor(enabled: Boolean, pressed: Boolean, error: Boolean): State<Color> = rememberUpdatedState(
     newValue = when {
@@ -41,7 +38,6 @@ public data class DefaultTakButtonColors(
     },
   )
 
-  @Stable
   @Composable
   override fun foregroundColor(enabled: Boolean, pressed: Boolean, error: Boolean): State<Color> = rememberUpdatedState(
     newValue = when {

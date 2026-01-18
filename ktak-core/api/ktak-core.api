@@ -1,0 +1,33 @@
+public final class ktak/core/AppContext : android/content/ContextWrapper {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Lcom/atakmap/android/maps/MapView;)V
+}
+
+public final class ktak/core/MapViewExtensionsKt {
+	public static final fun toast (Lcom/atakmap/android/maps/MapView;Ljava/lang/String;I)V
+	public static synthetic fun toast$default (Lcom/atakmap/android/maps/MapView;Ljava/lang/String;IILjava/lang/Object;)V
+}
+
+public final class ktak/core/PluginContext : android/content/ContextWrapper {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Lgov/tak/api/plugin/IServiceController;)V
+}
+
+public final class ktak/core/TakContexts {
+	public fun <init> (Lktak/core/PluginContext;Lktak/core/AppContext;)V
+	public final fun getApp ()Lktak/core/AppContext;
+	public final fun getPlugin ()Lktak/core/PluginContext;
+}
+
+public final class ktak/core/TakToaster {
+	public fun <init> (Lktak/core/TakContexts;Lkotlin/coroutines/CoroutineContext;)V
+	public final fun coToast (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun coToast (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun coToast$default (Lktak/core/TakToaster;IILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun coToast$default (Lktak/core/TakToaster;Ljava/lang/String;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun toast (II)V
+	public final fun toast (Ljava/lang/String;I)V
+	public static synthetic fun toast$default (Lktak/core/TakToaster;IIILjava/lang/Object;)V
+	public static synthetic fun toast$default (Lktak/core/TakToaster;Ljava/lang/String;IILjava/lang/Object;)V
+}
+

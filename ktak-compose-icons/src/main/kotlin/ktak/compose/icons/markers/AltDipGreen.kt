@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.AltDipGreen: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateAltDipGreen
+
+private val privateAltDipGreen: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "AltDipGreen",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -69,12 +69,8 @@ public val MarkersTakIcons.AltDipGreen: ImageVector
         lineToRelative(-1.4142f, -1.4142f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

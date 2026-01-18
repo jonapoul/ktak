@@ -7,8 +7,6 @@ dependencyResolutionManagement {
     gradlePluginPortal()
     mavenCentral()
     google()
-    mavenLocal()
-    maven { url = uri("https://jitpack.io") }
   }
 
   versionCatalogs {
@@ -19,4 +17,3 @@ dependencyResolutionManagement {
 }
 
 enableFeaturePreview("STABLE_CONFIGURATION_CACHE")
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")

@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.DegGrid: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDegGrid
+
+private val privateDegGrid: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "DegGrid",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -179,12 +179,8 @@ public val RadialTakIcons.DegGrid: ImageVector
         curveTo(25.397f, 23.198f, 24.866f, 23.729f, 24.227f, 23.729f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

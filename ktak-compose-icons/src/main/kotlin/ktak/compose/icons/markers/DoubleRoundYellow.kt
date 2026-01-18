@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.DoubleRoundYellow: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateDoubleRoundYellow
+
+private val privateDoubleRoundYellow: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "DoubleRoundYellow",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -69,7 +69,8 @@ public val MarkersTakIcons.DoubleRoundYellow: ImageVector
       }
       path(
         fill = SolidColor(Color(0xFFFDFFCB)),
-        stroke = null, fillAlpha = 0.8f,
+        stroke = null,
+        fillAlpha = 0.8f,
         strokeAlpha = 0.8f,
         strokeLineWidth = 0.0f,
         strokeLineCap = Butt,
@@ -88,12 +89,8 @@ public val MarkersTakIcons.DoubleRoundYellow: ImageVector
         arcTo(4.0f, 4.0f, 0.0f, false, false, 16.0f, 20.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

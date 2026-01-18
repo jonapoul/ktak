@@ -1,6 +1,6 @@
 package ktak.compose.toggle
 
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,7 +15,7 @@ public fun TakToggleLarge(
   isChecked: Boolean,
   modifier: Modifier = Modifier,
   isEnabled: Boolean = true,
-  onCheckedChanged: ((Boolean) -> Unit)? = null,
+  onCheckedChange: ((Boolean) -> Unit)? = null,
   colors: TakToggleLargeColors = DefaultTakToggleLargeColors(),
   dimensions: TakToggleDimensions = DefaultTakToggleDimensions.large(),
   textChecked: String = "ON",
@@ -26,7 +26,7 @@ public fun TakToggleLarge(
     thumbOffset = dimensions.trackWidth - dimensions.thumbWidth,
     isChecked = isChecked,
     isEnabled = isEnabled,
-    onCheckedChanged = onCheckedChanged,
+    onCheckedChange = onCheckedChange,
     colors = colors,
     dimensions = dimensions,
     thumbContents = {
@@ -41,26 +41,26 @@ public fun TakToggleLarge(
 @Composable
 private fun LargeEnabledUnchecked() = TakPreview {
   var isChecked by remember { mutableStateOf(false) }
-  TakToggleLarge(isChecked = isChecked, isEnabled = true, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleLarge(isChecked = isChecked, isEnabled = true, onCheckedChange = { isChecked = !isChecked })
 }
 
 @DarkPreview
 @Composable
 private fun LargeEnabledChecked() = TakPreview {
   var isChecked by remember { mutableStateOf(true) }
-  TakToggleLarge(isChecked = isChecked, isEnabled = true, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleLarge(isChecked = isChecked, isEnabled = true, onCheckedChange = { isChecked = !isChecked })
 }
 
 @DarkPreview
 @Composable
 private fun LargeDisabledUnchecked() = TakPreview {
   var isChecked by remember { mutableStateOf(false) }
-  TakToggleLarge(isChecked = isChecked, isEnabled = false, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleLarge(isChecked = isChecked, isEnabled = false, onCheckedChange = { isChecked = !isChecked })
 }
 
 @DarkPreview
 @Composable
 private fun LargeDisabledChecked() = TakPreview {
   var isChecked by remember { mutableStateOf(true) }
-  TakToggleLarge(isChecked = isChecked, isEnabled = false, onCheckedChanged = { isChecked = !isChecked })
+  TakToggleLarge(isChecked = isChecked, isEnabled = false, onCheckedChange = { isChecked = !isChecked })
 }

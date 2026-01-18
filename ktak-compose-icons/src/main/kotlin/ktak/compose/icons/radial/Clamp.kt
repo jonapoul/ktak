@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.Clamp: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateClamp
+
+private val privateClamp: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Clamp",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -148,12 +148,8 @@ public val RadialTakIcons.Clamp: ImageVector
         curveTo(25.266f, 25.0818f, 24.8835f, 25.4643f, 24.4128f, 25.4643f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

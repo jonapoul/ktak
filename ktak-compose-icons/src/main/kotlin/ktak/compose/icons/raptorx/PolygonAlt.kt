@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.PolygonAlt: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePolygonAlt
+
+private val privatePolygonAlt: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "PolygonAlt",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -106,12 +106,8 @@ public val RaptorXTakIcons.PolygonAlt: ImageVector
         horizontalLineToRelative(-1.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

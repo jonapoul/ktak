@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.DropdownMenu
-import androidx.compose.material.DropdownMenuItem
-import androidx.compose.material.Text
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,14 +22,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastForEach
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import ktak.compose.core.TakTextStyles
+import ktak.compose.core.H3
+import ktak.compose.core.TakFontFamily
 import ktak.compose.icons.TakIcons
 import ktak.compose.icons.utility.CheckEmpty
 import ktak.compose.icons.utility.CheckSelected
@@ -42,13 +43,13 @@ import ktak.compose.preview.TakPreview
 @Composable
 public fun TakDropdownField(
   value: String?,
-  onValueChanged: (String) -> Unit,
+  onValueChange: (String) -> Unit,
   options: ImmutableList<String>,
   hint: String,
   modifier: Modifier = Modifier,
   startIcon: ImageVector? = null,
   enabled: Boolean = true,
-  textStyle: TextStyle = TakTextStyles.H3,
+  textStyle: TextStyle = TakFontFamily.H3,
   error: Boolean = false,
   colors: TakTextInputColors = DefaultTakTextInputColors(),
   dimensions: TakTextInputDimensions = DefaultTakTextInputDimensions(),
@@ -80,8 +81,7 @@ public fun TakDropdownField(
           entered -> enteredBorder(borderColor, smallThicknessPx, largeThicknessPx)
           else -> bottomBorder(borderColor, smallThicknessPx)
         }
-      }
-      .clickable(
+      }.clickable(
         interactionSource = interactionSource,
         indication = null,
         enabled = enabled,
@@ -108,7 +108,7 @@ public fun TakDropdownField(
           Text(
             modifier = Modifier.padding(padding),
             text = hint,
-            style = TakTextStyles.H3,
+            style = TakFontFamily.H3,
             color = hintColor,
           )
         }
@@ -122,14 +122,14 @@ public fun TakDropdownField(
       modifier = Modifier.width(300.dp),
       onDismissRequest = { expanded = false },
     ) {
-      options.forEach { option ->
+      options.fastForEach { option ->
         TakDropdownFieldItem(
           option,
           isSelected = option == value,
           colors = colors,
           textStyle = textStyle,
-          onSelected = {
-            onValueChanged(it) // set the value
+          onSelect = {
+            onValueChange(it) // set the value
             expanded = false // also close the dropdown menu
           },
         )
@@ -142,24 +142,23 @@ public fun TakDropdownField(
 private fun TakDropdownFieldItem(
   option: String,
   isSelected: Boolean,
+  onSelect: (String) -> Unit,
   colors: TakTextInputColors = DefaultTakTextInputColors(),
-  textStyle: TextStyle = TakTextStyles.H3,
-  onSelected: (String) -> Unit,
+  textStyle: TextStyle = TakFontFamily.H3,
 ) {
   val textColor by colors.textColor(enabled = true, pressed = false, error = false)
   val iconColor by colors.borderColor(enabled = true, pressed = false, error = false)
   DropdownMenuItem(
-    onClick = { onSelected(option) },
-    content = {
-      val matrix = ColorMatrix()
-      matrix.setToSaturation(0F)
-
+    onClick = { onSelect(option) },
+    leadingIcon = {
       Image(
         modifier = Modifier.padding(end = 7.dp),
         imageVector = if (isSelected) TakIcons.Utility.CheckSelected else TakIcons.Utility.CheckEmpty,
         contentDescription = null,
         colorFilter = ColorFilter.tint(iconColor, BlendMode.Modulate),
       )
+    },
+    text = {
       Text(
         text = option,
         style = textStyle,
@@ -177,7 +176,7 @@ private fun Empty() = TakPreview {
   TakDropdownField(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     options = options,
     hint = "Hello world",
   )
@@ -191,7 +190,7 @@ private fun Disabled() = TakPreview {
   TakDropdownField(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     options = options,
     enabled = false,
     hint = "Hello world",
@@ -206,7 +205,7 @@ private fun Error() = TakPreview {
   TakDropdownField(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     options = options,
     error = true,
     hint = "Hello world",
@@ -221,7 +220,7 @@ private fun WithStartIcon() = TakPreview {
   TakDropdownField(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     options = options,
     startIcon = TakIcons.Utility.Walking,
     hint = "Hello world",
@@ -234,7 +233,7 @@ private fun SelectedItem() = TakPreview {
   TakDropdownFieldItem(
     option = "a",
     isSelected = true,
-    onSelected = { /* No-op */ },
+    onSelect = { /* No-op */ },
   )
 }
 
@@ -244,6 +243,6 @@ private fun UnselectedItem() = TakPreview {
   TakDropdownFieldItem(
     option = "b",
     isSelected = false,
-    onSelected = { /* No-op */ },
+    onSelect = { /* No-op */ },
   )
 }

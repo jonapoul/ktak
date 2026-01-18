@@ -16,11 +16,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Maps: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMaps
+
+private val privateMaps: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Maps",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -71,12 +71,8 @@ public val UtilityTakIcons.Maps: ImageVector
         moveTo(18.4434f, 25.2539f)
         verticalLineTo(6.9058f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

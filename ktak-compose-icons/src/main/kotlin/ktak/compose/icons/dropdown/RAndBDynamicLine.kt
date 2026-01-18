@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val DropdownTakIcons.RAndBDynamicLine: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = rAndBDynamicLine
+
+private val rAndBDynamicLine: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RAndBDynamicLine",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -103,12 +103,8 @@ public val DropdownTakIcons.RAndBDynamicLine: ImageVector
         curveTo(21.56f, 21.221f, 21.0852f, 21.2301f, 20.7868f, 20.9428f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

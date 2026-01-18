@@ -7,10 +7,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material.DropdownMenu
-import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Dangerous
 import androidx.compose.material.icons.filled.Deblur
@@ -19,6 +17,8 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Airplay
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -33,12 +33,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import ktak.compose.button.DefaultTakIconButtonColors
 import ktak.compose.button.TakIconButton
+import ktak.compose.core.H1
 import ktak.compose.core.TakColors
+import ktak.compose.core.TakFontFamily
 import ktak.compose.core.TakLegacyColors
-import ktak.compose.core.TakTypography
 import ktak.compose.menu.TakDropdownMenuItem
 import ktak.compose.preview.DarkPreview
-import ktak.compose.preview.PreviewCallback
 import ktak.compose.preview.TakPreview
 
 @Composable
@@ -61,7 +61,7 @@ public fun TakToolbar(
 public fun TakToolbar(
   title: String,
   modifier: Modifier = Modifier,
-  style: TextStyle = TakTypography.h1,
+  style: TextStyle = TakFontFamily.H1,
   navigationButton: (@Composable () -> Unit)? = null,
   otherButtons: (@Composable RowScope.() -> Unit)? = null,
   menuOptions: (@Composable ColumnScope.() -> Unit)? = null,
@@ -125,7 +125,7 @@ public enum class TakToolbarNavigationButton(
   Back(
     content = { onClick ->
       TakIconButton(
-        icon = Icons.Filled.ArrowBack,
+        icon = Icons.AutoMirrored.Filled.ArrowBack,
         contentDescription = "Back",
         onClick = { onClick() },
       )
@@ -138,16 +138,16 @@ public enum class TakToolbarNavigationButton(
 private fun PreviewFullWithClose() = TakPreview {
   TakToolbar(
     navigationButton = TakToolbarNavigationButton.Close,
-    onClickNavigate = PreviewCallback,
+    onClickNavigate = {},
     title = "Full Toolbar",
     otherButtons = {
-      TakIconButton(icon = Icons.Filled.Settings, contentDescription = "Settings", onClick = PreviewCallback)
-      TakIconButton(icon = Icons.Filled.Edit, contentDescription = "Edit", onClick = PreviewCallback)
+      TakIconButton(icon = Icons.Filled.Settings, contentDescription = "Settings", onClick = {})
+      TakIconButton(icon = Icons.Filled.Edit, contentDescription = "Edit", onClick = {})
     },
     menuOptions = {
-      TakDropdownMenuItem(icon = Icons.Filled.Deblur, text = "Deblur", onClick = PreviewCallback)
-      TakDropdownMenuItem(icon = Icons.Filled.Delete, text = "Delete", onClick = PreviewCallback)
-      TakDropdownMenuItem(icon = Icons.Filled.Dangerous, text = "Dangerous", onClick = PreviewCallback)
+      TakDropdownMenuItem(icon = Icons.Filled.Deblur, text = "Deblur", onClick = {})
+      TakDropdownMenuItem(icon = Icons.Filled.Delete, text = "Delete", onClick = {})
+      TakDropdownMenuItem(icon = Icons.Filled.Dangerous, text = "Dangerous", onClick = {})
     },
   )
 }
@@ -157,7 +157,7 @@ private fun PreviewFullWithClose() = TakPreview {
 private fun PreviewMinimal() = TakPreview {
   TakToolbar(
     navigationButton = TakToolbarNavigationButton.Back,
-    onClickNavigate = PreviewCallback,
+    onClickNavigate = {},
     title = "Minimal Toolbar",
     otherButtons = null,
     menuOptions = null,
@@ -171,8 +171,8 @@ private fun PreviewWithNoNavButton() = TakPreview {
     title = "No nav button",
     otherButtons = null,
     menuOptions = {
-      TakDropdownMenuItem(icon = Icons.Filled.Deblur, text = "Deblur", onClick = PreviewCallback)
-      TakDropdownMenuItem(icon = Icons.Filled.Dangerous, text = "Dangerous", onClick = PreviewCallback)
+      TakDropdownMenuItem(icon = Icons.Filled.Deblur, text = "Deblur", onClick = {})
+      TakDropdownMenuItem(icon = Icons.Filled.Dangerous, text = "Dangerous", onClick = {})
     },
   )
 }

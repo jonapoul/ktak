@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.Camera: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCamera
+
+private val privateCamera: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Camera",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -139,12 +139,8 @@ public val RaptorXTakIcons.Camera: ImageVector
         curveTo(16.601f, 7.9285f, 16.8305f, 7.6732f, 16.8305f, 7.3643f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

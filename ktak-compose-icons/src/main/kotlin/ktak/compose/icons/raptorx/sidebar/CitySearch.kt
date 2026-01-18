@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXSidebarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXSidebarTakIcons.CitySearch: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCitySearch
+
+private val privateCitySearch: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "CitySearch",
       defaultWidth = 30.0.dp,
       defaultHeight = 30.0.dp,
@@ -89,12 +89,8 @@ public val RaptorXSidebarTakIcons.CitySearch: ImageVector
         curveTo(8.5045f, 14.2114f, 8.0625f, 13.0174f, 8.0625f, 11.7186f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

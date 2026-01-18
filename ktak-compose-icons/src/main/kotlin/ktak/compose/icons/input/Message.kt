@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val InputTakIcons.Message: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMessage
+
+private val privateMessage: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Message",
       defaultWidth = 24.0.dp,
       defaultHeight = 25.0.dp,
@@ -49,12 +49,8 @@ public val InputTakIcons.Message: ImageVector
         curveTo(2.9228f, 22.0127f, 3.1732f, 22.0425f, 3.386f, 21.9391f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -16,11 +16,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.FahRedx: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateFahRedx
+
+private val privateFahRedx: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "FahRedx",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -71,12 +71,8 @@ public val RadialTakIcons.FahRedx: ImageVector
         curveTo(28.9507f, 3.5f, 31.2607f, 5.809f, 31.2607f, 8.659f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

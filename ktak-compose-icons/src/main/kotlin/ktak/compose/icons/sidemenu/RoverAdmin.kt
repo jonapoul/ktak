@@ -14,11 +14,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.RoverAdmin: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRoverAdmin
+
+private val privateRoverAdmin: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RoverAdmin",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -168,12 +168,8 @@ public val SideMenuTakIcons.RoverAdmin: ImageVector
         curveTo(25.9302f, 21.3844f, 24.6158f, 20.0695f, 23.0003f, 20.0695f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

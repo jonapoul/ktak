@@ -1,11 +1,6 @@
 @file:Suppress(
-  "MatchingDeclarationName",
   "MagicNumber",
-  "LongParameterList",
   "TooManyFunctions",
-  "SwallowedException",
-  "NestedBlockDepth",
-  "ReturnCount",
 )
 
 package ktak.compose.slider
@@ -18,9 +13,9 @@ import androidx.compose.foundation.MutatorMutex
 import androidx.compose.foundation.gestures.DragScope
 import androidx.compose.foundation.gestures.DraggableState
 import androidx.compose.foundation.gestures.GestureCancellationException
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.forEachGesture
 import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.Interaction
@@ -29,16 +24,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEvent
@@ -46,6 +37,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
@@ -53,8 +45,11 @@ import androidx.compose.ui.layout.LayoutModifier
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.node.DelegatingNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.PointerInputModifierNode
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.ViewConfiguration
-import androidx.compose.ui.platform.debugInspectorInfo
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
@@ -64,17 +59,17 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.fastFirst
 import androidx.compose.ui.util.fastFirstOrNull
 import androidx.compose.ui.util.lerp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import ktak.compose.core.TakColors
-import ktak.compose.core.TakFonts
+import ktak.compose.core.TakFontFamily
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sign
@@ -92,7 +87,7 @@ internal val ThumbRippleRadius = 24.dp
 
 internal val DefaultTrackRange = 0f..1f
 
-internal val ThumbTextStyle = TextStyle(TakColors.Cloud, 10.sp, FontWeight.Bold, fontFamily = TakFonts.Family)
+internal val ThumbTextStyle = TextStyle(TakColors.Cloud, 10.sp, FontWeight.Bold, fontFamily = TakFontFamily)
 
 private val DefaultSliderHeight = 48.dp
 
@@ -121,48 +116,66 @@ internal class SliderDraggableState(val onDelta: (Float) -> Unit) : DraggableSta
   override fun dispatchRawDelta(delta: Float) = onDelta(delta)
 }
 
-// TODO: Swap out the composed {} usage for whatever's newer when we upgrade
-@SuppressLint("ComposeModifierComposed")
 internal fun Modifier.sliderTapModifier(
   draggableState: DraggableState,
   interactionSource: MutableInteractionSource,
   maxPx: Float,
   isRtl: Boolean,
-  rawOffset: State<Float>,
-  gestureEndAction: State<(Float) -> Unit>,
-  pressOffset: MutableState<Float>,
+  rawOffset: Float,
+  gestureEndAction: (Float) -> Unit,
+  pressOffset: Float,
+  onPressOffsetChange: (Float) -> Unit,
   enabled: Boolean,
-) = composed(
-  factory = {
-    if (enabled) {
-      val scope = rememberCoroutineScope()
-      pointerInput(draggableState, interactionSource, maxPx, isRtl) {
-        detectTapGestures(
-          onPress = { pos ->
-            val to = if (isRtl) maxPx - pos.x else pos.x
-            pressOffset.value = to - rawOffset.value
-            try {
-              awaitRelease()
-            } catch (_: GestureCancellationException) {
-              pressOffset.value = 0f
-            }
-          },
-          onTap = {
-            scope.launch {
-              draggableState.drag(MutatePriority.UserInput) {
-                // just trigger animation, press offset will be applied
-                dragBy(0f)
-              }
-              gestureEndAction.value.invoke(0f)
-            }
-          },
-        )
-      }
-    } else {
-      this
-    }
-  },
-  inspectorInfo = debugInspectorInfo {
+): Modifier = this then SliderTapElement(
+  draggableState = draggableState,
+  interactionSource = interactionSource,
+  maxPx = maxPx,
+  isRtl = isRtl,
+  rawOffset = rawOffset,
+  gestureEndAction = gestureEndAction,
+  pressOffset = pressOffset,
+  onPressOffsetChange = onPressOffsetChange,
+  enabled = enabled,
+)
+
+private data class SliderTapElement(
+  private val draggableState: DraggableState,
+  private val interactionSource: MutableInteractionSource,
+  private val maxPx: Float,
+  private val isRtl: Boolean,
+  private val rawOffset: Float,
+  private val gestureEndAction: (Float) -> Unit,
+  private val pressOffset: Float,
+  private val onPressOffsetChange: (Float) -> Unit,
+  private val enabled: Boolean,
+) : ModifierNodeElement<SliderTapNode>() {
+  override fun create(): SliderTapNode = SliderTapNode(
+    draggableState = draggableState,
+    interactionSource = interactionSource,
+    maxPx = maxPx,
+    isRtl = isRtl,
+    rawOffset = rawOffset,
+    gestureEndAction = gestureEndAction,
+    pressOffset = pressOffset,
+    onPressOffsetChange = onPressOffsetChange,
+    enabled = enabled,
+  )
+
+  override fun update(node: SliderTapNode) {
+    node.update(
+      draggableState = draggableState,
+      interactionSource = interactionSource,
+      maxPx = maxPx,
+      isRtl = isRtl,
+      rawOffset = rawOffset,
+      gestureEndAction = gestureEndAction,
+      pressOffset = pressOffset,
+      onPressOffsetChange = onPressOffsetChange,
+      enabled = enabled,
+    )
+  }
+
+  override fun InspectorInfo.inspectableProperties() {
     name = "sliderTapModifier"
     properties["draggableState"] = draggableState
     properties["interactionSource"] = interactionSource
@@ -172,8 +185,105 @@ internal fun Modifier.sliderTapModifier(
     properties["gestureEndAction"] = gestureEndAction
     properties["pressOffset"] = pressOffset
     properties["enabled"] = enabled
-  },
-)
+  }
+}
+
+private class SliderTapNode(
+  var draggableState: DraggableState,
+  var interactionSource: MutableInteractionSource,
+  var maxPx: Float,
+  var isRtl: Boolean,
+  var rawOffset: Float,
+  var gestureEndAction: (Float) -> Unit,
+  var pressOffset: Float,
+  var onPressOffsetChange: (Float) -> Unit,
+  private var enabled: Boolean,
+) : DelegatingNode() {
+  private var pointerInputNode: PointerInputModifierNode? = null
+
+  override fun onAttach() {
+    if (enabled) {
+      attachPointerInput()
+    }
+  }
+
+  override fun onDetach() {
+    detachPointerInput()
+  }
+
+  fun update(
+    draggableState: DraggableState,
+    interactionSource: MutableInteractionSource,
+    maxPx: Float,
+    isRtl: Boolean,
+    rawOffset: Float,
+    gestureEndAction: (Float) -> Unit,
+    pressOffset: Float,
+    onPressOffsetChange: (Float) -> Unit,
+    enabled: Boolean,
+  ) {
+    val pointerInputParamsChanged =
+      this.draggableState != draggableState ||
+        this.interactionSource != interactionSource ||
+        this.maxPx != maxPx ||
+        this.isRtl != isRtl
+
+    this.draggableState = draggableState
+    this.interactionSource = interactionSource
+    this.maxPx = maxPx
+    this.isRtl = isRtl
+    this.rawOffset = rawOffset
+    this.gestureEndAction = gestureEndAction
+    this.pressOffset = pressOffset
+    this.onPressOffsetChange = onPressOffsetChange
+
+    if (this.enabled != enabled) {
+      this.enabled = enabled
+      if (enabled && isAttached) {
+        attachPointerInput()
+      } else {
+        detachPointerInput()
+      }
+    } else if (pointerInputParamsChanged && enabled && isAttached) {
+      detachPointerInput()
+      attachPointerInput()
+    }
+  }
+
+  private fun attachPointerInput() {
+    detachPointerInput()
+
+    val node = SuspendingPointerInputModifierNode {
+      detectTapGestures(
+        onPress = { pos ->
+          val to = if (isRtl) maxPx - pos.x else pos.x
+          onPressOffsetChange(to - rawOffset)
+          try {
+            awaitRelease()
+          } catch (_: GestureCancellationException) {
+            onPressOffsetChange(0f)
+          }
+        },
+        onTap = {
+          coroutineScope.launch {
+            draggableState.drag(MutatePriority.UserInput) {
+              // just trigger animation, press offset will be applied
+              dragBy(0f)
+            }
+            gestureEndAction(0f)
+          }
+        },
+      )
+    }
+
+    pointerInputNode = delegate(node)
+  }
+
+  private fun detachPointerInput() {
+    pointerInputNode?.let { undelegate(it) }
+    pointerInputNode = null
+  }
+}
 
 internal fun Modifier.sliderSemantics(
   value: Float,
@@ -242,23 +352,21 @@ internal fun stepsToTickFractions(steps: Int): ImmutableList<Float> = if (steps 
   List(steps + 2) { it.toFloat() / (steps + 1) }.toImmutableList()
 }
 
-// TODO: Remove suppression when upgrading
-@SuppressLint("ComposeMutableParameters")
-@Suppress("MutableParams")
 @Composable
 internal fun CorrectValueSideEffect(
   scaleToOffset: (Float) -> Float,
   valueRange: ClosedFloatingPointRange<Float>,
   trackRange: ClosedFloatingPointRange<Float>,
-  valueState: MutableState<Float>,
+  offset: Float,
+  onOffsetChange: (Float) -> Unit,
   value: Float,
 ) {
   SideEffect {
     val error = (valueRange.endInclusive - valueRange.start) / 1000
     val newOffset = scaleToOffset(value)
-    if (abs(newOffset - valueState.value) > error) {
-      if (valueState.value in trackRange) {
-        valueState.value = newOffset
+    if (abs(newOffset - offset) > error) {
+      if (offset in trackRange) {
+        onOffsetChange(newOffset)
       }
     }
   }
@@ -311,14 +419,14 @@ private class MinimumInteractiveComponentSizeModifier(val size: DpSize) : Layout
 internal fun Modifier.rangeSliderPressDragModifier(
   startInteractionSource: MutableInteractionSource,
   endInteractionSource: MutableInteractionSource,
-  rawOffsetStart: State<Float>,
-  rawOffsetEnd: State<Float>,
+  rawOffsetStart: Float,
+  rawOffsetEnd: Float,
   enabled: Boolean,
   isRtl: Boolean,
   maxPx: Float,
   valueRange: ClosedFloatingPointRange<Float>,
-  gestureEndAction: State<(Boolean) -> Unit>,
-  onDrag: State<(Boolean, Float) -> Unit>,
+  gestureEndAction: (Boolean) -> Unit,
+  onDrag: (Boolean, Float) -> Unit,
 ): Modifier = if (enabled) {
   pointerInput(startInteractionSource, endInteractionSource, maxPx, isRtl, valueRange) {
     val rangeSliderLogic = RangeSliderLogic(
@@ -329,56 +437,50 @@ internal fun Modifier.rangeSliderPressDragModifier(
       onDrag,
     )
     coroutineScope {
-      forEachGesture {
-        awaitPointerEventScope {
-          val event = awaitFirstDown(requireUnconsumed = false)
-          val interaction = DragInteraction.Start()
-          var posX = if (isRtl) maxPx - event.position.x else event.position.x
-          val compare = rangeSliderLogic.compareOffsets(posX)
-          var draggingStart = if (compare != 0) {
-            compare < 0
-          } else {
-            rawOffsetStart.value > posX
-          }
+      awaitEachGesture {
+        val event = awaitFirstDown(requireUnconsumed = false)
+        val interaction = DragInteraction.Start()
+        var posX = if (isRtl) maxPx - event.position.x else event.position.x
+        val compare = rangeSliderLogic.compareOffsets(posX)
+        var draggingStart = if (compare != 0) {
+          compare < 0
+        } else {
+          rawOffsetStart > posX
+        }
 
-          awaitSlop(event.id, event.type)?.let {
-            val slop = viewConfiguration.pointerSlop(event.type)
-            val shouldUpdateCapturedThumb = abs(rawOffsetEnd.value - posX) < slop &&
-              abs(rawOffsetStart.value - posX) < slop
-            if (shouldUpdateCapturedThumb) {
-              val dir = it.second
-              draggingStart = if (isRtl) dir >= 0f else dir < 0f
-              posX += it.first.positionChange().x
-            }
+        awaitSlop(event.id, event.type)?.let {
+          val slop = viewConfiguration.pointerSlop(event.type)
+          val shouldUpdateCapturedThumb = abs(rawOffsetEnd - posX) < slop &&
+            abs(rawOffsetStart - posX) < slop
+          if (shouldUpdateCapturedThumb) {
+            val dir = it.second
+            draggingStart = if (isRtl) dir >= 0f else dir < 0f
+            posX += it.first.positionChange().x
           }
+        }
 
-          rangeSliderLogic.captureThumb(
-            draggingStart,
-            posX,
-            interaction,
-            this@coroutineScope,
-          )
+        rangeSliderLogic.captureThumb(
+          draggingStart,
+          posX,
+          interaction,
+          this@coroutineScope,
+        )
 
-          val finishInteraction = try {
-            val success = horizontalDrag(pointerId = event.id) {
-              val deltaX = it.positionChange().x
-              onDrag.value.invoke(draggingStart, if (isRtl) -deltaX else deltaX)
-            }
-            if (success) {
-              DragInteraction.Stop(interaction)
-            } else {
-              DragInteraction.Cancel(interaction)
-            }
-          } catch (e: CancellationException) {
-            DragInteraction.Cancel(interaction)
-          }
+        val success = horizontalDrag(pointerId = event.id) {
+          val deltaX = it.positionChange().x
+          onDrag(draggingStart, if (isRtl) -deltaX else deltaX)
+        }
+        val finishInteraction = if (success) {
+          DragInteraction.Stop(interaction)
+        } else {
+          DragInteraction.Cancel(interaction)
+        }
 
-          gestureEndAction.value.invoke(draggingStart)
-          launch {
-            rangeSliderLogic
-              .activeInteraction(draggingStart)
-              .emit(finishInteraction)
-          }
+        gestureEndAction(draggingStart)
+        launch {
+          rangeSliderLogic
+            .activeInteraction(draggingStart)
+            .emit(finishInteraction)
         }
       }
     }
@@ -390,23 +492,23 @@ internal fun Modifier.rangeSliderPressDragModifier(
 private class RangeSliderLogic(
   val startInteractionSource: MutableInteractionSource,
   val endInteractionSource: MutableInteractionSource,
-  val rawOffsetStart: State<Float>,
-  val rawOffsetEnd: State<Float>,
-  val onDrag: State<(Boolean, Float) -> Unit>,
+  val rawOffsetStart: Float,
+  val rawOffsetEnd: Float,
+  val onDrag: (Boolean, Float) -> Unit,
 ) {
   fun activeInteraction(draggingStart: Boolean): MutableInteractionSource =
     if (draggingStart) startInteractionSource else endInteractionSource
 
   fun compareOffsets(eventX: Float): Int {
-    val diffStart = abs(rawOffsetStart.value - eventX)
-    val diffEnd = abs(rawOffsetEnd.value - eventX)
+    val diffStart = abs(rawOffsetStart - eventX)
+    val diffEnd = abs(rawOffsetEnd - eventX)
     return diffStart.compareTo(diffEnd)
   }
 
   fun captureThumb(draggingStart: Boolean, posX: Float, interaction: Interaction, scope: CoroutineScope) {
-    onDrag.value.invoke(
+    onDrag(
       draggingStart,
-      posX - if (draggingStart) rawOffsetStart.value else rawOffsetEnd.value,
+      posX - if (draggingStart) rawOffsetStart else rawOffsetEnd,
     )
     scope.launch {
       activeInteraction(draggingStart).emit(interaction)
@@ -453,7 +555,7 @@ private suspend inline fun AwaitPointerEventScope.awaitPointerSlopOrCancellation
 
   while (true) {
     val event = awaitPointerEvent()
-    val dragEvent = event.changes.fastFirstOrNull { it.id == pointer }!!
+    val dragEvent = event.changes.fastFirst { it.id == pointer }
     if (dragEvent.isConsumed) {
       return null
     } else if (dragEvent.changedToUpIgnoreConsumed()) {

@@ -16,11 +16,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.GpsError: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateGpsError
+
+private val privateGpsError: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "GpsError",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -164,12 +164,8 @@ public val RadialTakIcons.GpsError: ImageVector
         moveTo(26.1393f, 6.7287f)
         lineTo(22.2533f, 11.4444f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

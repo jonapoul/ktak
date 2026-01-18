@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Restart: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRestart
+
+private val privateRestart: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Restart",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -74,12 +74,8 @@ public val ToolbarTakIcons.Restart: ImageVector
         curveTo(26.5713f, 28.0339f, 26.6753f, 28.4969f, 26.4523f, 28.8469f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

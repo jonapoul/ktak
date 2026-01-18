@@ -14,11 +14,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.SyncFailed: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSyncFailed
+
+private val privateSyncFailed: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "SyncFailed",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -106,12 +106,8 @@ public val SideMenuTakIcons.SyncFailed: ImageVector
         curveTo(21.6021f, 26.3373f, 21.6021f, 26.8121f, 21.895f, 27.105f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

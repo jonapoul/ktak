@@ -1,11 +1,4 @@
 plugins {
-  id("convention-android-res")
-  id("convention-publish")
-  id("convention-licensee")
-  id("convention-spotless")
-  id("convention-dependency-guard")
-}
-
-android {
-  namespace = "ktak.res"
+  id("ktak.module.android")
+  id("ktak.convention.resources")
 }

@@ -1,12 +1,4 @@
-@file:Suppress(
-  "LongMethod",
-  "LongParameterList",
-
-  // https://publicobject.com/2024/01/30/internal-visibility/
-  "CANNOT_OVERRIDE_INVISIBLE_MEMBER",
-  "INVISIBLE_MEMBER",
-  "INVISIBLE_REFERENCE",
-)
+@file:Suppress("LongMethod")
 
 package ktak.compose.slider
 
@@ -19,10 +11,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.Text
-import androidx.compose.material.minimumTouchTargetSize
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -33,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
@@ -57,13 +52,13 @@ public fun TakRangeSlider(
   onValueChangeFinished: (() -> Unit)? = null,
 ) {
   require(steps >= 0) { "steps should be >= 0" }
-  val onValueChangeState = rememberUpdatedState(onValueChange)
+  val onValueChangeState by rememberUpdatedState(onValueChange)
   val tickFractions = remember(steps) { stepsToTickFractions(steps) }
   val thumbRadius = dimensions.thumbRadius
 
   BoxWithConstraints(
     modifier = modifier
-      .minimumTouchTargetSize()
+      .minimumInteractiveComponentSize()
       .requiredSizeIn(minWidth = thumbRadius * 4, minHeight = thumbRadius * 2),
   ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -81,16 +76,30 @@ public fun TakRangeSlider(
 
     fun scaleToOffset(userValue: Float) = scale(valueRange.start, valueRange.endInclusive, userValue, minPx, maxPx)
 
-    val rawOffsetStart = remember { mutableStateOf(scaleToOffset(value.start)) }
-    val rawOffsetEnd = remember { mutableStateOf(scaleToOffset(value.endInclusive)) }
+    var rawOffsetStart by remember { mutableFloatStateOf(scaleToOffset(value.start)) }
+    var rawOffsetEnd by remember { mutableFloatStateOf(scaleToOffset(value.endInclusive)) }
 
-    CorrectValueSideEffect(::scaleToOffset, valueRange, minPx..maxPx, rawOffsetStart, value.start)
-    CorrectValueSideEffect(::scaleToOffset, valueRange, minPx..maxPx, rawOffsetEnd, value.endInclusive)
+    CorrectValueSideEffect(
+      scaleToOffset = ::scaleToOffset,
+      valueRange = valueRange,
+      trackRange = minPx..maxPx,
+      offset = rawOffsetStart,
+      onOffsetChange = { rawOffsetStart = it },
+      value = value.start,
+    )
+    CorrectValueSideEffect(
+      scaleToOffset = ::scaleToOffset,
+      valueRange = valueRange,
+      trackRange = minPx..maxPx,
+      offset = rawOffsetEnd,
+      onOffsetChange = { rawOffsetEnd = it },
+      value = value.endInclusive,
+    )
 
     val scope = rememberCoroutineScope()
-    val gestureEndAction = rememberUpdatedState<(Boolean) -> Unit> { isStart ->
-      val current = (if (isStart) rawOffsetStart else rawOffsetEnd).value
-      // target is a closest anchor to the `current`, if exists
+    val gestureEndAction by rememberUpdatedState<(Boolean) -> Unit> { isStart ->
+      val current = if (isStart) rawOffsetStart else rawOffsetEnd
+      // target is the closest anchor to the `current`, if exists
       val target = snapValueToTick(current, tickFractions, minPx, maxPx)
       if (current == target) {
         onValueChangeFinished?.invoke()
@@ -99,32 +108,34 @@ public fun TakRangeSlider(
 
       scope.launch {
         Animatable(initialValue = current).animateTo(target, SliderToTickAnimation, 0f) {
-          (if (isStart) rawOffsetStart else rawOffsetEnd).value = this.value
-          onValueChangeState.value.invoke(
-            scaleToUserValue(rawOffsetStart.value..rawOffsetEnd.value),
-          )
+          if (isStart) {
+            rawOffsetStart = this.value
+          } else {
+            rawOffsetEnd = this.value
+          }
+          onValueChangeState(scaleToUserValue(rawOffsetStart..rawOffsetEnd))
         }
 
         onValueChangeFinished?.invoke()
       }
     }
 
-    val onDrag = rememberUpdatedState<(Boolean, Float) -> Unit> { isStart, offset ->
+    val onDrag by rememberUpdatedState<(Boolean, Float) -> Unit> { isStart, offset ->
       val offsetRange = if (isStart) {
-        rawOffsetStart.value = (rawOffsetStart.value + offset)
-        rawOffsetEnd.value = scaleToOffset(value.endInclusive)
-        val offsetEnd = rawOffsetEnd.value
-        val offsetStart = rawOffsetStart.value.coerceIn(minPx, offsetEnd)
+        rawOffsetStart = (rawOffsetStart + offset)
+        rawOffsetEnd = scaleToOffset(value.endInclusive)
+        val offsetEnd = rawOffsetEnd
+        val offsetStart = rawOffsetStart.coerceIn(minPx, offsetEnd)
         offsetStart..offsetEnd
       } else {
-        rawOffsetEnd.value = (rawOffsetEnd.value + offset)
-        rawOffsetStart.value = scaleToOffset(value.start)
-        val offsetStart = rawOffsetStart.value
-        val offsetEnd = rawOffsetEnd.value.coerceIn(offsetStart, maxPx)
+        rawOffsetEnd = (rawOffsetEnd + offset)
+        rawOffsetStart = scaleToOffset(value.start)
+        val offsetStart = rawOffsetStart
+        val offsetEnd = rawOffsetEnd.coerceIn(offsetStart, maxPx)
         offsetStart..offsetEnd
       }
 
-      onValueChangeState.value.invoke(scaleToUserValue(offsetRange))
+      onValueChangeState(scaleToUserValue(offsetRange))
     }
 
     val pressDrag = Modifier.rangeSliderPressDragModifier(
@@ -140,7 +151,7 @@ public fun TakRangeSlider(
       onDrag = onDrag,
     )
 
-    // The positions of the thumbs are dependant on each other.
+    // The positions of the thumbs are dependent on each other.
     val coercedStart = value.start.coerceIn(valueRange.start, value.endInclusive)
     val coercedEnd = value.endInclusive.coerceIn(value.start, valueRange.endInclusive)
     val fractionStart = calcFraction(valueRange.start, valueRange.endInclusive, coercedStart)
@@ -151,7 +162,7 @@ public fun TakRangeSlider(
     val startThumbSemantics = Modifier.sliderSemantics(
       coercedStart,
       enabled,
-      onValueChange = { value -> onValueChangeState.value.invoke(value..coercedEnd) },
+      onValueChange = { newValue -> onValueChangeState(newValue..coercedEnd) },
       onValueChangeFinished,
       valueRange = valueRange.start..coercedEnd,
       startSteps,
@@ -159,7 +170,7 @@ public fun TakRangeSlider(
     val endThumbSemantics = Modifier.sliderSemantics(
       coercedEnd,
       enabled,
-      onValueChange = { value -> onValueChangeState.value.invoke(coercedStart..value) },
+      onValueChange = { newValue -> onValueChangeState(coercedStart..newValue) },
       onValueChangeFinished,
       valueRange = coercedStart..valueRange.endInclusive,
       endSteps,
@@ -174,8 +185,8 @@ public fun TakRangeSlider(
       startInteractionSource = startInteractionSource,
       endInteractionSource = endInteractionSource,
       modifier = pressDrag,
-      startThumbSemantics = startThumbSemantics,
-      endThumbSemantics = endThumbSemantics,
+      startThumbModifier = startThumbSemantics,
+      endThumbModifier = endThumbSemantics,
       dimensions = dimensions,
       colors = colors,
     )
@@ -192,8 +203,8 @@ private fun RangeSliderImpl(
   startInteractionSource: MutableInteractionSource,
   endInteractionSource: MutableInteractionSource,
   modifier: Modifier = Modifier,
-  startThumbSemantics: Modifier = Modifier,
-  endThumbSemantics: Modifier = Modifier,
+  startThumbModifier: Modifier = Modifier,
+  endThumbModifier: Modifier = Modifier,
   dimensions: TakSliderDimensions = DefaultTakRangeSliderDimensions,
   colors: TakSliderColors = DefaultTakSliderColors(),
 ) {
@@ -219,7 +230,7 @@ private fun RangeSliderImpl(
       modifier = Modifier
         .semantics(mergeDescendants = true) { /* No-op */ }
         .focusable(true, startInteractionSource)
-        .then(startThumbSemantics),
+        .then(startThumbModifier),
       offset = offsetStart,
       interactionSource = startInteractionSource,
       colors = colors,
@@ -230,7 +241,7 @@ private fun RangeSliderImpl(
       modifier = Modifier
         .semantics(mergeDescendants = true) { /* No-op */ }
         .focusable(true, endInteractionSource)
-        .then(endThumbSemantics),
+        .then(endThumbModifier),
       offset = offsetEnd,
       interactionSource = endInteractionSource,
       colors = colors,
@@ -242,53 +253,32 @@ private fun RangeSliderImpl(
 
 @DarkPreview
 @Composable
-private fun Zero() = TakPreview {
+private fun TakRangeSliderPreview(
+  @PreviewParameter(SliderParameterProvider::class) params: SliderParameters,
+) = TakPreview {
   Column(modifier = Modifier.width(500.dp)) {
-    var value by remember { mutableStateOf(0f..0f) }
-    Text("State = $value", style = TakTypography.body2)
+    var value by remember { mutableStateOf(params.value) }
+    Text("State = $value", style = TakTypography.bodyMedium)
     TakRangeSlider(
       value = value,
       onValueChange = { value = it },
+      valueRange = params.valueRange,
+      steps = params.steps,
     )
   }
 }
 
-@DarkPreview
-@Composable
-private fun Half() = TakPreview {
-  Column(modifier = Modifier.width(500.dp)) {
-    var value by remember { mutableStateOf(0f..0.5f) }
-    Text("State = $value", style = TakTypography.body2)
-    TakRangeSlider(
-      value = value,
-      onValueChange = { value = it },
-    )
-  }
-}
+private class SliderParameters(
+  val value: ClosedFloatingPointRange<Float>,
+  val valueRange: ClosedFloatingPointRange<Float> = DefaultTrackRange,
+  val steps: Int = 0,
+)
 
-@DarkPreview
-@Composable
-private fun Full() = TakPreview {
-  Column(modifier = Modifier.width(500.dp)) {
-    var value by remember { mutableStateOf(0f..1f) }
-    Text("State = $value", style = TakTypography.body2)
-    TakRangeSlider(
-      value = value,
-      onValueChange = { value = it },
-    )
-  }
-}
-
-@DarkPreview
-@Composable
-private fun Partial() = TakPreview {
-  Column(modifier = Modifier.width(500.dp)) {
-    var value by remember { mutableStateOf(0.2f..0.8f) }
-    Text("State = $value", style = TakTypography.body2)
-    TakRangeSlider(
-      value = value,
-      onValueChange = { value = it },
-      steps = 4,
-    )
-  }
-}
+private class SliderParameterProvider : CollectionPreviewParameterProvider<SliderParameters>(
+  listOf(
+    SliderParameters(value = 0f..0f),
+    SliderParameters(value = 0f..0.5f),
+    SliderParameters(value = 0f..1f),
+    SliderParameters(value = 0.2f..0.8f, steps = 4),
+  ),
+)

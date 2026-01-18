@@ -1,0 +1,52 @@
+---
+complexity:
+  LongParameterList:
+    ignoreDefaultParameters: true
+    allowedFunctionParameters: 10
+    allowedConstructorParameters: 10
+  TooManyFunctions:
+    allowedFunctionsPerObject: 20
+    allowedFunctionsPerClass: 20
+    allowedFunctionsPerInterface: 20
+    allowedFunctionsPerFile: 20
+    ignorePrivate: true
+    ignoreAnnotatedFunctions:
+      - "DarkPreview"
+      - "Preview"
+      - "TakLandscapePreview"
+  LongMethod:
+    allowedLines: 200
+
+Compose:
+  PreviewAnnotationNaming:
+    active: false # clashes with compose lint
+
+coroutines:
+  SuspendFunSwallowedCancellation:
+    active: true
+
+naming:
+  FunctionNaming:
+    functionPattern: "[a-zA-Z][a-zA-Z0-9]*"
+
+potential-bugs:
+  ImplicitDefaultLocale:
+    active: false
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated:
+      - "DarkPreview"
+      - "Preview"
+      - "TakLandscapePreview"
+  MaxLineLength:
+    maxLineLength: 120
+  UnusedPrivateFunction:
+    ignoreAnnotated:
+      - "DarkPreview"
+      - "Preview"
+      - "TakLandscapePreview"
+  ReturnCount:
+    max: 5

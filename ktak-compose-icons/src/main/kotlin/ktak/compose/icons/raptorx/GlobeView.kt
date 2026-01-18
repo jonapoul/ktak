@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.GlobeView: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateGlobeView
+
+private val privateGlobeView: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "GlobeView",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -283,12 +283,8 @@ public val RaptorXTakIcons.GlobeView: ImageVector
         arcToRelative(10.25f, 10.25f, 0.0f, true, true, 20.5f, 0.0f)
         arcToRelative(10.25f, 10.25f, 0.0f, true, true, -20.5f, 0.0f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

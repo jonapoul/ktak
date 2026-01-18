@@ -15,11 +15,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.ToEarth: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateToEarth
+
+private val privateToEarth: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ToEarth",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -284,12 +284,8 @@ public val SideMenuTakIcons.ToEarth: ImageVector
         arcToRelative(11.25f, 11.25f, 0f, true, true, 22.5f, 0f)
         arcToRelative(11.25f, 11.25f, 0f, true, true, -22.5f, 0f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

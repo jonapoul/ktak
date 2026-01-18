@@ -18,11 +18,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.CheckpointRed: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCheckpointRed
+
+private val privateCheckpointRed: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "CheckpointRed",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -166,12 +166,8 @@ public val MarkersTakIcons.CheckpointRed: ImageVector
         lineTo(15.4467f, 15.1575f)
         lineTo(18.5652f, 11.094f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

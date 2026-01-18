@@ -1,0 +1,31 @@
+public abstract class ktak/compose/navigation/TakNavigationDropDownReceiver : ktak/compose/core/TakComposeDropDownReceiver, ktak/compose/navigation/TakScreenNavigator {
+	public static final field $stable I
+	public fun <init> (Lktak/core/TakContexts;Lcom/atakmap/android/maps/MapView;Landroidx/lifecycle/ViewModelProvider$Factory;)V
+	public fun close ()V
+	protected final fun composeScreen (Lktak/compose/navigation/TakScreen;)V
+	protected fun disposeImpl ()V
+	protected final fun getNavStack ()Lkotlin/collections/ArrayDeque;
+	public fun navigateBack (Z)V
+	public fun navigateForward (Lktak/compose/navigation/TakScreen;)V
+	public fun navigateReplace (Lktak/compose/navigation/TakScreen;)V
+	protected fun onBackButtonPressed ()Z
+	protected fun showDropDown (Lktak/compose/core/TakDimensions;ZZLcom/atakmap/android/dropdown/DropDown$OnStateListener;Lkotlin/jvm/functions/Function2;)V
+	protected final fun showDropDown (Lktak/compose/core/TakDimensions;ZZLcom/atakmap/android/dropdown/DropDown$OnStateListener;Lktak/compose/navigation/TakScreen;)V
+	public static synthetic fun showDropDown$default (Lktak/compose/navigation/TakNavigationDropDownReceiver;Lktak/compose/core/TakDimensions;ZZLcom/atakmap/android/dropdown/DropDown$OnStateListener;Lktak/compose/navigation/TakScreen;ILjava/lang/Object;)V
+}
+
+public abstract interface class ktak/compose/navigation/TakScreen {
+	public abstract fun Compose (Landroidx/compose/runtime/Composer;I)V
+}
+
+public abstract interface class ktak/compose/navigation/TakScreenNavigator : java/io/Closeable {
+	public abstract fun navigateBack (Z)V
+	public static synthetic fun navigateBack$default (Lktak/compose/navigation/TakScreenNavigator;ZILjava/lang/Object;)V
+	public abstract fun navigateForward (Lktak/compose/navigation/TakScreen;)V
+	public abstract fun navigateReplace (Lktak/compose/navigation/TakScreen;)V
+}
+
+public final class ktak/compose/navigation/TakScreenNavigator$DefaultImpls {
+	public static synthetic fun navigateBack$default (Lktak/compose/navigation/TakScreenNavigator;ZILjava/lang/Object;)V
+}
+

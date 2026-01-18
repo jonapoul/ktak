@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.OverlayManager: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateOverlayManager
+
+private val privateOverlayManager: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "OverlayManager",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -79,12 +79,8 @@ public val ToolbarTakIcons.OverlayManager: ImageVector
         curveTo(34.5075f, 27.3085f, 34.5885f, 26.8944f, 34.3936f, 26.5685f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

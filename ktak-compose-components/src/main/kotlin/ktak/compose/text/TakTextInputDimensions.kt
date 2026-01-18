@@ -2,11 +2,10 @@ package ktak.compose.text
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-@Stable
+@Immutable
 public interface TakTextInputDimensions {
   public val iconSize: Dp
   public val iconPadding: PaddingValues
@@ -15,7 +14,6 @@ public interface TakTextInputDimensions {
   public val borderThicknessLarge: Dp
 }
 
-@Stable
 @Immutable
 public data class DefaultTakTextInputDimensions(
   override val iconSize: Dp = 24.dp,

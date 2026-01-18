@@ -17,11 +17,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Routes: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRoutes
+
+private val privateRoutes: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Routes",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -86,12 +86,8 @@ public val UtilityTakIcons.Routes: ImageVector
         curveTo(25.2309f, 3.625f, 26.5833f, 5.0355f, 26.5833f, 6.7756f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -18,11 +18,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.BulkSelect: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateBulkSelect
+
+private val privateBulkSelect: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "BulkSelect",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -85,12 +85,8 @@ public val SideMenuTakIcons.BulkSelect: ImageVector
         lineTo(14.6094f, 25.75f)
         lineTo(21.0417f, 17.0417f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

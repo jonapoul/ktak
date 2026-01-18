@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.TerrainDiscovery: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateTerrainDiscovery
+
+private val privateTerrainDiscovery: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "TerrainDiscovery",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -66,12 +66,8 @@ public val RaptorXTakIcons.TerrainDiscovery: ImageVector
         lineTo(16.2978f, 9.2418f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

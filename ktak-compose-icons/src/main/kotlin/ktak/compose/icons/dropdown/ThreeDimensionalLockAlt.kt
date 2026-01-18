@@ -16,11 +16,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val DropdownTakIcons.ThreeDimensionalLockAlt: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateThreeDimensionalLockAlt
+
+private val privateThreeDimensionalLockAlt: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ThreeDimensionalLockAlt",
       defaultWidth = 30.0.dp,
       defaultHeight = 35.0.dp,
@@ -187,12 +187,8 @@ public val DropdownTakIcons.ThreeDimensionalLockAlt: ImageVector
         lineTo(23.9996f, 22.779f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

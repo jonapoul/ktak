@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.KmlKmzExport: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateKmlKmzExport
+
+private val privateKmlKmzExport: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "KmlKmzExport",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -122,12 +122,8 @@ public val RaptorXTakIcons.KmlKmzExport: ImageVector
         curveTo(19.5956f, 10.1135f, 19.726f, 10.0639f, 19.8564f, 10.0639f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

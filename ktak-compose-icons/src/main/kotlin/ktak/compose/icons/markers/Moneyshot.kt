@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.Moneyshot: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMoneyshot
+
+private val privateMoneyshot: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Moneyshot",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -164,12 +164,8 @@ public val MarkersTakIcons.Moneyshot: ImageVector
         curveTo(8.6587f, 10.6018f, 8.8957f, 10.3647f, 9.1881f, 10.3647f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -16,11 +16,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MarkersTakIcons.MapPingFlash: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMapPingFlash
+
+private val privateMapPingFlash: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "MapPingFlash",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -35,7 +35,7 @@ public val MarkersTakIcons.MapPingFlash: ImageVector
           radius = 12.0f,
         ),
         stroke =
-        SolidColor(Color.Black),
+          SolidColor(Color.Black),
         strokeLineWidth = 1.5f,
         strokeLineCap = Butt,
         strokeLineJoin = Miter,
@@ -53,12 +53,8 @@ public val MarkersTakIcons.MapPingFlash: ImageVector
         arcTo(12.0f, 12.0f, 0.0f, false, true, 16.0f, 5.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val DropdownTakIcons.ThreeDimensional: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateThreeDimensional
+
+private val privateThreeDimensional: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ThreeDimensional",
       defaultWidth = 30.0.dp,
       defaultHeight = 35.0.dp,
@@ -183,12 +183,8 @@ public val DropdownTakIcons.ThreeDimensional: ImageVector
         verticalLineTo(24.5875f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.RubberSheet: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRubberSheet
+
+private val privateRubberSheet: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RubberSheet",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -85,12 +85,8 @@ public val ToolbarTakIcons.RubberSheet: ImageVector
         curveTo(25.0692f, 18.9448f, 26.7711f, 15.9294f, 30.0455f, 14.6715f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

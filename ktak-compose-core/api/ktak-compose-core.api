@@ -1,0 +1,185 @@
+public final class ktak/compose/core/ComposableSingletons$TakTypographyKt {
+	public static final field INSTANCE Lktak/compose/core/ComposableSingletons$TakTypographyKt;
+	public fun <init> ()V
+	public final fun getLambda$1338181083$ktak_compose_core_release ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$742705486$ktak_compose_core_release ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class ktak/compose/core/CompositionLocalsKt {
+	public static final fun getLocalMapView ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalTakComposeContext ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalTakContexts ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalViewModelFactory ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class ktak/compose/core/TakColorSchemeKt {
+	public static final fun getTakColorScheme (Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+	public static final fun takCardColors (Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/CardColors;
+	public static final fun takColorScheme ()Landroidx/compose/material3/ColorScheme;
+}
+
+public final class ktak/compose/core/TakColors {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/core/TakColors;
+	public final fun getAlert-0d7_KjU ()J
+	public final fun getAsh-0d7_KjU ()J
+	public final fun getBronze-0d7_KjU ()J
+	public final fun getCharcoal-0d7_KjU ()J
+	public final fun getCloud-0d7_KjU ()J
+	public final fun getCyber-0d7_KjU ()J
+	public final fun getGamma-0d7_KjU ()J
+	public final fun getInk-0d7_KjU ()J
+	public final fun getRho-0d7_KjU ()J
+	public final fun getSand-0d7_KjU ()J
+	public final fun getStone-0d7_KjU ()J
+	public final fun getSuccess-0d7_KjU ()J
+}
+
+public final class ktak/compose/core/TakComposeContext : android/content/ContextWrapper {
+	public static final field $stable I
+	public fun <init> (Lktak/core/PluginContext;Lktak/core/AppContext;)V
+	public fun <init> (Lktak/core/TakContexts;)V
+	public fun getApplicationContext ()Landroid/content/Context;
+	public final fun getContexts ()Lktak/core/TakContexts;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class ktak/compose/core/TakComposeDropDownReceiver : com/atakmap/android/dropdown/DropDownReceiver, androidx/lifecycle/ViewModelStoreOwner, ktak/plugin/HasDocumentedIntentFilter {
+	public static final field $stable I
+	protected field fragment Lktak/compose/core/TakComposeFragment;
+	public fun <init> (Lktak/core/TakContexts;Lcom/atakmap/android/maps/MapView;Landroidx/lifecycle/ViewModelProvider$Factory;)V
+	protected final fun ContentWithViewModels (Landroidx/lifecycle/ViewModelStoreOwner;Landroidx/lifecycle/ViewModelProvider$Factory;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	protected final fun composeContent (Lkotlin/jvm/functions/Function2;)V
+	protected fun disposeImpl ()V
+	public abstract fun getAssociationKey ()Ljava/lang/String;
+	protected final fun getComposeContext ()Lktak/compose/core/TakComposeContext;
+	protected final fun getFragment ()Lktak/compose/core/TakComposeFragment;
+	protected final fun getViewModelFactory ()Landroidx/lifecycle/ViewModelProvider$Factory;
+	public fun getViewModelStore ()Landroidx/lifecycle/ViewModelStore;
+	protected final fun setFragment (Lktak/compose/core/TakComposeFragment;)V
+	protected fun showDropDown (Lktak/compose/core/TakDimensions;ZZLcom/atakmap/android/dropdown/DropDown$OnStateListener;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun showDropDown$default (Lktak/compose/core/TakComposeDropDownReceiver;Lktak/compose/core/TakDimensions;ZZLcom/atakmap/android/dropdown/DropDown$OnStateListener;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class ktak/compose/core/TakComposeFragment : androidx/fragment/app/Fragment {
+	public static final field $stable I
+	public fun <init> (Lcom/atakmap/android/maps/MapView;Lktak/compose/core/TakComposeContext;)V
+	public fun <init> (Lcom/atakmap/android/maps/MapView;Lktak/compose/core/TakComposeContext;Lkotlin/jvm/functions/Function2;)V
+	public final fun applyTakContent (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun applyTakContent$default (Lktak/compose/core/TakComposeFragment;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public fun onCreateView (Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
+	public fun onDestroyView ()V
+	public fun onViewCreated (Landroid/view/View;Landroid/os/Bundle;)V
+	public final fun setTakContent (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun setTakContent$default (Lktak/compose/core/TakComposeFragment;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class ktak/compose/core/TakComposeViewKt {
+	public static final fun TakComposeView (Lcom/atakmap/android/maps/MapView;Lktak/compose/core/TakComposeContext;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Landroidx/compose/ui/platform/ComposeView;
+	public static synthetic fun TakComposeView$default (Lcom/atakmap/android/maps/MapView;Lktak/compose/core/TakComposeContext;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Landroidx/compose/ui/platform/ComposeView;
+}
+
+public final class ktak/compose/core/TakDimensions {
+	public static final field $stable I
+	public static final field Companion Lktak/compose/core/TakDimensions$Companion;
+	public fun <init> (DDDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun copy (DDDD)Lktak/compose/core/TakDimensions;
+	public static synthetic fun copy$default (Lktak/compose/core/TakDimensions;DDDDILjava/lang/Object;)Lktak/compose/core/TakDimensions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLhFraction ()D
+	public final fun getLwFraction ()D
+	public final fun getPhFraction ()D
+	public final fun getPwFraction ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class ktak/compose/core/TakDimensions$Companion {
+	public final fun getFullScreen ()Lktak/compose/core/TakDimensions;
+	public final fun getHalfScreen ()Lktak/compose/core/TakDimensions;
+}
+
+public final class ktak/compose/core/TakLegacyColors {
+	public static final field $stable I
+	public static final field INSTANCE Lktak/compose/core/TakLegacyColors;
+	public final fun getAshGray-0d7_KjU ()J
+	public final fun getAtacBeige-0d7_KjU ()J
+	public final fun getDarkGray-0d7_KjU ()J
+	public final fun getDarkerGray-0d7_KjU ()J
+	public final fun getDeepCarminePink-0d7_KjU ()J
+	public final fun getGray-0d7_KjU ()J
+	public final fun getGreen-0d7_KjU ()J
+	public final fun getHansaYellow-0d7_KjU ()J
+	public final fun getHeadingYellow-0d7_KjU ()J
+	public final fun getIcterine-0d7_KjU ()J
+	public final fun getLedGreen-0d7_KjU ()J
+	public final fun getLedRed-0d7_KjU ()J
+	public final fun getLightBlue-0d7_KjU ()J
+	public final fun getLightGray-0d7_KjU ()J
+	public final fun getLightSalmonPink-0d7_KjU ()J
+	public final fun getLighterGray-0d7_KjU ()J
+	public final fun getMaize-0d7_KjU ()J
+	public final fun getManatee-0d7_KjU ()J
+	public final fun getMediumJungleGreen-0d7_KjU ()J
+	public final fun getMintGreen-0d7_KjU ()J
+	public final fun getOnyx-0d7_KjU ()J
+	public final fun getOnyx85-0d7_KjU ()J
+	public final fun getPaleSilver-0d7_KjU ()J
+	public final fun getPastelGray-0d7_KjU ()J
+	public final fun getRed-0d7_KjU ()J
+	public final fun getSand-0d7_KjU ()J
+	public final fun getTaupe-0d7_KjU ()J
+	public final fun getTaupeGray-0d7_KjU ()J
+	public final fun getThGreen-0d7_KjU ()J
+	public final fun getTrolleyGrey-0d7_KjU ()J
+	public final fun getUfoGreen-0d7_KjU ()J
+}
+
+public final class ktak/compose/core/TakResourcesKt {
+	public static final fun takBitmapResource (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/ImageBitmap;
+	public static final fun takBooleanResource (ILandroidx/compose/runtime/Composer;I)Z
+	public static final fun takDimensionResource (ILandroidx/compose/runtime/Composer;I)F
+	public static final fun takFontSizeResource (ILandroidx/compose/runtime/Composer;I)J
+	public static final fun takIntegerArrayResource (ILandroidx/compose/runtime/Composer;I)[I
+	public static final fun takIntegerResource (ILandroidx/compose/runtime/Composer;I)I
+	public static final fun takPainterResource (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/painter/Painter;
+	public static final fun takPluralStringResource (IILandroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun takPluralStringResource (II[Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun takResources (Landroidx/compose/runtime/Composer;I)Landroid/content/res/Resources;
+	public static final fun takStringArrayResource (ILandroidx/compose/runtime/Composer;I)[Ljava/lang/String;
+	public static final fun takStringResource (ILandroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun takStringResource (I[Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun takVectorResource (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class ktak/compose/core/TakShapesKt {
+	public static final fun getTakShapes (Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/Shapes;
+	public static final fun takShapes ()Landroidx/compose/material3/Shapes;
+}
+
+public final class ktak/compose/core/TakThemeKt {
+	public static final fun TakTheme (Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/Shapes;Landroidx/compose/material3/Typography;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class ktak/compose/core/TakToastKt {
+	public static final fun TakToast (IILandroidx/compose/runtime/Composer;II)V
+	public static final fun TakToast (Ljava/lang/String;ILandroidx/compose/runtime/Composer;II)V
+}
+
+public final class ktak/compose/core/TakTypographyKt {
+	public static final fun getBody1 (Landroidx/compose/ui/text/font/FontFamily;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getBody2 (Landroidx/compose/ui/text/font/FontFamily;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getH1 (Landroidx/compose/ui/text/font/FontFamily;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getH2 (Landroidx/compose/ui/text/font/FontFamily;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getH3 (Landroidx/compose/ui/text/font/FontFamily;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getH4 (Landroidx/compose/ui/text/font/FontFamily;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getSubtitle1 (Landroidx/compose/ui/text/font/FontFamily;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getTakFontFamily ()Landroidx/compose/ui/text/font/FontFamily;
+	public static final fun getTakTypography (Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/Typography;
+	public static final fun takTypography (Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/Typography;
+}
+

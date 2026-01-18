@@ -15,11 +15,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.MaxBrightness: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMaxBrightness
+
+private val privateMaxBrightness: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "MaxBrightness",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -228,12 +228,8 @@ public val SideMenuTakIcons.MaxBrightness: ImageVector
         arcTo(0.5f, 0.5f, 104.6621f, false, true, 11.9896f, 24.5105f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

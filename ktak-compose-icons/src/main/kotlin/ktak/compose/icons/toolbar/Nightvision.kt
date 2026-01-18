@@ -16,11 +16,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Nightvision: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateNightvision
+
+private val privateNightvision: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Nightvision",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -583,12 +583,8 @@ public val ToolbarTakIcons.Nightvision: ImageVector
           curveTo(26.8954f, 11.0f, 26.0f, 11.8954f, 26.0f, 13.0f)
         }
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

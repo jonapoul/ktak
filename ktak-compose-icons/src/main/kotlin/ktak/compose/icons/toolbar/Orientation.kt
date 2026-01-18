@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.Orientation: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateOrientation
+
+private val privateOrientation: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Orientation",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -93,12 +93,8 @@ public val ToolbarTakIcons.Orientation: ImageVector
         curveTo(32.4213f, 8.082f, 32.3391f, 7.9998f, 32.2373f, 7.9998f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

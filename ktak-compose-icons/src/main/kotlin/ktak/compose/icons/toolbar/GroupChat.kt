@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.GroupChat: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateGroupChat
+
+private val privateGroupChat: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "GroupChat",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -148,12 +148,8 @@ public val ToolbarTakIcons.GroupChat: ImageVector
         curveTo(18.1621f, 20.8355f, 18.4443f, 20.5217f, 18.4443f, 20.142f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

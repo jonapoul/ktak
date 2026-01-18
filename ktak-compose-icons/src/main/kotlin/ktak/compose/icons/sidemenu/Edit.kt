@@ -10,15 +10,9 @@ import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.Edit: ImageVector
   @Composable
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = takVectorResource(id = R.drawable.tak_edit)
-    return nullableIcon!!
-  }
+  get() = privateEdit ?: takVectorResource(id = R.drawable.tak_edit).also { privateEdit = it }
 
-private var nullableIcon: ImageVector? = null
+private var privateEdit: ImageVector? = null
 
 @Composable
 @DarkPreview

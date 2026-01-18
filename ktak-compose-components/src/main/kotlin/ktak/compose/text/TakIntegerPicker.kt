@@ -17,13 +17,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -35,18 +35,19 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import ktak.compose.core.TakTextStyles
+import ktak.compose.core.H1
+import ktak.compose.core.TakFontFamily
 import ktak.compose.preview.DarkPreview
 import ktak.compose.preview.TakPreview
 
 @Composable
 public fun TakIntegerPicker(
   value: Int,
-  onValueChanged: (Int) -> Unit,
+  onValueChange: (Int) -> Unit,
   range: IntRange,
   modifier: Modifier = Modifier,
   enabled: Boolean = true,
-  textStyle: TextStyle = TakTextStyles.H1,
+  textStyle: TextStyle = TakFontFamily.H1,
   colors: TakIntegerPickerColors = DefaultTakIntegerPickerColors(),
   dimensions: TakIntegerPickerDimensions = DefaultTakIntegerPickerDimensions(),
 ) {
@@ -70,7 +71,7 @@ public fun TakIntegerPicker(
       isInRange = value > range.first,
       colors = colors,
       dimensions = dimensions,
-      onClick = { onValueChanged(value - 1) },
+      onClick = { onValueChange(value - 1) },
     )
 
     Box(
@@ -98,7 +99,7 @@ public fun TakIntegerPicker(
       isInRange = value < range.last,
       colors = colors,
       dimensions = dimensions,
-      onClick = { onValueChanged(value + 1) },
+      onClick = { onValueChange(value + 1) },
     )
   }
 }
@@ -140,11 +141,11 @@ private fun TakIntegerPickerButton(
 @DarkPreview
 @Composable
 private fun AtMinimum() = TakPreview {
-  var state by remember { mutableStateOf(0) }
+  var state by remember { mutableIntStateOf(0) }
   TakIntegerPicker(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     range = 0..10,
   )
 }
@@ -152,11 +153,11 @@ private fun AtMinimum() = TakPreview {
 @DarkPreview
 @Composable
 private fun MinPlusOne() = TakPreview {
-  var state by remember { mutableStateOf(1) }
+  var state by remember { mutableIntStateOf(1) }
   TakIntegerPicker(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     range = 0..10,
   )
 }
@@ -164,11 +165,11 @@ private fun MinPlusOne() = TakPreview {
 @DarkPreview
 @Composable
 private fun Midway() = TakPreview {
-  var state by remember { mutableStateOf(5) }
+  var state by remember { mutableIntStateOf(5) }
   TakIntegerPicker(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     range = 0..10,
   )
 }
@@ -176,11 +177,11 @@ private fun Midway() = TakPreview {
 @DarkPreview
 @Composable
 private fun MidwayBigger() = TakPreview {
-  var state by remember { mutableStateOf(5) }
+  var state by remember { mutableIntStateOf(5) }
   TakIntegerPicker(
     modifier = Modifier.size(width = 300.dp, height = 200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     range = 0..10,
   )
 }
@@ -188,11 +189,11 @@ private fun MidwayBigger() = TakPreview {
 @DarkPreview
 @Composable
 private fun MaxMinusOne() = TakPreview {
-  var state by remember { mutableStateOf(9) }
+  var state by remember { mutableIntStateOf(9) }
   TakIntegerPicker(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     range = 0..10,
   )
 }
@@ -200,11 +201,11 @@ private fun MaxMinusOne() = TakPreview {
 @DarkPreview
 @Composable
 private fun AtMaximum() = TakPreview {
-  var state by remember { mutableStateOf(10) }
+  var state by remember { mutableIntStateOf(10) }
   TakIntegerPicker(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     range = 0..10,
   )
 }
@@ -212,11 +213,11 @@ private fun AtMaximum() = TakPreview {
 @DarkPreview
 @Composable
 private fun Disabled() = TakPreview {
-  var state by remember { mutableStateOf(5) }
+  var state by remember { mutableIntStateOf(5) }
   TakIntegerPicker(
     modifier = Modifier.width(200.dp),
     value = state,
-    onValueChanged = { state = it },
+    onValueChange = { state = it },
     range = 0..10,
     enabled = false,
   )

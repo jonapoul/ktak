@@ -16,11 +16,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.Switch: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSwitch
+
+private val privateSwitch: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Switch",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -77,12 +77,8 @@ public val UtilityTakIcons.Switch: ImageVector
         moveTo(4f, 8f)
         horizontalLineTo(24f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

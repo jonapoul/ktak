@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.CompassRose: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCompassRose
+
+private val privateCompassRose: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "CompassRose",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -135,12 +135,8 @@ public val RadialTakIcons.CompassRose: ImageVector
         curveTo(14.5107f, 14.0484f, 14.7555f, 14.2932f, 15.0579f, 14.2932f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

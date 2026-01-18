@@ -27,18 +27,25 @@ public fun TakDialogButtons(
       .fillMaxWidth()
       .height(48.dp),
   ) {
-    if (negative != null) TakDialogButton(negative, dismissDialog = dismissDialog)
+    if (negative != null) {
+      TakDialogButton(negative, dismissDialog = dismissDialog)
+    }
 
     if (negative != null && (neutral != null || positive != null)) {
       VerticalDivider()
     }
-    if (neutral != null) TakDialogButton(neutral, dismissDialog = dismissDialog)
+
+    if (neutral != null) {
+      TakDialogButton(neutral, dismissDialog = dismissDialog)
+    }
 
     if (neutral != null && positive != null) {
       VerticalDivider()
     }
 
-    if (positive != null) TakDialogButton(positive, dismissDialog = dismissDialog)
+    if (positive != null) {
+      TakDialogButton(positive, dismissDialog = dismissDialog)
+    }
   }
 }
 

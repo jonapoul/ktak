@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,7 +22,6 @@ import ktak.compose.icons.TakIcons
 import ktak.compose.icons.utility.Add
 import ktak.compose.icons.utility.Watercraft
 import ktak.compose.preview.DarkPreview
-import ktak.compose.preview.PreviewCallback
 import ktak.compose.preview.TakPreview
 import ktak.compose.text.DefaultTakTextInputColors
 import ktak.compose.text.TakTextInput
@@ -31,7 +30,7 @@ import ktak.compose.text.TakTextInputColors
 @Composable
 public fun TakDialogTextInputCard(
   text: String,
-  onTextChanged: (String) -> Unit,
+  onTextChange: (String) -> Unit,
   hint: String,
   modifier: Modifier = Modifier,
   dismissDialog: () -> Unit = {},
@@ -88,7 +87,7 @@ public fun TakDialogTextInputCard(
         modifier = focusModifier,
         value = text,
         hint = hint,
-        onValueChanged = onTextChanged,
+        onValueChange = onTextChange,
         startIcon = textIcon,
         colors = colors,
         error = error,
@@ -103,7 +102,7 @@ private fun PreviewInput() = TakPreview {
   var text by remember { mutableStateOf("") }
   TakDialogTextInputCard(
     text = text,
-    onTextChanged = { text = it },
+    onTextChange = { text = it },
     hint = "This is a hint",
     title = "Hello world",
     description = "This is my wicked message. Here's a bit more to show how it behaves splitting over multiple lines.",
@@ -119,7 +118,7 @@ private fun PreviewNoButtons() = TakPreview {
   var text by remember { mutableStateOf("") }
   TakDialogTextInputCard(
     text = text,
-    onTextChanged = { text = it },
+    onTextChange = { text = it },
     hint = "This is a hint",
     title = "Hello world",
     description = "This is a similar wicked message, this time without any buttons.",
@@ -132,11 +131,11 @@ private fun PreviewWithIcon() = TakPreview {
   var text by remember { mutableStateOf("") }
   TakDialogTextInputCard(
     text = text,
-    onTextChanged = { text = it },
+    onTextChange = { text = it },
     hint = "This is a hint",
     title = "Hello world",
     textIcon = TakIcons.Utility.Watercraft,
-    positiveButton = TakDialogPositiveButton(text = "Save", icon = TakIcons.Utility.Add, onClick = PreviewCallback),
+    positiveButton = TakDialogPositiveButton(text = "Save", icon = TakIcons.Utility.Add, onClick = {}),
   )
 }
 
@@ -146,12 +145,12 @@ private fun PreviewWithError() = TakPreview {
   var text by remember { mutableStateOf("Invalid text") }
   TakDialogTextInputCard(
     text = text,
-    onTextChanged = { text = it },
+    onTextChange = { text = it },
     hint = "This is a hint",
     title = "Hello world",
     description = "Something is wrong!",
     error = true,
     textIcon = TakIcons.Utility.Watercraft,
-    positiveButton = TakDialogPositiveButton(text = "Save", icon = TakIcons.Utility.Add, onClick = PreviewCallback),
+    positiveButton = TakDialogPositiveButton(text = "Save", icon = TakIcons.Utility.Add, onClick = {}),
   )
 }

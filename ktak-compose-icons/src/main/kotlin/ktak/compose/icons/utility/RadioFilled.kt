@@ -15,11 +15,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.RadioFilled: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRadioFilled
+
+private val privateRadioFilled: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RadioFilled",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -54,12 +54,8 @@ public val UtilityTakIcons.RadioFilled: ImageVector
         arcToRelative(6.5f, 6.5f, 0f, true, true, 13f, 0f)
         arcToRelative(6.5f, 6.5f, 0f, true, true, -13f, 0f)
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

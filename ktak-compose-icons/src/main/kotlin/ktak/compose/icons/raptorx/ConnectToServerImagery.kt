@@ -15,11 +15,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.ConnectToServerImagery: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateConnectToServerImagery
+
+private val privateConnectToServerImagery: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ConnectToServerImagery",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -189,12 +189,8 @@ public val RaptorXTakIcons.ConnectToServerImagery: ImageVector
         horizontalLineTo(24.3101f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

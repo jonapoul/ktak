@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.BlastRings: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateBlastRings
+
+private val privateBlastRings: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "BlastRings",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -127,10 +127,7 @@ public val RadialTakIcons.BlastRings: ImageVector
         }
       }
     }.build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+}
 
 @Composable
 @DarkPreview

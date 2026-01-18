@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.RangeAndBearing: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRangeAndBearing
+
+private val privateRangeAndBearing: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RangeAndBearing",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -118,12 +118,8 @@ public val ToolbarTakIcons.RangeAndBearing: ImageVector
         curveTo(2.9999f, 26.3494f, 3.3357f, 26.0136f, 3.7499f, 26.0136f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

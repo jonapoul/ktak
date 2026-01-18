@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.MgrsLocation: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateMgrsLocation
+
+private val privateMgrsLocation: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "MgrsLocation",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -317,12 +317,8 @@ public val RadialTakIcons.MgrsLocation: ImageVector
         curveTo(21.1562f, 13.8174f, 21.0877f, 13.6319f, 20.9506f, 13.4947f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

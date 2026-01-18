@@ -14,11 +14,11 @@ import ktak.compose.icons.SideMenuTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val SideMenuTakIcons.RoverNwConfigure: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRoverNwConfigure
+
+private val privateRoverNwConfigure: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RoverNwConfigure",
       defaultWidth = 36.dp,
       defaultHeight = 37.dp,
@@ -150,12 +150,8 @@ public val SideMenuTakIcons.RoverNwConfigure: ImageVector
         verticalLineTo(27.0401f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val InputTakIcons.Search: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateSearch
+
+private val privateSearch: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Search",
       defaultWidth = 24.0.dp,
       defaultHeight = 25.0.dp,
@@ -51,12 +51,8 @@ public val InputTakIcons.Search: ImageVector
         curveTo(13.7041f, 4.7976f, 10.0373f, 4.2168f, 7.4174f, 6.1202f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

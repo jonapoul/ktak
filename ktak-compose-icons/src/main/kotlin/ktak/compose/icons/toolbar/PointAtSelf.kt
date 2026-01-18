@@ -15,11 +15,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.PointAtSelf: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privatePointAtSelf
+
+private val privatePointAtSelf: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "PointAtSelf",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -118,12 +118,8 @@ public val ToolbarTakIcons.PointAtSelf: ImageVector
         lineTo(18.9357f, 18.4905f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

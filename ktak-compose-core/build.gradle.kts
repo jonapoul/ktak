@@ -1,32 +1,25 @@
 plugins {
-  id("convention-android-lib")
-  id("convention-kotlin")
-  id("convention-android-compose")
-  id("convention-atak")
-  id("convention-publish")
-  id("convention-style")
-  id("convention-dependency-guard")
-}
-
-android {
-  namespace = "ktak.compose.core"
+  id("ktak.module.compose")
 }
 
 dependencies {
-  api(projects.ktakCore)
-  api(projects.ktakPlugin)
-  api(libs.androidx.compose.runtime)
-  api(libs.androidx.compose.ui.core)
-  api(libs.androidx.compose.ui.graphics)
-  api(libs.androidx.compose.ui.text)
-  api(libs.androidx.compose.material.core)
+  api(libs.androidx.lifecycle.viewmodel)
+  api(libs.compose.material3)
+  api(libs.compose.runtime)
+  api(libs.compose.ui)
+  api(libs.compose.uiGraphics)
+  api(project(":ktak-core"))
+  api(project(":ktak-plugin"))
 
-  implementation(projects.ktakRes)
   implementation(libs.androidx.annotation)
-  implementation(libs.androidx.compose.ui.unit)
-  implementation(libs.androidx.compose.foundation.core)
   implementation(libs.androidx.lifecycle.viewmodelCompose)
-  implementation(libs.timber)
-
-  debugRuntimeOnly(libs.androidx.compose.ui.tooling)
+  implementation(libs.compose.foundation)
+  implementation(libs.compose.foundationLayout)
+  implementation(libs.compose.runtimeAnnotation)
+  implementation(libs.compose.uiText)
+  implementation(libs.compose.uiToolingPreview)
+  implementation(libs.compose.uiUnit)
+  implementation(libs.kotlinx.coroutines)
+  implementation(libs.kotlinx.immutable)
+  implementation(project(":ktak-res"))
 }

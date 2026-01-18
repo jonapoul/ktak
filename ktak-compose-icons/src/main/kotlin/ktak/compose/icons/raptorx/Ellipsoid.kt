@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.Ellipsoid: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateEllipsoid
+
+private val privateEllipsoid: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Ellipsoid",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -115,12 +115,8 @@ public val RaptorXTakIcons.Ellipsoid: ImageVector
         curveTo(18.7005f, 9.093f, 19.25f, 12.1192f, 19.25f, 15.5f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

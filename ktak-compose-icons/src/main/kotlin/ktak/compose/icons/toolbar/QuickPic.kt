@@ -14,11 +14,11 @@ import ktak.compose.icons.ToolbarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val ToolbarTakIcons.QuickPic: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateQuickPic
+
+private val privateQuickPic: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "QuickPic",
       defaultWidth = 40.0.dp,
       defaultHeight = 41.0.dp,
@@ -168,12 +168,8 @@ public val ToolbarTakIcons.QuickPic: ImageVector
         curveTo(30.5867f, 26.097f, 30.9224f, 25.7612f, 31.3367f, 25.7612f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

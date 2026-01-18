@@ -7,8 +7,6 @@ pluginManagement {
     gradlePluginPortal()
     mavenCentral()
     google()
-    mavenLocal()
-    maven { url = uri("https://jitpack.io") }
   }
 }
 
@@ -16,8 +14,6 @@ dependencyResolutionManagement {
   repositories {
     mavenCentral()
     google()
-    maven { url = uri("https://jitpack.io") }
-    mavenLocal()
   }
 }
 
@@ -29,14 +25,23 @@ include(":ktak-compose-icons")
 include(":ktak-compose-navigation")
 include(":ktak-compose-preview")
 include(":ktak-core")
-include(":ktak-dagger")
+include(":ktak-di")
 include(":ktak-plugin")
 include(":ktak-poolingcontainer")
 include(":ktak-res")
 include(":ktak-ui")
 
-// https://docs.gradle.org/current/userguide/declaring_dependencies.html#sec:type-safe-project-accessors
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+plugins {
+  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+  id("com.gradle.develocity") version "4.3.1"
+}
 
-// https://docs.gradle.org/current/userguide/configuration_cache.html#config_cache:stable
+develocity.buildScan {
+  if (!gradle.startParameter.isBuildScan) {
+    publishing.onlyIf { it.isAuthenticated }
+  }
+
+  uploadInBackground = false
+}
+
 enableFeaturePreview("STABLE_CONFIGURATION_CACHE")

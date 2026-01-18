@@ -19,13 +19,11 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.SliderColors
-import androidx.compose.material.Text
-import androidx.compose.material.ripple.rememberRipple
+import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -33,6 +31,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -42,7 +43,7 @@ import kotlin.math.roundToInt
 
 @Composable
 internal fun LinearThumb(
-  rawOffset: State<Float>,
+  rawOffset: Float,
   decimalPoints: Int,
   enabled: Boolean,
   interactionSource: InteractionSource,
@@ -54,10 +55,10 @@ internal fun LinearThumb(
   colors: TakSliderColors = DefaultTakSliderColors(),
 ) {
   val thumbRadiusPx = with(LocalDensity.current) { dimensions.thumbRadius.toPx() }
-  Box(modifier.offset { IntOffset(x = (rawOffset.value - thumbRadiusPx).roundToInt(), y = 0) }) {
+  Box(modifier.offset { IntOffset(x = (rawOffset - thumbRadiusPx).roundToInt(), y = 0) }) {
     val thumbIsDragged by interactionSource.collectIsDraggedAsState()
     val thumbIsPressed by interactionSource.collectIsPressedAsState()
-    val mappedValue = rawOffset.value.mapToNewRange(inRange = pixelRange, outRange = valueRange)
+    val mappedValue = rawOffset.mapToNewRange(inRange = pixelRange, outRange = valueRange)
     val text = "%.${decimalPoints}f".format(mappedValue)
     if (thumbIsPressed || thumbIsDragged) {
       ActiveLinearThumb(text, colors, dimensions, textPosition)
@@ -90,7 +91,13 @@ internal fun ActiveLinearThumb(
     )
 
     if (textPosition == TakSliderTextPosition.BelowThumb) {
-      Text(value, style = ThumbTextStyle, color = textColor, fontSize = dimensions.activeThumbTextSize)
+      Text(
+        text = value,
+        style = ThumbTextStyle,
+        color = textColor,
+        fontSize = dimensions.activeThumbTextSize,
+        textAlign = TextAlign.Center,
+      )
     }
   }
 }
@@ -119,7 +126,13 @@ internal fun InactiveLinearThumb(
     ) {
       if (textPosition != TakSliderTextPosition.None) {
         val textColor by colors.textColor(enabled, active = false)
-        Text(text = value, style = ThumbTextStyle, color = textColor, fontSize = dimensions.inactiveThumbTextSize)
+        Text(
+          text = value,
+          style = ThumbTextStyle,
+          color = textColor,
+          fontSize = dimensions.inactiveThumbTextSize,
+          textAlign = TextAlign.Center,
+        )
       }
     }
 
@@ -133,13 +146,13 @@ internal fun InactiveLinearThumb(
 internal fun BoxScope.RangeThumb(
   offset: Dp,
   interactionSource: MutableInteractionSource,
-  colors: SliderColors,
+  colors: TakSliderColors,
   enabled: Boolean,
   thumbSize: Dp,
   modifier: Modifier = Modifier,
 ) {
   Box(
-    Modifier
+    modifier
       .padding(start = offset)
       .align(Alignment.CenterStart),
   ) {
@@ -162,52 +175,55 @@ internal fun BoxScope.RangeThumb(
     } else {
       ThumbDefaultElevation
     }
+    val thumbColor by colors.thumbColor(enabled)
     Spacer(
-      modifier
+      Modifier
         .size(thumbSize, thumbSize)
         .indication(
           interactionSource = interactionSource,
-          indication = rememberRipple(bounded = false, radius = ThumbRippleRadius),
-        )
-        .hoverable(interactionSource = interactionSource)
+          indication = ripple(bounded = false, radius = ThumbRippleRadius),
+        ).hoverable(interactionSource = interactionSource)
         .shadow(if (enabled) elevation else 0.dp, CircleShape, clip = false)
-        .background(colors.thumbColor(enabled).value, CircleShape),
+        .background(thumbColor, CircleShape),
     )
   }
 }
 
 @DarkPreview
 @Composable
-private fun ThumbInactive() = TakPreview {
-  InactiveLinearThumb(value = "123", enabled = true)
+private fun InactiveLinearThumbPreview(
+  @PreviewParameter(ThumbParameterProvider::class) params: ThumbParameters,
+) = TakPreview {
+  InactiveLinearThumb(
+    value = params.value,
+    textPosition = params.position,
+    enabled = params.enabled,
+  )
 }
 
 @DarkPreview
 @Composable
-private fun ThumbInactiveDisabled() = TakPreview {
-  InactiveLinearThumb(value = "123", enabled = false)
+private fun ActiveLinearThumbPreview(
+  @PreviewParameter(ThumbParameterProvider::class) params: ThumbParameters,
+) = TakPreview {
+  ActiveLinearThumb(
+    value = params.value,
+    textPosition = params.position,
+  )
 }
 
-@DarkPreview
-@Composable
-private fun ThumbActiveDisabled() = TakPreview {
-  ActiveLinearThumb(value = "123")
-}
+private class ThumbParameters(
+  val value: String,
+  val position: TakSliderTextPosition = TakSliderTextPosition.AboveThumb,
+  val enabled: Boolean = true,
+)
 
-@DarkPreview
-@Composable
-private fun ThumbActiveAbove() = TakPreview {
-  ActiveLinearThumb(value = "123", textPosition = TakSliderTextPosition.AboveThumb)
-}
-
-@DarkPreview
-@Composable
-private fun ThumbActiveBelow() = TakPreview {
-  ActiveLinearThumb(value = "123", textPosition = TakSliderTextPosition.BelowThumb)
-}
-
-@DarkPreview
-@Composable
-private fun ThumbActiveNoText() = TakPreview {
-  ActiveLinearThumb(value = "123", textPosition = TakSliderTextPosition.None)
-}
+private class ThumbParameterProvider : CollectionPreviewParameterProvider<ThumbParameters>(
+  listOf(
+    ThumbParameters(value = "123"),
+    ThumbParameters(value = "12345678"),
+    ThumbParameters(value = "123", position = TakSliderTextPosition.BelowThumb),
+    ThumbParameters(value = "123", position = TakSliderTextPosition.None),
+    ThumbParameters(value = "123", enabled = false),
+  ),
+)

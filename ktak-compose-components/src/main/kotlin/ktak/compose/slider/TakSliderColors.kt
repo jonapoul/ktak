@@ -1,6 +1,5 @@
 package ktak.compose.slider
 
-import androidx.compose.material.SliderColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -11,8 +10,17 @@ import ktak.compose.core.TakColors
 
 @Stable
 @Immutable
-public interface TakSliderColors : SliderColors {
+public interface TakSliderColors {
   public val secondaryThumbColor: Color
+
+  @Composable
+  public fun thumbColor(enabled: Boolean): State<Color>
+
+  @Composable
+  public fun trackColor(enabled: Boolean, active: Boolean): State<Color>
+
+  @Composable
+  public fun tickColor(enabled: Boolean, active: Boolean): State<Color>
 
   @Composable
   public fun textColor(enabled: Boolean, active: Boolean): State<Color>

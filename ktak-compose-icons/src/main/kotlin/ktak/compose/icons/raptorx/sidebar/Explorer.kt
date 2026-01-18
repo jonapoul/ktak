@@ -15,11 +15,11 @@ import ktak.compose.icons.RaptorXSidebarTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXSidebarTakIcons.Explorer: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateExplorer
+
+private val privateExplorer: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Explorer",
       defaultWidth = 30.0.dp,
       defaultHeight = 30.0.dp,
@@ -238,12 +238,8 @@ public val RaptorXSidebarTakIcons.Explorer: ImageVector
           close()
         }
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

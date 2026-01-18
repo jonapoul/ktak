@@ -14,11 +14,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.AngleUnits: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateAngleUnits
+
+private val privateAngleUnits: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "AngleUnits",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -221,12 +221,8 @@ public val RadialTakIcons.AngleUnits: ImageVector
         curveTo(25.8255f, 25.043f, 26.4645f, 25.214f, 27.0585f, 25.214f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

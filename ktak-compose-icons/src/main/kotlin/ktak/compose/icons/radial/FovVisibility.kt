@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.FovVisibility: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateFovVisibility
+
+private val privateFovVisibility: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "FovVisibility",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -250,12 +250,8 @@ public val RadialTakIcons.FovVisibility: ImageVector
         lineTo(24.0287f, 19.1917f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

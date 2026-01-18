@@ -1,14 +1,6 @@
 plugins {
-  id("convention-android-lib")
-  id("convention-android-res")
-  id("convention-kotlin")
-  id("convention-publish")
-  id("convention-style")
-  id("convention-dependency-guard")
-}
-
-android {
-  namespace = "ktak.poolingcontainer"
+  id("ktak.module.android")
+  id("ktak.convention.resources")
 }
 
 dependencies {

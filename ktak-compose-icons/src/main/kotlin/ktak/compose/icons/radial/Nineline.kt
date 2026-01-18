@@ -15,11 +15,11 @@ import ktak.compose.icons.RadialTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RadialTakIcons.Nineline: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateNineline
+
+private val privateNineline: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Nineline",
       defaultWidth = 34.dp,
       defaultHeight = 35.dp,
@@ -154,12 +154,8 @@ public val RadialTakIcons.Nineline: ImageVector
         curveTo(17.8262f, 14.8391f, 18.8423f, 15.8552f, 18.8423f, 17.1089f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -14,11 +14,11 @@ import ktak.compose.icons.UtilityTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val UtilityTakIcons.VisibilityInvisible: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateVisibilityInvisible
+
+private val privateVisibilityInvisible: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "VisibilityInvisible",
       defaultWidth = 29.dp,
       defaultHeight = 29.dp,
@@ -138,12 +138,8 @@ public val UtilityTakIcons.VisibilityInvisible: ImageVector
         curveTo(13.4619f, 19.2441f, 12.8224f, 19.0866f, 12.2544f, 18.8062f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

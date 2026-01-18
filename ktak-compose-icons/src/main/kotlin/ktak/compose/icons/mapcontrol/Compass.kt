@@ -18,11 +18,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val MapControlTakIcons.Compass: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateCompass
+
+private val privateCompass: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "Compass",
       defaultWidth = 41.0.dp,
       defaultHeight = 49.0.dp,
@@ -103,12 +103,8 @@ public val MapControlTakIcons.Compass: ImageVector
         arcToRelative(12.1808f, 12.1808f, 0.0f, true, false, -24.3616f, 0.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

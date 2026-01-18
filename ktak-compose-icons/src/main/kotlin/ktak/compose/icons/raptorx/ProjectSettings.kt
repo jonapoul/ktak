@@ -14,11 +14,11 @@ import ktak.compose.icons.RaptorXTakIcons
 import ktak.compose.preview.DarkPreview
 
 public val RaptorXTakIcons.ProjectSettings: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateProjectSettings
+
+private val privateProjectSettings: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "ProjectSettings",
       defaultWidth = 30.0.dp,
       defaultHeight = 31.0.dp,
@@ -280,12 +280,8 @@ public val RaptorXTakIcons.ProjectSettings: ImageVector
         curveTo(16.8837f, 14.4611f, 16.0385f, 13.616f, 14.9998f, 13.616f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

@@ -16,11 +16,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val NavigationTakIcons.BloodhoundNavUnlit: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateBloodhoundNavUnlit
+
+private val privateBloodhoundNavUnlit: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "BloodhoundNavUnlit",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -127,12 +127,8 @@ public val NavigationTakIcons.BloodhoundNavUnlit: ImageVector
         curveTo(10.4011f, 5.8461f, 5.8461f, 10.4011f, 5.8461f, 16.0f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

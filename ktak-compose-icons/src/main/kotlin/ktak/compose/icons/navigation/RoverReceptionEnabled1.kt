@@ -15,11 +15,11 @@ import ktak.compose.icons.PreviewIcon
 import ktak.compose.preview.DarkPreview
 
 public val NavigationTakIcons.RoverReceptionEnabled1: ImageVector
-  get() {
-    if (nullableIcon != null) {
-      return nullableIcon!!
-    }
-    nullableIcon = ImageVector.Builder(
+  get() = privateRoverReceptionEnabled1
+
+private val privateRoverReceptionEnabled1: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
+  ImageVector
+    .Builder(
       name = "RoverReceptionEnabled1",
       defaultWidth = 32.0.dp,
       defaultHeight = 33.0.dp,
@@ -138,12 +138,8 @@ public val NavigationTakIcons.RoverReceptionEnabled1: ImageVector
         curveTo(14.3655f, 23.4423f, 15.0034f, 22.9145f, 15.9602f, 22.7521f)
         close()
       }
-    }
-      .build()
-    return nullableIcon!!
-  }
-
-private var nullableIcon: ImageVector? = null
+    }.build()
+}
 
 @Composable
 @DarkPreview

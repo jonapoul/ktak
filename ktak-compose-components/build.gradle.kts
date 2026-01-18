@@ -1,38 +1,28 @@
 plugins {
-  id("convention-android-lib")
-  id("convention-kotlin")
-  id("convention-android-compose")
-  id("convention-publish")
-  id("convention-style")
-  id("convention-dependency-guard")
-}
-
-android {
-  namespace = "ktak.compose.components"
+  id("ktak.module.compose")
 }
 
 dependencies {
-  api(libs.androidx.compose.foundation.core)
-  api(libs.androidx.compose.foundation.layout)
-  api(libs.androidx.compose.runtime)
-  api(libs.androidx.compose.material.core)
-  api(libs.androidx.compose.ui.core)
-  api(libs.androidx.compose.ui.graphics)
-  api(libs.androidx.compose.ui.text)
+  api(libs.compose.foundation)
+  api(libs.compose.foundationLayout)
+  api(libs.compose.runtime)
+  api(libs.compose.material3)
+  api(libs.compose.ui)
+  api(libs.compose.uiGraphics)
+  api(libs.compose.uiText)
 
-  implementation(projects.ktakComposeCore)
-  implementation(projects.ktakComposeIcons)
-  implementation(libs.androidx.compose.animation)
-  implementation(libs.androidx.compose.material.icons.core)
-  implementation(libs.androidx.compose.material.icons.extended)
-  implementation(libs.androidx.compose.material.ripple)
-  implementation(libs.androidx.compose.ui.geometry)
-  implementation(libs.androidx.compose.ui.unit)
-  implementation(libs.androidx.compose.ui.util)
-  implementation(libs.kotlinx.coroutines.core)
+  implementation(libs.compose.animation)
+  implementation(libs.compose.materialIcons)
+  implementation(libs.compose.materialIconsExtended)
+  implementation(libs.compose.runtimeAnnotation)
+  implementation(libs.compose.uiGeometry)
+  implementation(libs.compose.uiToolingPreview)
+  implementation(libs.compose.uiUnit)
+  implementation(libs.compose.uiUtil)
+  implementation(libs.kotlinx.coroutines)
   implementation(libs.kotlinx.immutable)
+  implementation(project(":ktak-compose-core"))
+  implementation(project(":ktak-compose-icons"))
 
-  // only used for previews
-  debugRuntimeOnly(libs.androidx.compose.ui.tooling)
-  compileOnly(projects.ktakComposePreview)
+  compileOnly(project(":ktak-compose-preview"))
 }
