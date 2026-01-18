@@ -106,6 +106,8 @@ dev.detekt:detekt-gradle-plugin:2.0.0-alpha.1
 dev.detekt:dev.detekt.gradle.plugin:2.0.0-alpha.1
 dev.drewhamilton.poko:poko-annotations-jvm:0.18.7
 dev.drewhamilton.poko:poko-annotations:0.18.7
+dev.jonpoulton.takdevx.dependency-guard:dev.jonpoulton.takdevx.dependency-guard.gradle.plugin:0.1.0
+dev.jonpoulton.takdevx:dependency-guard:0.1.0
 dev.zacsweers.moshix:moshi-sealed-reflect:0.30.0
 dev.zacsweers.moshix:moshi-sealed-runtime:0.30.0
 gradle.plugin.org.gradle.android:android-cache-fix-gradle-plugin:3.0.3

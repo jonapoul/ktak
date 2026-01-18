@@ -1,8 +1,6 @@
 package ktak.module
 
 import com.autonomousapps.DependencyAnalysisPlugin
-import com.dropbox.gradle.plugins.dependencyguard.DependencyGuardPlugin
-import com.dropbox.gradle.plugins.dependencyguard.DependencyGuardPluginExtension
 import ktak.convention.ConventionAndroid
 import ktak.convention.ConventionAtak
 import ktak.convention.ConventionDetekt
@@ -15,6 +13,8 @@ import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 import org.gradle.plugins.ide.idea.IdeaPlugin
 import org.gradle.plugins.ide.idea.model.IdeaModel
+import takdevx.dependencyguard.TakDependencyGuardExtension
+import takdevx.dependencyguard.TakDependencyGuardPlugin
 
 class ModuleAndroid : Plugin<Project> {
   override fun apply(target: Project): Unit = with(target) {
@@ -27,7 +27,7 @@ class ModuleAndroid : Plugin<Project> {
       apply(ConventionPublish::class)
       apply(IdeaPlugin::class)
       apply(DependencyAnalysisPlugin::class)
-      apply(DependencyGuardPlugin::class)
+      apply(TakDependencyGuardPlugin::class)
     }
 
     extensions.configure<IdeaModel> {
@@ -37,9 +37,13 @@ class ModuleAndroid : Plugin<Project> {
       }
     }
 
-    extensions.configure(DependencyGuardPluginExtension::class) {
+    extensions.configure(TakDependencyGuardExtension::class) {
       configuration("releaseCompileClasspath")
       configuration("releaseRuntimeClasspath")
+
+      allow("androidx.activity:activity:1.8.2") // Should be 1.8.1
+      allow("androidx.collection:collection-jvm:1.5.0") // Should be 1.4.5
+      allow("androidx.collection:collection:1.5.0") // Should be 1.4.5
     }
   }
 }

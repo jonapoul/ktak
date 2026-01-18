@@ -7,7 +7,7 @@ androidx-annotation = { module = "androidx.annotation:annotation", version = "1.
 androidx-lifecycle-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-viewmodelCompose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
 compose-animation = { module = "androidx.compose.animation:animation-core" }
-compose-bom = { module = "androidx.compose:compose-bom", version = "2025.11.01" }
+compose-bom = { module = "androidx.compose:compose-bom", version = "2025.09.00" }
 compose-detekt = { module = "io.nlopez.compose.rules:detekt", version = "0.5.3" }
 compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-foundationLayout = { module = "androidx.compose.foundation:foundation-layout" }
@@ -36,6 +36,7 @@ androidCacheFix = { id = "org.gradle.android.cache-fix", version = "3.0.3" }
 compose = { id = "org.jetbrains.compose", version = "1.9.3" }
 dependencyAnalysis = { id = "com.autonomousapps.dependency-analysis", version = "3.5.1" }
 dependencyGuard = { id = "com.dropbox.dependency-guard", version = "0.5.0" }
+dependencyGuardTak = { id = "dev.jonpoulton.takdevx.dependency-guard", version = "0.1.0" }
 detekt = { id = "dev.detekt", version = "2.0.0-alpha.1" }
 dokka = { id = "org.jetbrains.dokka", version = "2.1.0" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

@@ -3,6 +3,7 @@ plugins {
   alias(libs.plugins.agp) apply false
   alias(libs.plugins.androidCacheFix) apply false
   alias(libs.plugins.compose) apply false
+  alias(libs.plugins.dependencyGuardTak) apply false
   alias(libs.plugins.detekt) apply false
   alias(libs.plugins.dokka) apply false
   alias(libs.plugins.kotlin.android) apply false

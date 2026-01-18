@@ -31,7 +31,7 @@ dependencies {
   compileOnlyPlugin(libs.plugins.androidCacheFix)
   compileOnlyPlugin(libs.plugins.compose)
   compileOnlyPlugin(libs.plugins.dependencyAnalysis)
-  compileOnlyPlugin(libs.plugins.dependencyGuard)
+  compileOnlyPlugin(libs.plugins.dependencyGuardTak)
   compileOnlyPlugin(libs.plugins.detekt)
   compileOnlyPlugin(libs.plugins.dokka)
   compileOnlyPlugin(libs.plugins.kotlin.android)
